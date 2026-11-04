@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800" role="img" aria-labelledby="title desc">
+<title id="title">Aviator Sunglasses</title>
+<desc id="desc">Local illustration of Aviator Sunglasses (front view).</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#f8fafc"/>
+    <stop offset="1" stop-color="#e2e8f0"/>
+  </linearGradient>
+  <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#22d3ee" stop-opacity=".55"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity=".08"/>
+  </linearGradient>
+  <clipPath id="zoom"><circle cx="400" cy="380" r="248"/></clipPath>
+</defs>
+<rect width="800" height="800" fill="url(#bg)"/>
+<circle cx="120" cy="120" r="150" fill="#0f172a" opacity=".07"/><circle cx="690" cy="690" r="190" fill="#22d3ee" opacity=".08"/>
+<text x="48" y="58" font-family="Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="3" fill="#334155" opacity=".72">ACCESSORIES</text>
+<text x="752" y="58" text-anchor="end" font-family="Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="2" fill="#0f172a" opacity=".65">FRONT VIEW</text>
+<g transform="translate(400 376)">
+<ellipse cx="0" cy="150" rx="190" ry="20" fill="#334155" opacity=".16"/>
+<path d="M-198 -46 Q-112 -82 -22 -28" fill="none" stroke="#334155" stroke-width="18" stroke-linecap="round"/>
+<path d="M198 -46 Q112 -82 22 -28" fill="none" stroke="#334155" stroke-width="18" stroke-linecap="round"/>
+<path d="M-176 -24 Q-174 96 -78 104 Q16 112 18 -16 Q-76 -72 -176 -24Z" fill="#0f172a" stroke="#334155" stroke-width="6" stroke-linejoin="round"/>
+<path d="M176 -24 Q174 96 78 104 Q-16 112 -18 -16 Q76 -72 176 -24Z" fill="#0f172a" stroke="#334155" stroke-width="6" stroke-linejoin="round"/>
+<path d="M-16 -18 Q0 -40 16 -18" fill="none" stroke="#334155" stroke-width="14" stroke-linecap="round"/>
+<path d="M-154 18 Q-112 -18 -58 8" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" opacity=".5"/>
+<path d="M146 18 Q104 -18 50 8" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" opacity=".5"/>
+<circle cx="-160" cy="-12" r="8" fill="#22d3ee"/><circle cx="160" cy="-12" r="8" fill="#22d3ee"/>
+</g>
+
+<text x="400" y="754" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#334155">Aviator Sunglasses</text>
+<text x="400" y="782" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" letter-spacing="3" fill="#334155" opacity=".55">SHOPSPHERE LOCAL ASSET</text>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800" role="img" aria-labelledby="title desc">
+<title id="title">Adjustable Dumbbells</title>
+<desc id="desc">Local illustration of Adjustable Dumbbells (detail view).</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#f8fafc"/>
+    <stop offset="1" stop-color="#e2e8f0"/>
+  </linearGradient>
+  <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#22d3ee" stop-opacity=".55"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity=".08"/>
+  </linearGradient>
+  <clipPath id="zoom"><circle cx="400" cy="380" r="248"/></clipPath>
+</defs>
+<rect width="800" height="800" fill="url(#bg)"/>
+<circle cx="400" cy="380" r="284" fill="#0f172a" opacity=".06"/>
+<text x="48" y="58" font-family="Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="3" fill="#334155" opacity=".72">SPORTS</text>
+<text x="752" y="58" text-anchor="end" font-family="Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="2" fill="#0f172a" opacity=".65">DETAIL VIEW</text>
+<g clip-path="url(#zoom)"><g transform="translate(392 386) scale(1.62) translate(-18 -18)">
+<ellipse cx="0" cy="140" rx="206" ry="22" fill="#334155" opacity=".18"/>
+<rect x="-140" y="-20" width="280" height="40" rx="20" fill="#334155" stroke="#334155" stroke-width="6" stroke-linejoin="round"/>
+<rect x="-214" y="-82" width="50" height="164" rx="20" fill="#0f172a" stroke="#334155" stroke-width="6" stroke-linejoin="round"/>
+<rect x="-158" y="-104" width="42" height="208" rx="18" fill="#0f172a" stroke="#334155" stroke-width="6" stroke-linejoin="round"/>
+<rect x="116" y="-104" width="42" height="208" rx="18" fill="#0f172a" stroke="#334155" stroke-width="6" stroke-linejoin="round"/>
+<rect x="164" y="-82" width="50" height="164" rx="20" fill="#0f172a" stroke="#334155" stroke-width="6" stroke-linejoin="round"/>
+<path d="M-184 -54 V54 M-136 -72 V72 M136 -72 V72 M184 -54 V54" stroke="#22d3ee" stroke-width="7" stroke-linecap="round" opacity=".7"/>
+<circle cx="0" cy="0" r="16" fill="#22d3ee" opacity=".55"/>
+</g></g><circle cx="400" cy="380" r="248" fill="none" stroke="#334155" stroke-width="6" opacity=".35"/><path d="M400 112 V150 M400 610 V648 M132 380 H170 M630 380 H668" stroke="#22d3ee" stroke-width="7" stroke-linecap="round" opacity=".8"/><circle cx="400" cy="380" r="12" fill="none" stroke="#22d3ee" stroke-width="5"/>
+<g transform="translate(400 690)"><rect x="-286" y="-28" width="572" height="56" rx="28" fill="#334155" opacity=".9"/><text x="0" y="8" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="600" fill="#ffffff">5-25kg weight range</text></g>
+<text x="400" y="754" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#334155">Adjustable Dumbbells</text>
+<text x="400" y="782" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" letter-spacing="3" fill="#334155" opacity=".55">SHOPSPHERE LOCAL ASSET</text>
+</svg>

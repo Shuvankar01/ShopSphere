@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800" role="img" aria-labelledby="title desc">
+<title id="title">QuickBlend Mixer</title>
+<desc id="desc">Local illustration of QuickBlend Mixer (detail view).</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#f0f9ff"/>
+    <stop offset="1" stop-color="#e0f2fe"/>
+  </linearGradient>
+  <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#f97316" stop-opacity=".55"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity=".08"/>
+  </linearGradient>
+  <clipPath id="zoom"><circle cx="400" cy="380" r="248"/></clipPath>
+</defs>
+<rect width="800" height="800" fill="url(#bg)"/>
+<circle cx="400" cy="380" r="284" fill="#0369a1" opacity=".06"/>
+<text x="48" y="58" font-family="Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="3" fill="#075985" opacity=".72">HOME</text>
+<text x="752" y="58" text-anchor="end" font-family="Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="2" fill="#0369a1" opacity=".65">DETAIL VIEW</text>
+<g clip-path="url(#zoom)"><g transform="translate(392 386) scale(1.62) translate(-18 -18)">
+<ellipse cx="0" cy="186" rx="132" ry="20" fill="#075985" opacity=".18"/>
+<path d="M-92 72 H92 L76 172 Q72 188 56 188 H-56 Q-72 188 -76 172Z" fill="#075985" stroke="#075985" stroke-width="6" stroke-linejoin="round"/>
+<rect x="-76" y="-132" width="152" height="210" rx="28" fill="#0369a1" stroke="#075985" stroke-width="6" stroke-linejoin="round"/>
+<path d="M-76 -132 Q-64 -196 0 -196 Q64 -196 76 -132Z" fill="#075985"/>
+<rect x="-52" y="-166" width="104" height="18" rx="9" fill="#f97316" opacity=".8"/>
+<path d="M-46 -82 Q0 -116 46 -82 M-46 -28 Q0 -62 46 -28" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".38"/>
+<circle cx="0" cy="124" r="24" fill="#0369a1"/>
+<circle cx="-30" cy="112" r="7" fill="#f97316"/><circle cx="0" cy="112" r="7" fill="#f97316" opacity=".7"/><circle cx="30" cy="112" r="7" fill="#f97316" opacity=".4"/>
+<path d="M-48 86 H48" stroke="#f97316" stroke-width="6" stroke-linecap="round" opacity=".8"/>
+</g></g><circle cx="400" cy="380" r="248" fill="none" stroke="#075985" stroke-width="6" opacity=".35"/><path d="M400 112 V150 M400 610 V648 M132 380 H170 M630 380 H668" stroke="#f97316" stroke-width="7" stroke-linecap="round" opacity=".8"/><circle cx="400" cy="380" r="12" fill="none" stroke="#f97316" stroke-width="5"/>
+<g transform="translate(400 690)"><rect x="-286" y="-28" width="572" height="56" rx="28" fill="#075985" opacity=".9"/><text x="0" y="8" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="600" fill="#ffffff">600W blending base</text></g>
+<text x="400" y="754" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#075985">QuickBlend Mixer</text>
+<text x="400" y="782" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" letter-spacing="3" fill="#075985" opacity=".55">SHOPSPHERE LOCAL ASSET</text>
+</svg>

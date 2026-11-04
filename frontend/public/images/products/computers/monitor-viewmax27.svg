@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800" role="img" aria-labelledby="title desc">
+<title id="title">ViewMax 27 Monitor</title>
+<desc id="desc">Local illustration of ViewMax 27 Monitor (front view).</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#eff6ff"/>
+    <stop offset="1" stop-color="#dbeafe"/>
+  </linearGradient>
+  <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#38bdf8" stop-opacity=".55"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity=".08"/>
+  </linearGradient>
+  <clipPath id="zoom"><circle cx="400" cy="380" r="248"/></clipPath>
+</defs>
+<rect width="800" height="800" fill="url(#bg)"/>
+<circle cx="120" cy="120" r="150" fill="#1d4ed8" opacity=".07"/><circle cx="690" cy="690" r="190" fill="#38bdf8" opacity=".08"/>
+<text x="48" y="58" font-family="Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="3" fill="#1e3a8a" opacity=".72">COMPUTERS</text>
+<text x="752" y="58" text-anchor="end" font-family="Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="2" fill="#1d4ed8" opacity=".65">FRONT VIEW</text>
+<g transform="translate(400 376)">
+<ellipse cx="0" cy="190" rx="190" ry="24" fill="#1e3a8a" opacity=".18"/>
+<rect x="-204" y="-154" width="408" height="264" rx="20" fill="#1e3a8a" stroke="#1e3a8a" stroke-width="6" stroke-linejoin="round"/>
+<rect x="-184" y="-134" width="368" height="224" rx="12" fill="#1d4ed8"/>
+<rect x="-184" y="-134" width="368" height="224" rx="12" fill="url(#screen)" opacity=".75"/>
+<path d="M-38 110 H38 V158 H74 V178 H-74 V158 H-38Z" fill="#1e3a8a" stroke="#1e3a8a" stroke-width="6" stroke-linejoin="round"/>
+<circle cx="0" cy="178" r="10" fill="#38bdf8"/>
+<path d="M-130 -74 H-40 M-130 -38 H0" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".35"/>
+</g>
+
+<text x="400" y="754" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#1e3a8a">ViewMax 27 Monitor</text>
+<text x="400" y="782" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" letter-spacing="3" fill="#1e3a8a" opacity=".55">SHOPSPHERE LOCAL ASSET</text>
+</svg>

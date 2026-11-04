@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800" role="img" aria-labelledby="title desc">
+<title id="title">Flowy Blouse</title>
+<desc id="desc">Local illustration of Flowy Blouse (alternate view).</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#fdf2f8"/>
+    <stop offset="1" stop-color="#fce7f3"/>
+  </linearGradient>
+  <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#fb7185" stop-opacity=".55"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity=".08"/>
+  </linearGradient>
+  <clipPath id="zoom"><circle cx="400" cy="380" r="248"/></clipPath>
+</defs>
+<rect width="800" height="800" fill="url(#bg)"/>
+<path d="M0 620 L220 820 M80 540 L300 760 M160 460 L380 680 M240 380 L460 600" stroke="#9f1239" stroke-width="26" opacity=".08"/><circle cx="660" cy="150" r="170" fill="#fb7185" opacity=".09"/>
+<text x="48" y="58" font-family="Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="3" fill="#4c0519" opacity=".72">FASHION</text>
+<text x="752" y="58" text-anchor="end" font-family="Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="2" fill="#9f1239" opacity=".65">ALTERNATE VIEW</text>
+<g transform="translate(410 372) scale(-0.88 0.88) rotate(8)">
+<ellipse cx="0" cy="184" rx="168" ry="20" fill="#4c0519" opacity=".18"/>
+<path d="M-70 -166 Q0 -206 70 -166 L172 -112 Q206 -34 156 10 L112 -18 V174 Q0 198 -112 174 V-18 L-156 10 Q-206 -34 -172 -112Z" fill="#9f1239" stroke="#4c0519" stroke-width="6" stroke-linejoin="round"/>
+<path d="M-60 -162 Q0 -98 60 -162" fill="none" stroke="#4c0519" stroke-width="10"/>
+<path d="M-112 84 Q0 114 112 84" fill="none" stroke="#fb7185" stroke-width="6" opacity=".7"/>
+<path d="M-48 -94 Q0 -68 48 -94" fill="none" stroke="#fb7185" stroke-width="5" opacity=".8"/>
+<path d="M-138 -54 Q-108 -20 -86 6 M138 -54 Q108 -20 86 6" fill="none" stroke="#4c0519" stroke-width="5" opacity=".5"/>
+</g>
+<path d="M694 118 v86 M651 161 h86" stroke="#fb7185" stroke-width="8" stroke-linecap="round" opacity=".7"/>
+<text x="400" y="754" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#4c0519">Flowy Blouse</text>
+<text x="400" y="782" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" letter-spacing="3" fill="#4c0519" opacity=".55">SHOPSPHERE LOCAL ASSET</text>
+</svg>

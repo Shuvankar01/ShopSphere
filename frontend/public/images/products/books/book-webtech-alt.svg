@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800" role="img" aria-labelledby="title desc">
+<title id="title">Web Tech Fundamentals</title>
+<desc id="desc">Local illustration of Web Tech Fundamentals (alternate view).</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#eff6ff"/>
+    <stop offset="1" stop-color="#dbeafe"/>
+  </linearGradient>
+  <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#38bdf8" stop-opacity=".55"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity=".08"/>
+  </linearGradient>
+  <clipPath id="zoom"><circle cx="400" cy="380" r="248"/></clipPath>
+</defs>
+<rect width="800" height="800" fill="url(#bg)"/>
+<path d="M0 620 L220 820 M80 540 L300 760 M160 460 L380 680 M240 380 L460 600" stroke="#1d4ed8" stroke-width="26" opacity=".08"/><circle cx="660" cy="150" r="170" fill="#38bdf8" opacity=".09"/>
+<text x="48" y="58" font-family="Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="3" fill="#1e3a8a" opacity=".72">BOOKS</text>
+<text x="752" y="58" text-anchor="end" font-family="Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="2" fill="#1d4ed8" opacity=".65">ALTERNATE VIEW</text>
+<g transform="translate(410 372) scale(-0.88 0.88) rotate(8)">
+<ellipse cx="0" cy="168" rx="162" ry="20" fill="#1e3a8a" opacity=".18"/>
+<rect x="-144" y="-174" width="288" height="340" rx="22" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="6" stroke-linejoin="round"/>
+<rect x="-144" y="-174" width="44" height="340" rx="18" fill="#1e3a8a"/>
+<rect x="104" y="-174" width="40" height="340" rx="8" fill="#fff" opacity=".22"/>
+<path d="M-100 -174 V166" stroke="#fff" stroke-width="5" opacity=".3"/>
+<path d="M-76 -126 H84 M-76 -94 H54" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".8"/>
+<circle cx="0" cy="46" r="40" fill="none" stroke="#38bdf8" stroke-width="9"/><path d="M-40 46 H40 M0 6 Q28 46 0 86 M0 6 Q-28 46 0 86" fill="none" stroke="#38bdf8" stroke-width="7"/>
+<path d="M-72 140 H72" stroke="#38bdf8" stroke-width="6" stroke-linecap="round" opacity=".65"/>
+</g>
+<path d="M694 118 v86 M651 161 h86" stroke="#38bdf8" stroke-width="8" stroke-linecap="round" opacity=".7"/>
+<text x="400" y="754" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#1e3a8a">Web Tech Fundamentals</text>
+<text x="400" y="782" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" letter-spacing="3" fill="#1e3a8a" opacity=".55">SHOPSPHERE LOCAL ASSET</text>
+</svg>

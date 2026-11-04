@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800" role="img" aria-labelledby="title desc">
+<title id="title">Basmati Rice 5kg</title>
+<desc id="desc">Local illustration of Basmati Rice 5kg (alternate view).</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#f0fdf4"/>
+    <stop offset="1" stop-color="#dcfce7"/>
+  </linearGradient>
+  <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#a3e635" stop-opacity=".55"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity=".08"/>
+  </linearGradient>
+  <clipPath id="zoom"><circle cx="400" cy="380" r="248"/></clipPath>
+</defs>
+<rect width="800" height="800" fill="url(#bg)"/>
+<path d="M0 620 L220 820 M80 540 L300 760 M160 460 L380 680 M240 380 L460 600" stroke="#15803d" stroke-width="26" opacity=".08"/><circle cx="660" cy="150" r="170" fill="#a3e635" opacity=".09"/>
+<text x="48" y="58" font-family="Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="3" fill="#14532d" opacity=".72">GROCERY</text>
+<text x="752" y="58" text-anchor="end" font-family="Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="2" fill="#15803d" opacity=".65">ALTERNATE VIEW</text>
+<g transform="translate(410 372) scale(-0.88 0.88) rotate(8)">
+<ellipse cx="0" cy="182" rx="142" ry="20" fill="#14532d" opacity=".18"/>
+<path d="M-112 168 Q-146 22 -76 -74 Q-50 -110 0 -110 Q50 -110 76 -74 Q146 22 112 168 Q0 194 -112 168Z" fill="#15803d" stroke="#14532d" stroke-width="6" stroke-linejoin="round"/>
+<path d="M-76 -74 Q-48 -128 0 -116 Q48 -128 76 -74" fill="none" stroke="#14532d" stroke-width="16" stroke-linecap="round"/>
+<path d="M-52 -92 Q0 -124 52 -92" fill="none" stroke="#a3e635" stroke-width="8" stroke-linecap="round"/>
+<rect x="-62" y="16" width="124" height="92" rx="12" fill="#fff" opacity=".22"/>
+<text x="0" y="60" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#a3e635">RICE</text>
+<text x="0" y="90" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" fill="#14532d">BASMATI 5KG</text>
+<path d="M82 124 Q110 104 128 128 Q110 150 82 124Z" fill="#a3e635" opacity=".8"/>
+</g>
+<path d="M694 118 v86 M651 161 h86" stroke="#a3e635" stroke-width="8" stroke-linecap="round" opacity=".7"/>
+<text x="400" y="754" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#14532d">Basmati Rice 5kg</text>
+<text x="400" y="782" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" letter-spacing="3" fill="#14532d" opacity=".55">SHOPSPHERE LOCAL ASSET</text>
+</svg>

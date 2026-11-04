@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800" role="img" aria-labelledby="title desc">
+<title id="title">Aroma Diffuser</title>
+<desc id="desc">Local illustration of Aroma Diffuser (front view).</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#f5f3ff"/>
+    <stop offset="1" stop-color="#ede9fe"/>
+  </linearGradient>
+  <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#f472b6" stop-opacity=".55"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity=".08"/>
+  </linearGradient>
+  <clipPath id="zoom"><circle cx="400" cy="380" r="248"/></clipPath>
+</defs>
+<rect width="800" height="800" fill="url(#bg)"/>
+<circle cx="120" cy="120" r="150" fill="#7c3aed" opacity=".07"/><circle cx="690" cy="690" r="190" fill="#f472b6" opacity=".08"/>
+<text x="48" y="58" font-family="Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="3" fill="#4c1d95" opacity=".72">HOME</text>
+<text x="752" y="58" text-anchor="end" font-family="Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="2" fill="#7c3aed" opacity=".65">FRONT VIEW</text>
+<g transform="translate(400 376)">
+<ellipse cx="0" cy="178" rx="130" ry="20" fill="#4c1d95" opacity=".18"/>
+<path d="M-112 148 Q-126 48 -82 6 Q-48 -26 -48 -72 H48 Q48 -26 82 6 Q126 48 112 148 Q0 184 -112 148Z" fill="#7c3aed" stroke="#4c1d95" stroke-width="6" stroke-linejoin="round"/>
+<path d="M-46 -72 Q0 -104 46 -72" fill="none" stroke="#4c1d95" stroke-width="12"/>
+<ellipse cx="0" cy="122" rx="78" ry="22" fill="#f472b6" opacity=".28"/>
+<path d="M-36 -108 Q-66 -154 -24 -190 M0 -116 Q-20 -174 30 -204 M36 -106 Q70 -144 42 -184" fill="none" stroke="#f472b6" stroke-width="7" stroke-linecap="round" opacity=".65"/>
+<circle cx="0" cy="126" r="36" fill="#4c1d95" opacity=".38"/>
+<path d="M-10 126 H10 M0 116 V136" stroke="#f472b6" stroke-width="5" stroke-linecap="round"/>
+</g>
+
+<text x="400" y="754" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#4c1d95">Aroma Diffuser</text>
+<text x="400" y="782" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" letter-spacing="3" fill="#4c1d95" opacity=".55">SHOPSPHERE LOCAL ASSET</text>
+</svg>

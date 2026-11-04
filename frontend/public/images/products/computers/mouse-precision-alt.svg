@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800" role="img" aria-labelledby="title desc">
+<title id="title">PrecisionMouse Wireless</title>
+<desc id="desc">Local illustration of PrecisionMouse Wireless (alternate view).</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#fff1f2"/>
+    <stop offset="1" stop-color="#ffe4e6"/>
+  </linearGradient>
+  <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#fbbf24" stop-opacity=".55"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity=".08"/>
+  </linearGradient>
+  <clipPath id="zoom"><circle cx="400" cy="380" r="248"/></clipPath>
+</defs>
+<rect width="800" height="800" fill="url(#bg)"/>
+<path d="M0 620 L220 820 M80 540 L300 760 M160 460 L380 680 M240 380 L460 600" stroke="#be123c" stroke-width="26" opacity=".08"/><circle cx="660" cy="150" r="170" fill="#fbbf24" opacity=".09"/>
+<text x="48" y="58" font-family="Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="3" fill="#881337" opacity=".72">COMPUTERS</text>
+<text x="752" y="58" text-anchor="end" font-family="Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="2" fill="#be123c" opacity=".65">ALTERNATE VIEW</text>
+<g transform="translate(410 372) scale(-0.88 0.88) rotate(8)">
+<ellipse cx="0" cy="156" rx="132" ry="20" fill="#881337" opacity=".18"/>
+<path d="M-128 20 Q-128 -136 -50 -158 Q0 -170 50 -158 Q128 -136 128 20 Q128 144 0 144 Q-128 144 -128 20Z" fill="#be123c" stroke="#881337" stroke-width="6" stroke-linejoin="round"/>
+<path d="M0 -154 V10" stroke="#881337" stroke-width="6" opacity=".75"/>
+<rect x="-24" y="-100" width="48" height="76" rx="24" fill="#881337"/>
+<rect x="-10" y="-86" width="20" height="38" rx="10" fill="#fbbf24"/>
+<path d="M-96 34 Q0 62 96 34" fill="none" stroke="#881337" stroke-width="7" stroke-linecap="round" opacity=".6"/>
+<path d="M0 -16 V-16" stroke="#fbbf24" stroke-width="10" stroke-linecap="round"/>
+</g>
+<path d="M694 118 v86 M651 161 h86" stroke="#fbbf24" stroke-width="8" stroke-linecap="round" opacity=".7"/>
+<text x="400" y="754" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#881337">PrecisionMouse Wireless</text>
+<text x="400" y="782" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" letter-spacing="3" fill="#881337" opacity=".55">SHOPSPHERE LOCAL ASSET</text>
+</svg>

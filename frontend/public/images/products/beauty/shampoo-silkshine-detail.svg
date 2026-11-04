@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800" role="img" aria-labelledby="title desc">
+<title id="title">SilkShine Shampoo</title>
+<desc id="desc">Local illustration of SilkShine Shampoo (detail view).</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#eff6ff"/>
+    <stop offset="1" stop-color="#dbeafe"/>
+  </linearGradient>
+  <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#38bdf8" stop-opacity=".55"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity=".08"/>
+  </linearGradient>
+  <clipPath id="zoom"><circle cx="400" cy="380" r="248"/></clipPath>
+</defs>
+<rect width="800" height="800" fill="url(#bg)"/>
+<circle cx="400" cy="380" r="284" fill="#1d4ed8" opacity=".06"/>
+<text x="48" y="58" font-family="Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="3" fill="#1e3a8a" opacity=".72">BEAUTY</text>
+<text x="752" y="58" text-anchor="end" font-family="Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="2" fill="#1d4ed8" opacity=".65">DETAIL VIEW</text>
+<g clip-path="url(#zoom)"><g transform="translate(392 386) scale(1.62) translate(-18 -18)">
+<ellipse cx="0" cy="182" rx="104" ry="20" fill="#1e3a8a" opacity=".18"/>
+<path d="M-72 168 Q-86 28 -62 -78 H62 Q86 28 72 168 Q0 190 -72 168Z" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="6" stroke-linejoin="round"/>
+<path d="M-62 -78 H62 L50 -128 H-50Z" fill="#1e3a8a" stroke="#1e3a8a" stroke-width="6" stroke-linejoin="round"/>
+<rect x="-34" y="-158" width="68" height="34" rx="12" fill="#38bdf8"/>
+<rect x="-54" y="28" width="108" height="92" rx="12" fill="#fff" opacity=".2"/>
+<path d="M-26 58 H26 M-20 82 H20" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".75"/>
+<circle cx="0" cy="122" r="12" fill="#38bdf8" opacity=".8"/>
+</g></g><circle cx="400" cy="380" r="248" fill="none" stroke="#1e3a8a" stroke-width="6" opacity=".35"/><path d="M400 112 V150 M400 610 V648 M132 380 H170 M630 380 H668" stroke="#38bdf8" stroke-width="7" stroke-linecap="round" opacity=".8"/><circle cx="400" cy="380" r="12" fill="none" stroke="#38bdf8" stroke-width="5"/>
+<g transform="translate(400 690)"><rect x="-286" y="-28" width="572" height="56" rx="28" fill="#1e3a8a" opacity=".9"/><text x="0" y="8" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="600" fill="#ffffff">400ml gentle formula</text></g>
+<text x="400" y="754" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#1e3a8a">SilkShine Shampoo</text>
+<text x="400" y="782" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" letter-spacing="3" fill="#1e3a8a" opacity=".55">SHOPSPHERE LOCAL ASSET</text>
+</svg>

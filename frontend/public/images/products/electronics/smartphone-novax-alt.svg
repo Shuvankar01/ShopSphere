@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800" role="img" aria-labelledby="title desc">
+<title id="title">Nova X Smartphone</title>
+<desc id="desc">Local illustration of Nova X Smartphone (alternate view).</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#eef2ff"/>
+    <stop offset="1" stop-color="#e0e7ff"/>
+  </linearGradient>
+  <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#facc15" stop-opacity=".55"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity=".08"/>
+  </linearGradient>
+  <clipPath id="zoom"><circle cx="400" cy="380" r="248"/></clipPath>
+</defs>
+<rect width="800" height="800" fill="url(#bg)"/>
+<path d="M0 620 L220 820 M80 540 L300 760 M160 460 L380 680 M240 380 L460 600" stroke="#4338ca" stroke-width="26" opacity=".08"/><circle cx="660" cy="150" r="170" fill="#facc15" opacity=".09"/>
+<text x="48" y="58" font-family="Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="3" fill="#312e81" opacity=".72">ELECTRONICS</text>
+<text x="752" y="58" text-anchor="end" font-family="Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="2" fill="#4338ca" opacity=".65">ALTERNATE VIEW</text>
+<g transform="translate(410 372) scale(-0.88 0.88) rotate(8)">
+<ellipse cx="0" cy="190" rx="132" ry="22" fill="#312e81" opacity=".18"/>
+<rect x="-118" y="-204" width="236" height="408" rx="42" fill="#312e81" stroke="#312e81" stroke-width="6" stroke-linejoin="round"/>
+<rect x="-103" y="-188" width="206" height="376" rx="30" fill="#4338ca"/>
+<rect x="-103" y="-188" width="206" height="376" rx="30" fill="url(#screen)" opacity=".8"/>
+<rect x="-34" y="-180" width="68" height="17" rx="9" fill="#312e81"/>
+<circle cx="-74" cy="-118" r="11" fill="#facc15"/><circle cx="-74" cy="-88" r="7" fill="#fff" opacity=".65"/>
+<rect x="-74" y="-38" width="148" height="36" rx="12" fill="#fff" opacity=".26"/>
+<rect x="-74" y="16" width="148" height="36" rx="12" fill="#fff" opacity=".18"/>
+<rect x="-74" y="70" width="94" height="36" rx="12" fill="#facc15" opacity=".85"/>
+<rect x="-60" y="160" width="120" height="9" rx="5" fill="#fff" opacity=".7"/>
+<path d="M-118 40 H-128 M118 40 H128" stroke="#facc15" stroke-width="7" stroke-linecap="round"/>
+</g>
+<path d="M694 118 v86 M651 161 h86" stroke="#facc15" stroke-width="8" stroke-linecap="round" opacity=".7"/>
+<text x="400" y="754" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#312e81">Nova X Smartphone</text>
+<text x="400" y="782" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" letter-spacing="3" fill="#312e81" opacity=".55">SHOPSPHERE LOCAL ASSET</text>
+</svg>
