@@ -89,7 +89,7 @@ def seed_db():
                 description="Latest smartphone with advanced features.",
                 price=999.99,
                 stock=50,
-                image_url="https://via.placeholder.com/300",
+                image_url="/images/products/electronics/smartphone-x.svg",
                 category_id=electronics.id,
                 seller_id=admin.id
             )
@@ -100,7 +100,7 @@ def seed_db():
                 description="Comfortable cotton t-shirt for everyday wear.",
                 price=19.99,
                 stock=200,
-                image_url="https://via.placeholder.com/300",
+                image_url="/images/products/fashion/cotton-tshirt.svg",
                 category_id=clothing.id,
                 seller_id=admin.id
             )

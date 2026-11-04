@@ -76,7 +76,7 @@ def get_moderation_service(db: Session = Depends(get_db)) -> ProductService:
     )
 
 
-@router.get("/dashboard", response_model=AdminStatsResponse)
+@router.get("/dashboard", response_model=AdminStatsResponse, dependencies=[Depends(require_admin)])
 def get_dashboard(
     current_user: User = Depends(get_current_active_user),
     admin_service: AdminService = Depends(get_admin_service)
@@ -84,7 +84,7 @@ def get_dashboard(
     return admin_service.get_dashboard_stats(current_user)
 
 
-@router.get("/stats", response_model=AdminStatsResponse)
+@router.get("/stats", response_model=AdminStatsResponse, dependencies=[Depends(require_admin)])
 def get_stats(
     current_user: User = Depends(get_current_active_user),
     admin_service: AdminService = Depends(get_admin_service)
@@ -171,7 +171,7 @@ def create_coupon(
 # Returns (admin moderation — controlled states, separate from payment state)
 # ---------------------------------------------------------------------------
 
-@router.get("/returns", response_model=List[ReturnResponse])
+@router.get("/returns", response_model=List[ReturnResponse], dependencies=[Depends(require_admin)])
 def list_returns(
     order_id: Optional[str] = None,
     current_user: User = Depends(get_current_active_user),
@@ -180,7 +180,7 @@ def list_returns(
     return svc.list_all(current_user, order_id=order_id)
 
 
-@router.get("/returns/{return_id}", response_model=ReturnResponse)
+@router.get("/returns/{return_id}", response_model=ReturnResponse, dependencies=[Depends(require_admin)])
 def get_return(
     return_id: str,
     current_user: User = Depends(get_current_active_user),
@@ -189,7 +189,7 @@ def get_return(
     return svc.get_return(return_id, current_user)
 
 
-@router.post("/returns/{return_id}/approve", response_model=ReturnResponse)
+@router.post("/returns/{return_id}/approve", response_model=ReturnResponse, dependencies=[Depends(require_admin)])
 def approve_return(
     return_id: str,
     payload: Optional[ReturnActionRequest] = None,
@@ -199,7 +199,7 @@ def approve_return(
     return svc.approve(return_id, current_user, reason=payload.reason if payload else None)
 
 
-@router.post("/returns/{return_id}/reject", response_model=ReturnResponse)
+@router.post("/returns/{return_id}/reject", response_model=ReturnResponse, dependencies=[Depends(require_admin)])
 def reject_return(
     return_id: str,
     payload: Optional[ReturnActionRequest] = None,
@@ -209,7 +209,7 @@ def reject_return(
     return svc.reject(return_id, current_user, reason=payload.reason if payload else None)
 
 
-@router.post("/returns/{return_id}/receive", response_model=ReturnResponse)
+@router.post("/returns/{return_id}/receive", response_model=ReturnResponse, dependencies=[Depends(require_admin)])
 def receive_return(
     return_id: str,
     current_user: User = Depends(get_current_active_user),
@@ -218,7 +218,7 @@ def receive_return(
     return svc.mark_received(return_id, current_user)
 
 
-@router.post("/returns/{return_id}/complete", response_model=ReturnResponse)
+@router.post("/returns/{return_id}/complete", response_model=ReturnResponse, dependencies=[Depends(require_admin)])
 def complete_return(
     return_id: str,
     current_user: User = Depends(get_current_active_user),
@@ -227,7 +227,7 @@ def complete_return(
     return svc.complete(return_id, current_user)
 
 
-@router.post("/returns/{return_id}/refund")
+@router.post("/returns/{return_id}/refund", dependencies=[Depends(require_admin)])
 def initiate_return_refund(
     return_id: str,
     current_user: User = Depends(get_current_active_user),
@@ -241,7 +241,7 @@ def initiate_return_refund(
 # Review moderation (approved reviews drive the published rating)
 # ---------------------------------------------------------------------------
 
-@router.get("/reviews", response_model=List[ReviewResponse])
+@router.get("/reviews", response_model=List[ReviewResponse], dependencies=[Depends(require_admin)])
 def list_reviews_for_moderation(
     status: Optional[str] = None,
     current_user: User = Depends(get_current_active_user),
@@ -253,7 +253,7 @@ def list_reviews_for_moderation(
     return svc.list_reviews_for_moderation(current_user, status)
 
 
-@router.post("/reviews/{review_id}/moderate", response_model=ReviewResponse)
+@router.post("/reviews/{review_id}/moderate", response_model=ReviewResponse, dependencies=[Depends(require_admin)])
 def moderate_review(
     review_id: str,
     payload: ReviewModerationUpdate,

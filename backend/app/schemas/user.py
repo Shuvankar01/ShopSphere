@@ -26,6 +26,11 @@ class UserUpdate(BaseModel):
     email: Optional[EmailStr] = None
 
 class UserResponse(UserBase):
+    # Responses only echo what is already stored. Kept as a plain string so
+    # reserved local demo domains (e.g. the required `admin@shopsphere.local`)
+    # can be returned even though `email-validator` rejects special-use TLDs.
+    # Registration input still goes through `UserBase.email` (EmailStr).
+    email: str
     id: str
     role: str
     is_active: bool

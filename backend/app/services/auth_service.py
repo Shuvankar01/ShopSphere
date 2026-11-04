@@ -38,7 +38,7 @@ class AuthService:
         if not user or not verify_password(password, user.hashed_password):
             raise UnauthorizedException("Incorrect email or password")
         if not user.is_active:
-            raise UnauthorizedException("Inactive user")
+            raise UnauthorizedException()
 
         access_token = create_access_token(subject=user.id)
         refresh_token = create_refresh_token(subject=user.id)
@@ -53,7 +53,7 @@ class AuthService:
     def refresh(self, user_id: str) -> Token:
         user = self.user_repo.get_by_id(user_id)
         if not user or not user.is_active:
-             raise UnauthorizedException("Invalid user")
+            raise UnauthorizedException()
 
         access_token = create_access_token(subject=user.id)
         # Normally we'd rotate refresh tokens, but keeping it simple for frontend expectations

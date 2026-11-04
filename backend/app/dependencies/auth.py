@@ -44,14 +44,14 @@ def get_current_user(
 
     user = db.query(User).filter(User.id == user_id).first()
     if user is None:
-        raise UnauthorizedException("User not found")
+        raise UnauthorizedException()
     if not user.is_active:
-        raise UnauthorizedException("Inactive user")
+        raise UnauthorizedException()
     return user
 
 def get_current_active_user(
     current_user: User = Depends(get_current_user),
 ) -> User:
     if not current_user.is_active:
-        raise UnauthorizedException("Inactive user")
+        raise UnauthorizedException()
     return current_user
