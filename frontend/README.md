@@ -15,7 +15,7 @@ Production-grade React + TypeScript + Tailwind storefront for the **ShopSphere**
 | Public   | `/`, `/products`, `/products/:id`, `/login`, `/register` |
 | Customer | `/dashboard`, `/cart`, `/checkout`, `/orders`, `/orders/:id`, `/wishlist`, `/profile` |
 | Seller   | `/seller/products` (CRUD listings, SKU/brand/specs, variants, image upload), `/seller/inventory` (stock tracking) |
-| Admin    | `/admin`, `/admin/users`, `/admin/orders`, `/admin/products`, `/admin/coupons` |
+| Admin    | `/control-center`, `/control-center/users`, `/control-center/orders`, `/control-center/products`, `/control-center/coupons` (private; not linked from public UI) |
 
 ## Setup
 
