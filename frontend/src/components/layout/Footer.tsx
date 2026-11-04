@@ -19,23 +19,51 @@ export function Footer() {
         <div>
           <h4 className="text-sm font-semibold">Shop</h4>
           <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
-            <li><Link to="/products" className="hover:text-foreground">All products</Link></li>
-            <li><Link to="/" className="hover:text-foreground">Featured</Link></li>
+            <li>
+              <Link to="/products" className="hover:text-foreground">
+                All products
+              </Link>
+            </li>
+            <li>
+              <Link to="/" className="hover:text-foreground">
+                Featured
+              </Link>
+            </li>
           </ul>
         </div>
         <div>
           <h4 className="text-sm font-semibold">Account</h4>
           <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
-            <li><Link to="/login" className="hover:text-foreground">Sign in</Link></li>
-            <li><Link to="/register" className="hover:text-foreground">Create account</Link></li>
-            <li><Link to="/orders" className="hover:text-foreground">Track orders</Link></li>
+            <li>
+              <Link to="/login" className="hover:text-foreground">
+                Sign in
+              </Link>
+            </li>
+            <li>
+              <Link to="/register" className="hover:text-foreground">
+                Create account
+              </Link>
+            </li>
+            <li>
+              <Link to="/orders" className="hover:text-foreground">
+                Track orders
+              </Link>
+            </li>
           </ul>
         </div>
         <div>
           <h4 className="text-sm font-semibold">Sell</h4>
           <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
-            <li><Link to="/seller/products" className="hover:text-foreground">Seller dashboard</Link></li>
-            <li><Link to="/register" className="hover:text-foreground">Become a seller</Link></li>
+            <li>
+              <Link to="/seller/products" className="hover:text-foreground">
+                Seller dashboard
+              </Link>
+            </li>
+            <li>
+              <Link to="/register" className="hover:text-foreground">
+                Become a seller
+              </Link>
+            </li>
           </ul>
         </div>
       </div>

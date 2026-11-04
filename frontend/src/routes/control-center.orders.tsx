@@ -15,7 +15,7 @@ import { RequireAuth } from "@/lib/auth/RequireAuth";
 import { adminApi } from "@/lib/api/admin";
 import { formatCurrency, formatDate } from "@/lib/format";
 
-export const Route = createFileRoute("/admin/orders")({
+export const Route = createFileRoute("/control-center/orders")({
   component: () => (
     <RequireAuth roles={["admin"]}>
       <AdminOrders />
@@ -50,8 +50,16 @@ function AdminOrders() {
                     <TableCell className="font-mono text-xs">#{o.id.slice(0, 8)}</TableCell>
                     <TableCell>{formatDate(o.created_at)}</TableCell>
                     <TableCell>{o.items.length}</TableCell>
-                    <TableCell><Badge variant="outline" className="capitalize">{o.order_status}</Badge></TableCell>
-                    <TableCell><Badge variant="outline" className="capitalize">{o.payment_status}</Badge></TableCell>
+                    <TableCell>
+                      <Badge variant="outline" className="capitalize">
+                        {o.order_status}
+                      </Badge>
+                    </TableCell>
+                    <TableCell>
+                      <Badge variant="outline" className="capitalize">
+                        {o.payment_status}
+                      </Badge>
+                    </TableCell>
                     <TableCell className="text-right">{formatCurrency(o.total_amount)}</TableCell>
                   </TableRow>
                 ))}

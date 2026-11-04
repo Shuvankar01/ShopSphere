@@ -17,14 +17,14 @@ import { adminApi } from "@/lib/api/admin";
 import { formatCurrency, formatDate } from "@/lib/format";
 
 const adminLinks = [
-  { label: "Dashboard", to: "/admin", icon: DollarSign },
-  { label: "Products", to: "/admin/products", icon: Boxes },
-  { label: "Orders", to: "/admin/orders", icon: ShoppingCart },
-  { label: "Users", to: "/admin/users", icon: Users },
-  { label: "Coupons", to: "/admin/coupons", icon: Ticket },
-];
+  { label: "Dashboard", to: "/control-center", icon: DollarSign },
+  { label: "Products", to: "/control-center/products", icon: Boxes },
+  { label: "Orders", to: "/control-center/orders", icon: ShoppingCart },
+  { label: "Users", to: "/control-center/users", icon: Users },
+  { label: "Coupons", to: "/control-center/coupons", icon: Ticket },
+] as const;
 
-export const Route = createFileRoute("/admin/")({
+export const Route = createFileRoute("/control-center/")({
   component: () => (
     <RequireAuth roles={["admin"]}>
       <AdminDashboard />

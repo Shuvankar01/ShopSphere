@@ -14,7 +14,7 @@ import { RequireAuth } from "@/lib/auth/RequireAuth";
 import { adminApi } from "@/lib/api/admin";
 import { formatCurrency } from "@/lib/format";
 
-export const Route = createFileRoute("/admin/products")({
+export const Route = createFileRoute("/control-center/products")({
   component: () => (
     <RequireAuth roles={["admin"]}>
       <AdminProducts />

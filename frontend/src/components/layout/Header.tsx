@@ -143,11 +143,6 @@ export function Header() {
                     </DropdownMenuItem>
                   </>
                 )}
-                {user.role === "admin" && (
-                  <DropdownMenuItem onClick={() => navigate({ to: "/admin" })}>
-                    <LayoutDashboard className="mr-2 h-4 w-4" /> Admin
-                  </DropdownMenuItem>
-                )}
                 <DropdownMenuSeparator />
                 <DropdownMenuItem onClick={logout}>
                   <LogOut className="mr-2 h-4 w-4" /> Sign out

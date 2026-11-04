@@ -41,7 +41,7 @@ import { couponSchema } from "@/lib/schemas";
 import { formatCurrency, formatDate } from "@/lib/format";
 import type { Coupon } from "@/lib/types";
 
-export const Route = createFileRoute("/admin/coupons")({
+export const Route = createFileRoute("/control-center/coupons")({
   component: () => (
     <RequireAuth roles={["admin"]}>
       <AdminCoupons />

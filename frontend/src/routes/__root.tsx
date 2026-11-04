@@ -75,7 +75,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "ShopSphere — Modern marketplace" },
-      { name: "description", content: "Buy, sell, and manage products on ShopSphere — a production e-commerce platform." },
+      {
+        name: "description",
+        content: "Buy, sell, and manage products on ShopSphere — a production e-commerce platform.",
+      },
       { name: "author", content: "ShopSphere" },
       { property: "og:title", content: "ShopSphere — Modern marketplace" },
       { property: "og:description", content: "Buy, sell, and manage products on ShopSphere." },

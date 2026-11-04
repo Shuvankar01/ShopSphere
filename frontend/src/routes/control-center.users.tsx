@@ -15,7 +15,7 @@ import { RequireAuth } from "@/lib/auth/RequireAuth";
 import { adminApi } from "@/lib/api/admin";
 import { formatDate } from "@/lib/format";
 
-export const Route = createFileRoute("/admin/users")({
+export const Route = createFileRoute("/control-center/users")({
   component: () => (
     <RequireAuth roles={["admin"]}>
       <AdminUsers />
@@ -48,7 +48,11 @@ function AdminUsers() {
                   <TableRow key={u.id}>
                     <TableCell className="font-medium">{u.full_name}</TableCell>
                     <TableCell className="text-muted-foreground">{u.email}</TableCell>
-                    <TableCell><Badge variant="outline" className="capitalize">{u.role}</Badge></TableCell>
+                    <TableCell>
+                      <Badge variant="outline" className="capitalize">
+                        {u.role}
+                      </Badge>
+                    </TableCell>
                     <TableCell>
                       {u.is_active ? (
                         <Badge className="bg-accent/15 text-accent-foreground">Active</Badge>
