@@ -1,11 +1,13 @@
 import { Link } from "@tanstack/react-router";
 import { Star } from "lucide-react";
 import { formatCurrency } from "@/lib/format";
+import { resolveImageUrl } from "@/lib/media";
 import type { Product } from "@/lib/types";
 
 export function ProductCard({ product }: { product: Product }) {
   const hasDiscount = product.discount_price != null && product.discount_price < product.price;
   const price = hasDiscount ? product.discount_price! : product.price;
+  const imageSrc = resolveImageUrl(product.image_url || product.images?.[0]?.url);
 
   return (
     <Link
@@ -14,9 +16,9 @@ export function ProductCard({ product }: { product: Product }) {
       className="group flex flex-col overflow-hidden rounded-2xl border border-border/60 bg-card transition-all hover:-translate-y-0.5 hover:shadow-lg"
     >
       <div className="relative aspect-square overflow-hidden bg-muted">
-        {product.image_url || product.images?.[0]?.url ? (
+        {imageSrc ? (
           <img
-            src={product.image_url || product.images?.[0]?.url}
+            src={imageSrc}
             alt={product.name}
             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
           />

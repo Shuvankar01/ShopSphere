@@ -122,13 +122,16 @@ class ProductVariantResponse(BaseModel):
 
 class ProductBase(BaseModel):
     name: str
+    slug: Optional[str] = None
     description: str
+    short_description: Optional[str] = None
     sku: Optional[str] = None
     price: Decimal
     discount_price: Optional[Decimal] = None
     stock: int = 0
     image_url: Optional[str] = None
     specifications: Optional[str] = None  # JSON string of key/value specs
+    highlights: Optional[str] = None  # JSON string of highlights
     category_id: str
     brand_id: Optional[str] = None
 
@@ -153,13 +156,16 @@ class ProductCreate(ProductBase):
 
 class ProductUpdate(BaseModel):
     name: Optional[str] = None
+    slug: Optional[str] = None
     description: Optional[str] = None
+    short_description: Optional[str] = None
     sku: Optional[str] = None
     price: Optional[Decimal] = None
     discount_price: Optional[Decimal] = None
     stock: Optional[int] = None
     image_url: Optional[str] = None
     specifications: Optional[str] = None
+    highlights: Optional[str] = None
     category_id: Optional[str] = None
     brand_id: Optional[str] = None
     is_active: Optional[bool] = None
@@ -168,18 +174,22 @@ class ProductUpdate(BaseModel):
 class ProductResponse(BaseModel):
     id: str
     name: str
+    slug: Optional[str] = None
     description: str
+    short_description: Optional[str] = None
     sku: Optional[str] = None
     price: Decimal
     discount_price: Optional[Decimal] = None
     stock: int
     image_url: Optional[str] = None
     specifications: Optional[str] = None
+    highlights: Optional[str] = None
     category_id: str
     brand_id: Optional[str] = None
     seller_id: str
     is_active: bool
     created_at: datetime
+    updated_at: Optional[datetime] = None
     rating: Optional[Decimal] = None
     review_count: int = 0
     category: Optional[CategoryResponse] = None

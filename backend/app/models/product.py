@@ -48,13 +48,16 @@ class Product(Base):
 
     id = Column(String, primary_key=True, default=lambda: str(uuid.uuid4()), index=True)
     name = Column(String(200), nullable=False, index=True)
+    slug = Column(String(255), nullable=True, unique=True, index=True)
     description = Column(Text, nullable=False)
+    short_description = Column(Text, nullable=True)
     sku = Column(String(100), nullable=True, unique=True, index=True)
     price = Column(Numeric(10, 2), nullable=False)
     discount_price = Column(Numeric(10, 2), nullable=True)
     stock = Column(Integer, nullable=False, default=0)
     image_url = Column(String(1000), nullable=True)
     specifications = Column(Text, nullable=True)         # JSON string of key/value specs
+    highlights = Column(Text, nullable=True)             # JSON string of highlights
     rating = Column(Numeric(3, 2), nullable=True)
     review_count = Column(Integer, nullable=False, default=0)
     is_active = Column(Boolean, nullable=False, default=True)
