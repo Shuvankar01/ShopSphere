@@ -13,6 +13,9 @@ import { registerSchema } from "@/lib/schemas";
 import { useAuth } from "@/lib/auth/AuthContext";
 
 export const Route = createFileRoute("/register")({
+  validateSearch: (s: Record<string, unknown>): { redirect?: string } => ({
+    redirect: typeof s.redirect === "string" ? s.redirect : undefined,
+  }),
   component: RegisterPage,
 });
 
@@ -21,6 +24,7 @@ type FormValues = z.infer<typeof registerSchema>;
 function RegisterPage() {
   const { register: registerUser } = useAuth();
   const navigate = useNavigate();
+  const { redirect } = Route.useSearch();
   const [loading, setLoading] = useState(false);
   const {
     register,
@@ -40,7 +44,11 @@ function RegisterPage() {
     try {
       await registerUser(values);
       toast.success("Account created");
-      navigate({ to: "/dashboard" });
+      const target =
+        redirect && redirect.startsWith("/") && !redirect.startsWith("//")
+          ? redirect
+          : "/dashboard";
+      navigate({ to: target });
     } catch (e) {
       toast.error((e as Error).message || "Could not register");
     } finally {
@@ -59,7 +67,9 @@ function RegisterPage() {
           <div className="space-y-1.5">
             <Label htmlFor="full_name">Full name</Label>
             <Input id="full_name" autoComplete="name" {...register("full_name")} />
-            {errors.full_name && <p className="text-xs text-destructive">{errors.full_name.message}</p>}
+            {errors.full_name && (
+              <p className="text-xs text-destructive">{errors.full_name.message}</p>
+            )}
           </div>
           <div className="space-y-1.5">
             <Label htmlFor="email">Email</Label>
@@ -68,8 +78,15 @@ function RegisterPage() {
           </div>
           <div className="space-y-1.5">
             <Label htmlFor="password">Password</Label>
-            <Input id="password" type="password" autoComplete="new-password" {...register("password")} />
-            {errors.password && <p className="text-xs text-destructive">{errors.password.message}</p>}
+            <Input
+              id="password"
+              type="password"
+              autoComplete="new-password"
+              {...register("password")}
+            />
+            {errors.password && (
+              <p className="text-xs text-destructive">{errors.password.message}</p>
+            )}
           </div>
           <div className="space-y-2">
             <Label>I want to</Label>
@@ -78,11 +95,17 @@ function RegisterPage() {
               onValueChange={(v) => setValue("role", v as "customer" | "seller")}
               className="grid grid-cols-2 gap-2"
             >
-              <Label htmlFor="r-customer" className="flex cursor-pointer items-center gap-2 rounded-md border border-input p-3 hover:bg-muted/40 has-[:checked]:border-accent has-[:checked]:bg-accent/10">
+              <Label
+                htmlFor="r-customer"
+                className="flex cursor-pointer items-center gap-2 rounded-md border border-input p-3 hover:bg-muted/40 has-[:checked]:border-accent has-[:checked]:bg-accent/10"
+              >
                 <RadioGroupItem id="r-customer" value="customer" />
                 <span className="text-sm">Shop</span>
               </Label>
-              <Label htmlFor="r-seller" className="flex cursor-pointer items-center gap-2 rounded-md border border-input p-3 hover:bg-muted/40 has-[:checked]:border-accent has-[:checked]:bg-accent/10">
+              <Label
+                htmlFor="r-seller"
+                className="flex cursor-pointer items-center gap-2 rounded-md border border-input p-3 hover:bg-muted/40 has-[:checked]:border-accent has-[:checked]:bg-accent/10"
+              >
                 <RadioGroupItem id="r-seller" value="seller" />
                 <span className="text-sm">Sell</span>
               </Label>
@@ -94,7 +117,11 @@ function RegisterPage() {
         </form>
         <p className="mt-6 text-center text-sm text-muted-foreground">
           Already have an account?{" "}
-          <Link to="/login" className="font-medium text-accent hover:underline">
+          <Link
+            to="/login"
+            search={{ redirect }}
+            className="font-medium text-accent hover:underline"
+          >
             Sign in
           </Link>
         </p>

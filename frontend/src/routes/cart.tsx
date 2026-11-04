@@ -12,6 +12,7 @@ import { RequireAuth } from "@/lib/auth/RequireAuth";
 import { useCart } from "@/hooks/useCart";
 import { cartApi } from "@/lib/api/cart";
 import { formatCurrency } from "@/lib/format";
+import { resolveImageUrl } from "@/lib/media";
 
 export const Route = createFileRoute("/cart")({
   component: () => (
@@ -77,18 +78,15 @@ function CartPage() {
               {cart.data.items.map((item) => {
                 const p = item.product;
                 const price = p.discount_price ?? p.price;
+                const imageSrc = resolveImageUrl(p.image_url || p.images?.[0]?.url);
                 return (
                   <div
                     key={item.id}
                     className="flex gap-4 rounded-2xl border border-border/60 bg-card p-4"
                   >
                     <div className="h-24 w-24 overflow-hidden rounded-xl bg-muted">
-                      {(p.image_url || p.images?.[0]?.url) && (
-                        <img
-                          src={p.image_url || p.images?.[0]?.url}
-                          alt={p.name}
-                          className="h-full w-full object-cover"
-                        />
+                      {imageSrc && (
+                        <img src={imageSrc} alt={p.name} className="h-full w-full object-cover" />
                       )}
                     </div>
                     <div className="flex flex-1 flex-col">

@@ -41,7 +41,9 @@ function OrdersPage() {
         ) : !orders.data?.length ? (
           <div className="mt-12 rounded-2xl border border-dashed border-border bg-muted/20 p-12 text-center">
             <p className="text-muted-foreground">You haven't placed any orders yet.</p>
-            <Link to="/products"><Button className="mt-6">Start shopping</Button></Link>
+            <Link to="/products">
+              <Button className="mt-6">Start shopping</Button>
+            </Link>
           </div>
         ) : (
           <div className="mt-8 space-y-3">

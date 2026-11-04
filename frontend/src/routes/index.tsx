@@ -7,11 +7,40 @@ import { Button } from "@/components/ui/button";
 import { categoriesApi } from "@/lib/api/categories";
 import { productsApi } from "@/lib/api/products";
 
+// Deterministic hero still-life built from the existing local catalog assets.
+// Keeping it static avoids layout shift and guarantees the four panels are
+// never blank while the featured-products request is in flight.
+const HERO_PANELS = [
+  {
+    src: "/images/products/electronics/smartphone-novax.svg",
+    alt: "NovaTech Nova X smartphone",
+    label: "Mobile",
+  },
+  {
+    src: "/images/products/computers/laptop-probook14.svg",
+    alt: "Vertex ProBook 14 laptop",
+    label: "Computing",
+  },
+  {
+    src: "/images/products/footwear/sneakers-urban.svg",
+    alt: "Stride Urban sneakers",
+    label: "Footwear",
+  },
+  {
+    src: "/images/products/home/blender-quickblend.svg",
+    alt: "Hearthly QuickBlend mixer",
+    label: "Home",
+  },
+] as const;
+
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "ShopSphere — Modern marketplace" },
-      { name: "description", content: "Discover curated products from verified sellers. Fast shipping, secure checkout." },
+      {
+        name: "description",
+        content: "Discover curated products from verified sellers. Fast shipping, secure checkout.",
+      },
       { property: "og:title", content: "ShopSphere — Modern marketplace" },
       { property: "og:description", content: "Discover curated products from verified sellers." },
     ],
@@ -53,19 +82,37 @@ function Home() {
                 </Button>
               </Link>
               <Link to="/register">
-                <Button size="lg" variant="outline">Become a seller</Button>
+                <Button size="lg" variant="outline">
+                  Become a seller
+                </Button>
               </Link>
             </div>
             <div className="mt-10 flex flex-wrap gap-6 text-sm text-muted-foreground">
-              <div className="flex items-center gap-2"><Truck className="h-4 w-4 text-accent" /> Free shipping over $50</div>
-              <div className="flex items-center gap-2"><ShieldCheck className="h-4 w-4 text-accent" /> Buyer protection</div>
+              <div className="flex items-center gap-2">
+                <Truck className="h-4 w-4 text-accent" /> Free shipping over $50
+              </div>
+              <div className="flex items-center gap-2">
+                <ShieldCheck className="h-4 w-4 text-accent" /> Buyer protection
+              </div>
             </div>
           </div>
           <div className="relative hidden md:block">
             <div className="relative aspect-square overflow-hidden rounded-3xl border border-border/60 bg-gradient-to-br from-muted via-background to-accent/20 shadow-xl">
-              <div className="absolute inset-0 grid grid-cols-2 grid-rows-2 gap-3 p-6">
-                {[1, 2, 3, 4].map((i) => (
-                  <div key={i} className="rounded-2xl bg-card shadow-sm" />
+              <div className="absolute inset-0 grid grid-cols-2 grid-rows-2 gap-3 p-4 sm:p-6">
+                {HERO_PANELS.map((panel) => (
+                  <div
+                    key={panel.src}
+                    className="group/panel relative overflow-hidden rounded-2xl border border-border/50 bg-card shadow-sm"
+                  >
+                    <img
+                      src={panel.src}
+                      alt={panel.alt}
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover/panel:scale-105"
+                    />
+                    <span className="absolute inset-x-2 bottom-2 rounded-lg bg-background/85 px-2 py-1 text-[10px] font-medium text-foreground backdrop-blur-sm">
+                      {panel.label}
+                    </span>
+                  </div>
                 ))}
               </div>
             </div>

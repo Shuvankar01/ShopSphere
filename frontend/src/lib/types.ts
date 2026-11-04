@@ -101,21 +101,10 @@ export type OrderStatus =
   | "delivered"
   | "cancelled";
 
-export type PaymentStatus =
-  | "pending"
-  | "paid"
-  | "failed"
-  | "refunded"
-  | "partially_refunded";
+export type PaymentStatus = "pending" | "paid" | "failed" | "refunded" | "partially_refunded";
 
 export type ShipmentStatus =
-  | "pending"
-  | "processing"
-  | "packed"
-  | "shipped"
-  | "out_for_delivery"
-  | "delivered"
-  | "cancelled";
+  "pending" | "processing" | "packed" | "shipped" | "out_for_delivery" | "delivered" | "cancelled";
 
 export interface OrderItem {
   id: string;
@@ -228,12 +217,7 @@ export interface CheckoutQuote {
 }
 
 export type PaymentTransactionStatus =
-  | "pending"
-  | "succeeded"
-  | "failed"
-  | "cancelled"
-  | "refunded"
-  | "partially_refunded";
+  "pending" | "succeeded" | "failed" | "cancelled" | "refunded" | "partially_refunded";
 
 export interface PaymentTransaction {
   id: string;
@@ -261,12 +245,7 @@ export interface Refund {
 }
 
 export type ReturnStatus =
-  | "requested"
-  | "approved"
-  | "rejected"
-  | "received"
-  | "completed"
-  | "cancelled";
+  "requested" | "approved" | "rejected" | "received" | "completed" | "cancelled";
 
 export interface ReturnItem {
   id: string;

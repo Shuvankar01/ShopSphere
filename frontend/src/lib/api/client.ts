@@ -5,7 +5,11 @@ const BASE_URL =
   "http://localhost:8000";
 
 export class ApiError extends Error {
-  constructor(public status: number, message: string, public body?: unknown) {
+  constructor(
+    public status: number,
+    message: string,
+    public body?: unknown,
+  ) {
     super(message);
   }
 }
@@ -73,12 +77,7 @@ export async function request<T>(path: string, opts: RequestOptions = {}): Promi
   const res = await fetch(buildUrl(path, query), {
     ...rest,
     headers: h,
-    body:
-      body === undefined
-        ? undefined
-        : body instanceof FormData
-          ? body
-          : JSON.stringify(body),
+    body: body === undefined ? undefined : body instanceof FormData ? body : JSON.stringify(body),
   });
 
   if (res.status === 401 && auth && !_retry) {
@@ -103,7 +102,9 @@ export async function request<T>(path: string, opts: RequestOptions = {}): Promi
 
   if (res.status === 204) return undefined as T;
   const ct = res.headers.get("content-type") || "";
-  return (ct.includes("application/json") ? await res.json() : ((await res.text()) as unknown)) as T;
+  return (
+    ct.includes("application/json") ? await res.json() : ((await res.text()) as unknown)
+  ) as T;
 }
 
 export const api = {

@@ -88,5 +88,5 @@ export const checkoutSchema = z.object({
   city: z.string().trim().min(2).max(100),
   postal_code: z.string().trim().min(2).max(20),
   country: z.string().trim().min(2).max(100),
-  payment_method: z.enum(["card", "paypal", "cod"]),
+  payment_method: z.enum(["card", "cod"]),
 });

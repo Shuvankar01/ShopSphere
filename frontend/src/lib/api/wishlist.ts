@@ -1,12 +1,18 @@
 import { api } from "./client";
-import { mapProduct } from "./products";
+import { mapProduct, type ProductRaw } from "./products";
 import type { Cart, Wishlist } from "@/lib/types";
 
 export const wishlistApi = {
   get: () =>
     api.get<Wishlist>("/api/wishlist").then((w) => ({
       ...w,
-      items: (w.items ?? []).map((i) => ({ ...i, product: mapProduct(i.product) })),
+      items: (w.items ?? []).map((i) => {
+        const raw = i as unknown as Record<string, unknown>;
+        return {
+          ...(raw as Record<string, unknown>),
+          product: mapProduct(raw.product as unknown as ProductRaw),
+        } as unknown as Wishlist["items"][number];
+      }),
     })),
   add: (productId: string) => api.post<Wishlist>(`/api/wishlist/add`, { product_id: productId }),
   remove: (productId: string) => api.del<Wishlist>(`/api/wishlist/remove/${productId}`),

@@ -124,9 +124,8 @@ function CheckoutPage() {
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="card">Credit / debit card</SelectItem>
-                  <SelectItem value="paypal">PayPal</SelectItem>
-                  <SelectItem value="cod">Cash on delivery</SelectItem>
+                  <SelectItem value="card">Demo card (no charge)</SelectItem>
+                  <SelectItem value="cod">Cash on delivery (demo)</SelectItem>
                 </SelectContent>
               </Select>
             </div>

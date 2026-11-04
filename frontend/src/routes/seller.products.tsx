@@ -41,6 +41,7 @@ import { categoriesApi } from "@/lib/api/categories";
 import { brandsApi } from "@/lib/api/brands";
 import { productSchema, variantSchema } from "@/lib/schemas";
 import { formatCurrency } from "@/lib/format";
+import { resolveImageUrl } from "@/lib/media";
 import type { Brand, Product, ProductVariant } from "@/lib/types";
 import { useAuth } from "@/lib/auth/AuthContext";
 
@@ -67,8 +68,7 @@ function SellerProducts() {
     // catalog and includes soft-deleted (inactive) products so they can be
     // restored. For sellers a client-supplied seller_id is overridden; for
     // admins it keeps the page scoped to their own listings.
-    queryFn: () =>
-      productsApi.list({ limit: 100, include_inactive: true, seller_id: user?.id }),
+    queryFn: () => productsApi.list({ limit: 100, include_inactive: true, seller_id: user?.id }),
     enabled: !!user?.id,
   });
   const categories = useQuery({ queryKey: ["categories"], queryFn: () => categoriesApi.list() });
@@ -439,7 +439,7 @@ function ImageManager({ product }: { product: Product }) {
             className="group relative overflow-hidden rounded-lg border border-border/60"
           >
             <img
-              src={img.url}
+              src={resolveImageUrl(img.url)}
               alt={img.alt_text ?? ""}
               className="aspect-square w-full object-cover"
             />

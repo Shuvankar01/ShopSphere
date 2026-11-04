@@ -1,17 +1,19 @@
 import { api } from "./client";
-import { num, numOrNull } from "./normalize";
-import { mapProduct } from "./products";
+import { num } from "./normalize";
+import { mapProduct, type ProductRaw } from "./products";
 import type { Cart } from "@/lib/types";
 
 /** Convert Decimal-string money fields from the wire into numbers. */
 export function mapCart(c: Cart): Cart {
   return {
     ...c,
-    items: (c.items ?? []).map((i) => ({
-      ...i,
-      unit_price: num(i.unit_price) ?? 0,
-      product: mapProduct(i.product),
-    })),
+    items: (c.items ?? []).map((i) => {
+      const raw = i as unknown as Record<string, unknown>;
+      const item: Record<string, unknown> = { ...(raw as Record<string, unknown>) };
+      item.unit_price = num(raw.unit_price) ?? 0;
+      item.product = mapProduct(raw.product as unknown as ProductRaw);
+      return item as unknown as Cart["items"][number];
+    }),
     subtotal: num(c.subtotal) ?? 0,
     discount_amount: num(c.discount_amount) ?? 0,
     total: num(c.total) ?? 0,

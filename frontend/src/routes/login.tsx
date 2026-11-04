@@ -40,7 +40,13 @@ function LoginPage() {
     try {
       await login(values.email, values.password);
       toast.success("Welcome back");
-      navigate({ to: redirect || "/dashboard" });
+      // Only allow internal redirects; never treat the query param as an
+      // arbitrary external URL.
+      const target =
+        redirect && redirect.startsWith("/") && !redirect.startsWith("//")
+          ? redirect
+          : "/dashboard";
+      navigate({ to: target });
     } catch (e) {
       toast.error((e as Error).message || "Invalid credentials");
     } finally {
@@ -52,9 +58,7 @@ function LoginPage() {
     <AppShell>
       <div className="mx-auto flex min-h-[70vh] max-w-md flex-col justify-center px-4 py-12">
         <h1 className="font-display text-3xl font-semibold">Sign in</h1>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Welcome back to ShopSphere.
-        </p>
+        <p className="mt-1 text-sm text-muted-foreground">Welcome back to ShopSphere.</p>
         <form onSubmit={handleSubmit(onSubmit)} className="mt-8 space-y-4">
           <div className="space-y-1.5">
             <Label htmlFor="email">Email</Label>
@@ -63,8 +67,15 @@ function LoginPage() {
           </div>
           <div className="space-y-1.5">
             <Label htmlFor="password">Password</Label>
-            <Input id="password" type="password" autoComplete="current-password" {...register("password")} />
-            {errors.password && <p className="text-xs text-destructive">{errors.password.message}</p>}
+            <Input
+              id="password"
+              type="password"
+              autoComplete="current-password"
+              {...register("password")}
+            />
+            {errors.password && (
+              <p className="text-xs text-destructive">{errors.password.message}</p>
+            )}
           </div>
           <Button type="submit" className="w-full" disabled={loading}>
             {loading ? "Signing in…" : "Sign in"}
@@ -72,7 +83,11 @@ function LoginPage() {
         </form>
         <p className="mt-6 text-center text-sm text-muted-foreground">
           New here?{" "}
-          <Link to="/register" className="font-medium text-accent hover:underline">
+          <Link
+            to="/register"
+            search={{ redirect }}
+            className="font-medium text-accent hover:underline"
+          >
             Create an account
           </Link>
         </p>
