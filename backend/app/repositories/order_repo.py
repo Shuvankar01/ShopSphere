@@ -1,10 +1,13 @@
+from datetime import datetime, timedelta
 from decimal import Decimal
-from typing import List, Optional
+from typing import List, Optional, Tuple
 
-from sqlalchemy import desc
-from sqlalchemy.orm import Session
+from sqlalchemy import desc, func, or_
+from sqlalchemy.orm import Session, joinedload, selectinload
 
 from app.models.order import Order, OrderItem, OrderStatusHistory
+from app.models.product import Product
+from app.models.user import User
 from app.schemas.order import OrderCreate
 
 
@@ -21,6 +24,58 @@ class OrderRepository:
     def get_all_orders(self) -> List[Order]:
         return self.db.query(Order).order_by(desc(Order.created_at)).all()
 
+    def get_all_orders_filtered(
+        self,
+        q: Optional[str] = None,
+        order_status: Optional[str] = None,
+        payment_status: Optional[str] = None,
+        from_date: Optional[str] = None,
+        to_date: Optional[str] = None,
+        skip: int = 0,
+        limit: int = 24,
+    ) -> Tuple[List[Order], int]:
+        """Admin listing of all orders with search and filters.
+
+        `q` matches order id (prefix) or customer name/email.
+        Date bounds are inclusive on `created_at` (ISO strings accepted).
+        """
+        query = (
+            self.db.query(Order)
+            .options(
+                joinedload(Order.customer),
+                selectinload(Order.items).selectinload(OrderItem.product),
+            )
+        )
+
+        if q:
+            like = f"%{q}%"
+            query = query.join(User, User.id == Order.user_id, isouter=True).filter(
+                or_(
+                    Order.id.ilike(f"{q}%"),
+                    User.full_name.ilike(like),
+                    User.email.ilike(like),
+                )
+            )
+        if order_status:
+            query = query.filter(Order.order_status == order_status)
+        if payment_status:
+            query = query.filter(Order.payment_status == payment_status)
+        if from_date:
+            query = query.filter(Order.created_at >= datetime.fromisoformat(from_date))
+        if to_date:
+            # Inclusive end of day.
+            end = datetime.fromisoformat(to_date) + timedelta(days=1)
+            query = query.filter(Order.created_at < end)
+
+        total = query.count()
+        orders = (
+            query.order_by(desc(Order.created_at))
+            .offset(skip)
+            .limit(limit)
+            .all()
+        )
+        return orders, total
+
     def get_total_count(self) -> int:
         return self.db.query(Order).count()
 
@@ -34,6 +89,50 @@ class OrderRepository:
 
     def get_order_items(self, order_id: str) -> List[OrderItem]:
         return self.db.query(OrderItem).filter(OrderItem.order_id == order_id).all()
+
+    # ------------------------------------------------------------------
+    # Seller-scoped reads. Ownership is always enforced with a JOIN on
+    # products.seller_id, never by trusting a client-supplied id.
+    # ------------------------------------------------------------------
+
+    def get_seller_orders(self, seller_id: str) -> List[Order]:
+        return (
+            self.db.query(Order)
+            .join(OrderItem, OrderItem.order_id == Order.id)
+            .join(Product, Product.id == OrderItem.product_id)
+            .filter(Product.seller_id == seller_id)
+            .distinct()
+            .order_by(desc(Order.created_at))
+            .all()
+        )
+
+    def get_seller_order(self, order_id: str, seller_id: str) -> Order | None:
+        return (
+            self.db.query(Order)
+            .join(OrderItem, OrderItem.order_id == Order.id)
+            .join(Product, Product.id == OrderItem.product_id)
+            .filter(Order.id == order_id, Product.seller_id == seller_id)
+            .distinct()
+            .first()
+        )
+
+    def get_seller_line_items(self, order_id: str, seller_id: str) -> List[OrderItem]:
+        return (
+            self.db.query(OrderItem)
+            .join(Product, Product.id == OrderItem.product_id)
+            .filter(OrderItem.order_id == order_id, Product.seller_id == seller_id)
+            .all()
+        )
+
+    def get_all_seller_ids(self, order_id: str) -> set[str]:
+        rows = (
+            self.db.query(Product.seller_id)
+            .join(OrderItem, OrderItem.product_id == Product.id)
+            .filter(OrderItem.order_id == order_id)
+            .distinct()
+            .all()
+        )
+        return {row[0] for row in rows if row[0]}
 
     def has_paid_purchase(self, user_id: str, product_id: str, delivered: bool = False) -> bool:
         """Backend order-data check used for review eligibility / verified badge."""
@@ -65,6 +164,7 @@ class OrderRepository:
         shipping_address: str,
         shipping_address_snapshot: Optional[str] = None,
         coupon_id: Optional[str] = None,
+        expected_delivery_date=None,
     ) -> Order:
         """Build and persist the order row (no commit — caller commits so that
         inventory reservations and order creation are atomic)."""
@@ -80,6 +180,7 @@ class OrderRepository:
             shipping_address=shipping_address,
             shipping_address_snapshot=shipping_address_snapshot,
             coupon_id=coupon_id,
+            expected_delivery_date=expected_delivery_date,
         )
         self.db.add(db_order)
         self.db.flush()
@@ -110,6 +211,17 @@ class OrderRepository:
     def set_shipment_status(self, order: Order, shipment_status: str) -> None:
         order.shipment_status = shipment_status
 
+    def set_expected_delivery(self, order: Order, when) -> None:
+        """Persist the estimate computed once at creation (never on read)."""
+        order.expected_delivery_date = when
+
+    def set_delivered_at(self, order: Order, when) -> None:
+        order.delivered_at = when
+
+    def set_cancellation(self, order: Order, when, reason: Optional[str]) -> None:
+        order.cancelled_at = when
+        order.cancellation_reason = reason
+
     def add_status_history(
         self,
         order_id: str,
@@ -117,6 +229,8 @@ class OrderRepository:
         to_status: str,
         changed_by: Optional[str] = None,
         note: Optional[str] = None,
+        location: Optional[str] = None,
+        description: Optional[str] = None,
     ) -> OrderStatusHistory:
         """Append an order status history row (no commit — caller commits)."""
         row = OrderStatusHistory(
@@ -125,6 +239,8 @@ class OrderRepository:
             to_status=to_status,
             changed_by=changed_by,
             note=note,
+            location=location,
+            description=description,
         )
         self.db.add(row)
         return row

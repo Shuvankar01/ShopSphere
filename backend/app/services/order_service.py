@@ -8,6 +8,7 @@ reservation, coupon usage recording and the cart clear share one transaction.
 from __future__ import annotations
 
 import json
+from datetime import datetime, timezone
 from decimal import Decimal, ROUND_HALF_UP
 from typing import List, Optional
 
@@ -24,9 +25,11 @@ from app.repositories.address_repo import AddressRepository
 from app.repositories.cart_repo import CartRepository
 from app.repositories.coupon_repo import CouponLine, CouponRepository
 from app.repositories.inventory_repo import InventoryRepository
+from app.repositories.notification_repo import NotificationRepository
 from app.repositories.order_repo import OrderRepository
 from app.repositories.payment_repo import PaymentRepository
 from app.schemas.order import (
+    CancelOrderRequest,
     OrderCreate,
     OrderResponse,
     OrderStatusUpdate,
@@ -34,6 +37,8 @@ from app.schemas.order import (
 from app.services import shipping
 
 # Controlled order lifecycle. No arbitrary strings — every move must be in the table.
+# Return milestones are included so the order detail can narrate them; they are
+# driven by the returns domain (ReturnService), not typed in by the client.
 VALID_TRANSITIONS = {
     "pending": {"confirmed", "cancelled"},
     "confirmed": {"processing", "cancelled"},
@@ -41,12 +46,31 @@ VALID_TRANSITIONS = {
     "packed": {"shipped", "cancelled"},
     "shipped": {"out_for_delivery"},
     "out_for_delivery": {"delivered"},
-    "delivered": set(),
+    "delivered": {"return_requested"},
+    "return_requested": {"return_approved", "return_rejected"},
+    "return_approved": {"return_picked_up"},
+    "return_picked_up": {"returned"},
+    "returned": {"refunded"},
+    "return_rejected": set(),
+    "refunded": set(),
     "cancelled": set(),
 }
 
 # Customers may cancel only before the order ships.
 CUSTOMER_CANCELLABLE = {"pending", "confirmed", "processing", "packed"}
+
+# The normal forward fulfillment path. Transitions off this path (cancellation,
+# return milestones, any backward/skip move initiated by an admin) are
+# "exceptional overrides" and require a recorded reason.
+NORMAL_FULFILLMENT_PATH = [
+    "pending",
+    "confirmed",
+    "processing",
+    "packed",
+    "shipped",
+    "out_for_delivery",
+    "delivered",
+]
 
 _SHIPMENT_STATUS_BY_ORDER = {
     "shipped": "shipped",
@@ -74,6 +98,8 @@ class OrderService:
         coupon_repo: Optional[CouponRepository] = None,
         payment_repo: Optional[PaymentRepository] = None,
         address_repo: Optional[AddressRepository] = None,
+        notification_repo: Optional[NotificationRepository] = None,
+        audit_service=None,
     ):
         self.order_repo = order_repo
         self.cart_repo = cart_repo
@@ -81,6 +107,33 @@ class OrderService:
         self.coupon_repo = coupon_repo
         self.payment_repo = payment_repo
         self.address_repo = address_repo
+        self.notification_repo = notification_repo
+        self.audit_service = audit_service
+
+    # ------------------------------------------------------------------
+    # Notifications / audit
+    # ------------------------------------------------------------------
+
+    def _notify(self, order: Order, title: str, body: str) -> None:
+        if self.notification_repo is None or not order.user_id:
+            return
+        self.notification_repo.create(
+            order.user_id, title, body, type_="order"
+        )
+
+    def _audit(self, actor: User, action: str, order: Order, details: str) -> None:
+        if self.audit_service is None:
+            return
+        try:
+            self.audit_service.create(
+                actor=actor,
+                action=action,
+                entity="order",
+                entity_id=order.id,
+                details=details,
+            )
+        except Exception:  # never let audit logging break a committed action
+            logger.exception("Failed to write audit log for %s", action)
 
     # ------------------------------------------------------------------
     # Checkout
@@ -145,12 +198,8 @@ class OrderService:
                 raise BadRequestException(
                     f"Product '{item.product_id}' is no longer available"
                 )
-            price = (
-                product.discount_price
-                if product.discount_price is not None
-                else product.price
-            )
-            price = _money(price)
+            # Selling price in INR; legacy discount_price was migrated away.
+            price = _money(product.price)
             item_total += price * item.quantity
             items_data.append(
                 {
@@ -165,11 +214,7 @@ class OrderService:
                     id=product.id,
                     category_id=product.category_id,
                     price=price,
-                    discount_price=(
-                        product.discount_price
-                        if product.discount_price is not None
-                        else None
-                    ),
+                    discount_price=None,
                     quantity=item.quantity,
                     is_active=product.is_active,
                 )
@@ -253,13 +298,20 @@ class OrderService:
             shipping_address=shipping_address,
             shipping_address_snapshot=snapshot_json,
             coupon_id=coupon_id,
+            # Deterministic estimate stored once; never recomputed on read.
+            expected_delivery_date=shipping.expected_delivery_at(
+                order_in.shipping_method
+            ),
         )
+        location, description = shipping.tracking_event_for(order.order_status)
         self.order_repo.add_status_history(
             order_id=order.id,
             from_status=None,
             to_status=order.order_status,
             changed_by=current_user.id,
             note="Order placed",
+            location=location,
+            description=description,
         )
 
         # Reserve inventory for each item atomically (row-level locks prevent
@@ -305,7 +357,7 @@ class OrderService:
                     items=coupon_lines,
                     order_id=order.id,
                 )
-            except BadRequestException as e:
+            except BadRequestException:
                 self.inventory_repo.db.rollback()
                 raise
 
@@ -338,12 +390,65 @@ class OrderService:
             raise NotFoundException("Order not found")
         return OrderResponse.model_validate(order)
 
+    def get_all_orders_admin(
+        self,
+        current_user: User,
+        q: Optional[str] = None,
+        order_status: Optional[str] = None,
+        payment_status: Optional[str] = None,
+        from_date: Optional[str] = None,
+        to_date: Optional[str] = None,
+        page: int = 1,
+        limit: int = 24,
+    ) -> dict:
+        """Admin listing of all orders across all sellers, with search and filters."""
+        if current_user.role != "admin":
+            raise ForbiddenException("Admin access required")
+        skip = (page - 1) * limit
+        orders, total = self.order_repo.get_all_orders_filtered(
+            q=q,
+            order_status=order_status,
+            payment_status=payment_status,
+            from_date=from_date,
+            to_date=to_date,
+            skip=skip,
+            limit=limit,
+        )
+        return {
+            "items": [OrderResponse.model_validate(o) for o in orders],
+            "total": total,
+            "page": page,
+            "limit": limit,
+        }
+
     # ------------------------------------------------------------------
     # Lifecycle
     # ------------------------------------------------------------------
 
     def can_transition(self, current_status: str, new_status: str) -> bool:
         return new_status in VALID_TRANSITIONS.get(current_status, set())
+
+    def _is_exceptional_override(self, old_status: str, new_status: str) -> bool:
+        """An admin override is "exceptional" when it leaves the normal forward
+        fulfillment path — i.e. cancellation, return/refund milestones driven
+        directly by admin, or any non-sequential move. Those require a reason."""
+        try:
+            old_idx = NORMAL_FULFILLMENT_PATH.index(old_status)
+            new_idx = NORMAL_FULFILLMENT_PATH.index(new_status)
+        except ValueError:
+            # Return/refund milestones or cancelled — always exceptional.
+            return True
+        # Normal forward step on the fulfillment path is not exceptional.
+        return new_idx != old_idx + 1
+
+    def _notify_sellers(self, order: Order, title: str, body: str) -> None:
+        """Notify every seller with items in this order (demo: one notification
+        per seller; never touches real courier/GPS data)."""
+        if self.notification_repo is None:
+            return
+        seller_ids = self.order_repo.get_all_seller_ids(order.id)
+        for seller_id in seller_ids:
+            self.notification_repo.create(seller_id, title, body, type_="order")
 
     def _leave_admin_only(self, current_user: User) -> None:
         if current_user.role != "admin":
@@ -382,7 +487,13 @@ class OrderService:
         refund = self.payment_repo.create_refund(payment, _money(order.total_amount), reason="Order cancelled")
         self.payment_repo.complete_refund(refund, payment, order)
 
-    def cancel_order(self, order_id: str, current_user: User, reason: Optional[str] = None) -> OrderResponse:
+    def cancel_order(
+        self,
+        order_id: str,
+        current_user: User,
+        reason: Optional[str] = None,
+        explanation: Optional[str] = None,
+    ) -> OrderResponse:
         order = self.order_repo.get_order(order_id)
         if not order:
             raise NotFoundException("Order not found")
@@ -396,22 +507,98 @@ class OrderService:
             raise BadRequestException(
                 f"Order cannot be cancelled from state '{order.order_status}'"
             )
+        if not reason:
+            raise BadRequestException("Cancellation reason is required")
 
         old_status = order.order_status
+        # Build a human-readable reason from the structured key + optional explanation
+        reason_map = CancelOrderRequest.CANCELLATION_REASONS
+        reason_label = reason_map.get(reason, reason)
+        persisted_reason = reason_label
+        if explanation:
+            persisted_reason += f": {explanation}"
+        if admin and not owner:
+            persisted_reason = f"Admin override: {persisted_reason}"
+
         self._release_stock(order)
         self._auto_refund_if_paid(order)
         self.order_repo.set_shipment_status(order, "cancelled")
+        self.order_repo.set_cancellation(
+            order, datetime.now(timezone.utc), persisted_reason
+        )
         self.order_repo.update_order_status(order, "cancelled")
+        location, description = shipping.tracking_event_for("cancelled")
         self.order_repo.add_status_history(
             order_id=order.id,
             from_status=old_status,
             to_status="cancelled",
             changed_by=current_user.id,
-            note=reason or "Cancelled",
+            note=persisted_reason,
+            location=location,
+            description=description,
         )
         self.inventory_repo.db.commit()
+        self._notify(
+            order,
+            "Order cancelled",
+            f"{order.id[:8].upper()} was cancelled. Reason: {persisted_reason}",
+        )
+        if self.notification_repo is not None:
+            self.notification_repo.db.commit()
+        self._audit(
+            current_user,
+            "order.cancel",
+            order,
+            f"Cancelled from '{old_status}'. Reason: {persisted_reason}",
+        )
         logger.info(f"Order {order.id} cancelled by user {current_user.id}")
         return OrderResponse.model_validate(order)
+
+    def sync_return_status(
+        self,
+        order: Order,
+        new_status: str,
+        actor_id: Optional[str],
+        note: str,
+    ) -> None:
+        """Advance the order's return milestone from the returns domain.
+
+        Called only by ReturnService; no client can post these transitions
+        directly to the admin order-status endpoint for a return they do not
+        own through a Return row.
+        """
+        allowed = VALID_TRANSITIONS.get(order.order_status, set())
+        if new_status not in allowed and order.order_status != new_status:
+            logger.warning(
+                "Return sync skipped: order %s cannot move %s -> %s",
+                order.id,
+                order.order_status,
+                new_status,
+            )
+            return
+        old_status = order.order_status
+        location, description = shipping.tracking_event_for(new_status)
+        self.order_repo.add_status_history(
+            order_id=order.id,
+            from_status=old_status,
+            to_status=new_status,
+            changed_by=actor_id,
+            note=note,
+            location=location,
+            description=description,
+        )
+        self.order_repo.update_order_status(order, new_status)
+        if new_status in ("return_requested", "return_approved", "return_picked_up",
+                          "returned", "refunded", "return_rejected"):
+            shipment_map = {
+                "return_requested": "return_requested",
+                "return_approved": "return_approved",
+                "return_picked_up": "return_in_transit",
+                "returned": "returned",
+                "refunded": "returned",
+                "return_rejected": "delivered",
+            }
+            self.order_repo.set_shipment_status(order, shipment_map[new_status])
 
     def update_order_status(
         self, order_id: str, status_update: OrderStatusUpdate, current_user: User
@@ -432,27 +619,158 @@ class OrderService:
                 f"Allowed: {sorted(allowed) or 'none'}"
             )
 
+        # Exceptional administrative overrides (cancellation, return/refund
+        # milestones driven directly by admin, or any non-sequential move)
+        # require a recorded reason — never a silent state change.
+        if self._is_exceptional_override(order.order_status, new_status):
+            if not status_update.reason or not status_update.reason.strip():
+                raise BadRequestException(
+                    f"An administrative reason is required to override the order "
+                    f"from '{order.order_status}' to '{new_status}'."
+                )
+
+        old_status = order.order_status
+        payment_changed = False
+        location, description = shipping.tracking_event_for(new_status)
+
         if new_status == "cancelled":
             self._release_stock(order)
             self._auto_refund_if_paid(order)
+            self.order_repo.set_cancellation(
+                order,
+                datetime.now(timezone.utc),
+                status_update.reason or "Cancelled by admin",
+            )
+            payment_changed = True
         if new_status == "shipped":
             self._deduct_stock(order)
             self.order_repo.set_tracking(
                 order, shipping.generate_tracking_number(order.id)
             )
+        if new_status == "delivered":
+            self.order_repo.set_delivered_at(order, datetime.now(timezone.utc))
         shipment_status = _SHIPMENT_STATUS_BY_ORDER.get(new_status)
         if shipment_status:
             self.order_repo.set_shipment_status(order, shipment_status)
 
-        old_status = order.order_status
         self.order_repo.add_status_history(
             order_id=order.id,
             from_status=old_status,
             to_status=new_status,
             changed_by=current_user.id,
             note=status_update.reason,
+            location=location,
+            description=description,
         )
         self.order_repo.update_order_status(order, new_status)
         self.inventory_repo.db.commit()
+
+        label = new_status.replace("_", " ")
+        self._notify(
+            order,
+            f"Order {label}",
+            f"Order {order.id[:8].upper()} is now {label}.",
+        )
+        # Notify affected sellers of material order changes.
+        self._notify_sellers(
+            order,
+            f"Order {label}",
+            f"Order {order.id[:8].upper()} is now {label}."
+            + (f" Reason: {status_update.reason}" if status_update.reason else ""),
+        )
+        if self.notification_repo is not None:
+            self.notification_repo.db.commit()
+        self._audit(
+            current_user,
+            "order.status_update",
+            order,
+            f"{old_status} -> {new_status}"
+            + (f". Reason: {status_update.reason}" if status_update.reason else "")
+            + (". Payment records touched." if payment_changed else ""),
+        )
         logger.info(f"Order {order.id} status → {new_status} by user {current_user.id}")
         return OrderResponse.model_validate(order)
+
+    # ------------------------------------------------------------------
+    # Seller fulfillment (scoped, server-enforced)
+    # ------------------------------------------------------------------
+
+    SELLER_TRANSITIONS = {
+        "pending": {"confirmed"},
+        "confirmed": {"processing"},
+        "processing": {"packed"},
+        "packed": {"shipped"},
+    }
+
+    def seller_update_order_status(
+        self, order_id: str, status_update: OrderStatusUpdate, current_user: User
+    ) -> Order:
+        if current_user.role not in ("seller", "admin"):
+            raise ForbiddenException("Seller access required")
+
+        order = self.order_repo.get_order(order_id)
+        if not order:
+            raise NotFoundException("Order not found")
+
+        seller_ids = self.order_repo.get_all_seller_ids(order.id)
+        if current_user.role != "admin" and current_user.id not in seller_ids:
+            # IDOR-safe: a foreign order looks like a missing one.
+            raise NotFoundException("Order not found")
+        if len(seller_ids) > 1:
+            raise BadRequestException(
+                "This order contains items from multiple sellers and must be "
+                "managed by an administrator"
+            )
+
+        new_status = status_update.status
+        allowed = self.SELLER_TRANSITIONS.get(order.order_status, set())
+        if new_status not in allowed:
+            if new_status in VALID_TRANSITIONS.get(order.order_status, set()):
+                raise ForbiddenException(
+                    "Sellers cannot perform that transition; contact an administrator"
+                )
+            raise BadRequestException(
+                f"Cannot transition order from '{order.order_status}' to '{new_status}'. "
+                f"Allowed: {sorted(allowed) or 'none'}"
+            )
+        if new_status == "confirmed" and order.payment_status != "paid":
+            raise BadRequestException(
+                "An unpaid order cannot be confirmed; payment must succeed first"
+            )
+
+        if new_status == "shipped":
+            self._deduct_stock(order)
+            self.order_repo.set_tracking(
+                order, shipping.generate_tracking_number(order.id)
+            )
+            self.order_repo.set_shipment_status(order, "shipped")
+
+        old_status = order.order_status
+        location, description = shipping.tracking_event_for(new_status)
+        self.order_repo.add_status_history(
+            order_id=order.id,
+            from_status=old_status,
+            to_status=new_status,
+            changed_by=current_user.id,
+            note=status_update.reason,
+            location=location,
+            description=description,
+        )
+        self.order_repo.update_order_status(order, new_status)
+        self.inventory_repo.db.commit()
+
+        label = new_status.replace("_", " ")
+        self._notify(
+            order,
+            f"Order {label}",
+            f"Order {order.id[:8].upper()} is now {label}.",
+        )
+        if self.notification_repo is not None:
+            self.notification_repo.db.commit()
+        self._audit(
+            current_user,
+            "seller.order_status_update",
+            order,
+            f"{old_status} -> {new_status}",
+        )
+        return order

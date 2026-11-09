@@ -72,7 +72,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   const refresh = async () => {
+    const refreshToken = tokenStore.getRefresh();
+    if (!refreshToken) {
+      logout();
+      return;
+    }
     try {
+      const res = await authApi.refresh(refreshToken);
+      tokenStore.setAccess(res.access_token);
+      if (res.refresh_token) tokenStore.setRefresh(res.refresh_token);
+      // Re-fetch the user profile with the new token.
       const me = await authApi.me();
       setUser(me);
     } catch {

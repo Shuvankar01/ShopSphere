@@ -1,12 +1,13 @@
 import { Link } from "@tanstack/react-router";
 import { Star } from "lucide-react";
-import { formatCurrency } from "@/lib/format";
+import { discountPercent, formatCurrency } from "@/lib/format";
 import { resolveImageUrl } from "@/lib/media";
 import type { Product } from "@/lib/types";
 
 export function ProductCard({ product }: { product: Product }) {
-  const hasDiscount = product.discount_price != null && product.discount_price < product.price;
-  const price = hasDiscount ? product.discount_price! : product.price;
+  const price = product.price;
+  const mrp = product.mrp != null && product.mrp > price ? product.mrp : null;
+  const percent = product.discount_percentage ?? discountPercent(price, mrp);
   const imageSrc = resolveImageUrl(product.image_url || product.images?.[0]?.url);
 
   return (
@@ -27,9 +28,9 @@ export function ProductCard({ product }: { product: Product }) {
             No image
           </div>
         )}
-        {hasDiscount && (
+        {mrp != null && (
           <span className="absolute left-3 top-3 rounded-full bg-accent px-2 py-0.5 text-[10px] font-semibold text-accent-foreground">
-            SALE
+            {percent != null ? `${percent}% OFF` : "SALE"}
           </span>
         )}
       </div>
@@ -43,9 +44,9 @@ export function ProductCard({ product }: { product: Product }) {
         <div className="mt-auto flex items-end justify-between pt-2">
           <div>
             <div className="font-semibold">{formatCurrency(price)}</div>
-            {hasDiscount && (
+            {mrp != null && (
               <div className="text-xs text-muted-foreground line-through">
-                {formatCurrency(product.price)}
+                {formatCurrency(mrp)}
               </div>
             )}
           </div>

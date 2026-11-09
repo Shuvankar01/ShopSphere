@@ -1,4 +1,5 @@
 """Returns domain: return requests and their line items (foundation for RMA flow)."""
+import json
 import uuid
 from sqlalchemy import (
     Column, String, Integer, ForeignKey, DateTime, Text, CheckConstraint,
@@ -16,16 +17,40 @@ class ReturnRequest(Base):
     user_id = Column(String, ForeignKey("users.id"), nullable=False, index=True)
     status = Column(String(20), nullable=False, default="requested")
     reason = Column(Text, nullable=False)
+    description = Column(Text, nullable=True)
+    # JSON array of local `/uploads/...` URLs or external image URLs.
+    images_json = Column(Text, nullable=True)
+    admin_note = Column(Text, nullable=True)
+    reviewed_by = Column(String, ForeignKey("users.id"), nullable=True)
+    reviewed_at = Column(DateTime(timezone=True), nullable=True)
+    pickup_at = Column(DateTime(timezone=True), nullable=True)
+    received_at = Column(DateTime(timezone=True), nullable=True)
+    completed_at = Column(DateTime(timezone=True), nullable=True)
     created_at = Column(DateTime(timezone=True), server_default=func.now())
     updated_at = Column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
 
     items = relationship("ReturnItem", back_populates="return_request", cascade="all, delete-orphan")
     order = relationship("Order")
+    reviewer = relationship("User", foreign_keys=[reviewed_by])
+
+    @property
+    def images(self) -> list[str]:
+        if not self.images_json:
+            return []
+        try:
+            value = json.loads(self.images_json)
+        except (TypeError, ValueError):
+            return []
+        return [str(v) for v in value] if isinstance(value, list) else []
+
+    @images.setter
+    def images(self, value) -> None:
+        self.images_json = json.dumps(list(value or []))
 
     __table_args__ = (
         CheckConstraint(
-            "status IN ('requested', 'approved', 'rejected', 'received', "
-            "'completed', 'cancelled')",
+            "status IN ('requested', 'approved', 'rejected', 'picked_up', "
+            "'received', 'completed', 'cancelled')",
             name="ck_return_status",
         ),
     )

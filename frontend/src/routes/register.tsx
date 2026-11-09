@@ -11,6 +11,7 @@ import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { registerSchema } from "@/lib/schemas";
 import { useAuth } from "@/lib/auth/AuthContext";
+import { resolvePostLoginPath } from "@/lib/auth/roleHome";
 
 export const Route = createFileRoute("/register")({
   validateSearch: (s: Record<string, unknown>): { redirect?: string } => ({
@@ -42,13 +43,9 @@ function RegisterPage() {
   const onSubmit = async (values: FormValues) => {
     setLoading(true);
     try {
-      await registerUser(values);
+      const user = await registerUser(values);
       toast.success("Account created");
-      const target =
-        redirect && redirect.startsWith("/") && !redirect.startsWith("//")
-          ? redirect
-          : "/dashboard";
-      navigate({ to: target });
+      navigate({ to: resolvePostLoginPath(user.role, redirect), replace: true });
     } catch (e) {
       toast.error((e as Error).message || "Could not register");
     } finally {

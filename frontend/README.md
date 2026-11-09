@@ -1,6 +1,6 @@
 # ShopSphere — Frontend
 
-Production-grade React + TypeScript + Tailwind storefront for the **ShopSphere** e-commerce platform. This repo is **frontend only** — it talks to a separate Python/FastAPI backend over REST.
+Production-grade React + TypeScript + Tailwind storefront for the **ShopSphere** e-commerce platform. Part of a monorepo with a Python/FastAPI backend under `backend/` — talks to it over REST via `VITE_API_BASE_URL` (default `http://localhost:8000`).
 
 ## Stack
 - **TanStack Start** (React 19 + Vite) with file-based routing
@@ -14,8 +14,8 @@ Production-grade React + TypeScript + Tailwind storefront for the **ShopSphere**
 |----------|--------|
 | Public   | `/`, `/products`, `/products/:id`, `/login`, `/register` |
 | Customer | `/dashboard`, `/cart`, `/checkout`, `/orders`, `/orders/:id`, `/wishlist`, `/profile` |
-| Seller   | `/seller/products` (CRUD listings, SKU/brand/specs, variants, image upload), `/seller/inventory` (stock tracking) |
-| Admin    | `/control-center`, `/control-center/users`, `/control-center/orders`, `/control-center/products`, `/control-center/coupons` (private; not linked from public UI) |
+| Seller   | `/seller/apply` (submit seller application), `/seller/products` (CRUD listings, SKU/brand/specs, variants, multi-image gallery, category/brand requests), `/seller/inventory` (stock tracking), `/seller/orders` (own order items), `/seller/dashboard` (KPIs) |
+| Admin    | `/control-center`, `/control-center/users`, `/control-center/orders`, `/control-center/products`, `/control-center/coupons`, `/control-center/catalog-requests` (private; not linked from public UI) |
 
 ## Setup
 
@@ -48,15 +48,19 @@ The frontend talks to these endpoints (all JSON, JWT bearer auth except where no
 - `PUT /api/users/profile` body `{ full_name, email }` → `User`
 
 ### Products
-- `GET /api/products?q=&category=&brand_id=&min=&max=&min_rating=&in_stock=&has_discount=&sort=&seller_id=&page=&limit=&include_inactive=` → `Paginated<Product>` (public: active only; `include_inactive=true` requires seller/admin auth and is scoped server-side). `q` also matches SKU; `category` includes descendant categories; `sort` = `newest`|`price_asc`|`price_desc`|`rating`
-- `GET /api/products/:id` → `Product` (404 for inactive products unless owner/admin)
+- `GET /api/products?q=&category=&brand_id=&min=&max=&min_rating=&in_stock=&has_discount=&sort=&seller_id=&page=&limit=&include_inactive=` → `Paginated<Product>` (public: active only; a missing or stale bearer token is ignored, so browsing never 401s). `include_inactive=true` requires seller/admin auth and is scoped server-side. `q` also matches SKU; `category` includes descendant categories; `sort` = `newest`|`price_asc`|`price_desc`|`rating`
+- `GET /api/products/:id` → `Product` (404 for inactive products unless owner/admin; public)
 - `GET /api/products/:id/related?limit=` → `Product[]` (same category, same brand first, max 24)
 - `POST/PUT/DELETE /api/products[/:id]` (seller/admin; delete is a soft deactivation)
-- `GET /api/products/:id/reviews` → `Review[]`
-- `POST /api/products/:id/reviews` body `{ rating, comment }` → `Review`
+- `GET /api/products/:id/reviews` → `Review[]` (public; includes reviewer name and uploaded images)
+- `POST /api/products/:id/reviews` body `{ rating, comment?, image_urls?: string[] }` → `Review` (auth + verified purchase; one review per product per user; text optional, up to 5 previously uploaded image URLs)
+- `POST /api/products/:id/reviews/images` — multipart `file` → `{ url }` (auth + verified purchase, JPEG/PNG/WebP ≤ 5 MB). Upload first, then pass the returned `url`s as `image_urls` when posting the review.
 - `GET /api/products/search/suggestions?q=` → `string[]`
-- Images (seller/admin, own product):
+- Images (public read; seller/admin write, own product):
+  - `GET /api/products/:id/images` → `ProductImage[]` (public, ordered by `sort_order`; safe to call with no/stale token)
   - `POST /api/products/:id/images/upload` — multipart `file` (PNG/JPEG/WebP/GIF, ≤ 5 MB) → `ProductImage`
+  - `POST /api/products/:id/images` body `{ url, alt_text?, sort_order? }` → `ProductImage` (safe external URL)
+  - `PUT /api/products/:id/images/reorder` body `{ image_ids: string[], primary_image_id? }` → `ProductImage[]` (owner only, max 5 images, rejects foreign ids)
   - `DELETE /api/products/:id/images/:image_id` → `204`
 - Variants (seller/admin, own product):
   - `POST /api/products/:id/variants` body `{ sku, name, price_override?, stock, attributes? }` → `ProductVariant` (duplicate SKU → 409)
@@ -64,7 +68,9 @@ The frontend talks to these endpoints (all JSON, JWT bearer auth except where no
   - `DELETE /api/products/:id/variants/:variant_id` → `204`
   - When active variants exist, `product.stock` = sum of active variant stock (editing `product.stock` directly is then blocked)
 
-> All monetary/rating fields (`price`, `discount_price`, `rating`, `subtotal`, `discount_amount`, `total`, `unit_price`, `total_amount`, `discount_value`, `min_order_amount`, `price_override`) are serialized as **JSON strings** by the backend and normalized to numbers by the API layer (`src/lib/api/normalize.ts`). `specifications` is a JSON-object string (`{"Color":"Black"}`).
+> **Money contract:** all catalog and order amounts are INR. `price` is the **selling price**, `mrp` is the optional original/list price, and `discount_percentage` is the derived saving; `discount_price` is a legacy input column kept only for backward compatibility and is `NULL` for new/updated rows. Display goes through `formatCurrency` (`src/lib/format.ts`, en-IN), e.g. `₹1,44,900.00`.
+>
+> All monetary/rating fields (`price`, `mrp`, `discount_percentage`, `rating`, `subtotal`, `discount_amount`, `total`, `unit_price`, `total_amount`, `discount_value`, `min_order_amount`, `price_override`) are serialized as **JSON strings** by the backend and normalized to numbers by the API layer (`src/lib/api/normalize.ts`). `specifications` is a JSON-object string (`{"Color":"Black"}`).
 
 ### Categories
 - `GET /api/categories` → `Category[]` (`parent_id` supports nesting; category list includes descendants in product filters)
@@ -76,9 +82,15 @@ The frontend talks to these endpoints (all JSON, JWT bearer auth except where no
 - `POST /api/brands` (admin) body `{ name, description?, logo_url? }` → `Brand`
 - `PUT /api/brands/:id` (admin) body `{ name?, description?, logo_url?, is_active? }` → `Brand`
 
+### Catalog requests
+- `GET /api/catalog-requests?status=` → `CatalogRequest[]` (sellers see their own; admins see all, optional `pending|approved|rejected` filter)
+- `POST /api/catalog-requests` (seller/admin) body `{ request_type: category|brand, name, description? }` → `CatalogRequest` (201; duplicate/normalized-existing name → 409)
+- `POST /api/catalog-requests/:id/review` (admin) body `{ action: approve|reject, review_note? }` → `CatalogRequest` (approval creates the category/brand and exposes its id on the request)
+
 ### Cart
 - `GET /api/cart` → `Cart` (`{ id, user_id, items[], subtotal, discount_amount, total, coupon_code?, item_count }`)
 - `POST /api/cart/add` body `{ product_id, quantity }` → `Cart`
+- `POST /api/cart/buy-now` body `{ product_id, quantity }` → `Cart` (Buy Now: sets that line's quantity exactly instead of adding a second line; stock/auth checked)
 - `PUT /api/cart/update` body `{ product_id, quantity }` → `Cart`
 - `DELETE /api/cart/remove?product_id=…` → `Cart`
 - `POST /api/cart/coupon` body `{ code }` → `Cart` (applies coupon; discount re-derived on every cart change)
@@ -115,6 +127,7 @@ The frontend talks to these endpoints (all JSON, JWT bearer auth except where no
 
 ### Admin
 - `GET /api/admin/dashboard` → `AdminStats` (alias: `GET /api/admin/stats`)
+- `GET /api/admin/analytics?start_date=&end_date=&granularity=day|week|month` → `AdminAnalytics` (defaults to the last 30 days; every KPI, trend and breakdown is aggregated from persisted PostgreSQL rows)
 - `GET /api/admin/users` → `User[]`
 - `GET /api/admin/orders` → `Order[]`
 - `GET /api/admin/products` → `Product[]`
@@ -127,7 +140,7 @@ The frontend talks to these endpoints (all JSON, JWT bearer auth except where no
 - Coupon/brand/category management live under `POST/PUT/DELETE /api/coupons`, `/api/brands`, `/api/categories` (admin-only, see above)
 
 ### CORS
-Your FastAPI backend must allow this frontend's origin and `Authorization` header. Add `fastapi.middleware.cors.CORSMiddleware` with `allow_credentials=True`, `allow_methods=["*"]`, `allow_headers=["*"]`.
+The backend registers `CORSMiddleware` as the outermost middleware with an explicit origin allow-list (`BACKEND_CORS_ORIGINS`), `allow_credentials=True`, `allow_methods=["*"]`, and `allow_headers=["*"]`. Never combine a `*` origin with credentials. Public catalog endpoints (`GET /api/products`, `/api/products/:id`, `/api/products/:id/images`, `/api/products/:id/reviews`) accept anonymous requests and ignore stale bearer tokens; protected endpoints still return 401. See `frontend/src/lib/api/client.ts` for the client base URL.
 
 ## Project layout
 ```

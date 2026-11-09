@@ -68,7 +68,7 @@ export function Footer() {
         </div>
       </div>
       <div className="border-t border-border/60 py-6 text-center text-xs text-muted-foreground">
-        © {new Date().getFullYear()} ShopSphere — Built on the ShopSphere FastAPI backend.
+        © {new Date().getFullYear()} ShopSphere, Inc. All rights reserved.
       </div>
     </footer>
   );

@@ -30,7 +30,7 @@ class CartRepository:
         )
 
     def add_item(self, cart_id: str, product: Product, quantity: int) -> CartItem:
-        unit_price = product.discount_price if product.discount_price is not None else product.price
+        unit_price = product.price
         item = CartItem(
             cart_id=cart_id,
             product_id=product.id,
@@ -56,7 +56,7 @@ class CartRepository:
         total = Decimal("0.00")
         for item in cart.items:
             product = item.product
-            price = product.discount_price if product.discount_price is not None else product.price
+            price = product.price
             total += Decimal(str(price)) * item.quantity
         cart.subtotal = total
         self.db.commit()

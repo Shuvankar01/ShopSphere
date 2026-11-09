@@ -1,5 +1,5 @@
 import { api } from "./client";
-import type { AuthResponse, User } from "@/lib/types";
+import type { AuthResponse, Token, User } from "@/lib/types";
 
 export const authApi = {
   register: (data: {
@@ -14,4 +14,6 @@ export const authApi = {
   changePassword: (data: { current_password: string; new_password: string }) =>
     api.post<void>("/api/auth/change-password", data),
   me: () => api.get<User>("/api/users/profile"),
+  refresh: (refresh_token: string) =>
+    api.post<Token>("/api/auth/refresh", { refresh_token }, { auth: false }),
 };

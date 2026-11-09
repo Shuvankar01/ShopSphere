@@ -4,7 +4,8 @@ from .user import User
 from .role import Role, UserRole
 from .address import Address
 from .product import (
-    Category, Brand, Product, ProductVariant, ProductImage, Review, ReviewImage,
+    Category, Brand, CatalogRequest, SellerApplication, Product, ProductVariant,
+    ProductImage, Review, ReviewImage,
 )
 from .inventory import Inventory, InventoryMovement
 from .cart import Cart, CartItem
@@ -25,6 +26,8 @@ __all__ = [
     "Address",
     "Category",
     "Brand",
+    "CatalogRequest",
+    "SellerApplication",
     "Product",
     "ProductVariant",
     "ProductImage",

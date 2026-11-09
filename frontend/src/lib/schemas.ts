@@ -46,18 +46,30 @@ const optionalNum = (min = 0.01): ZodOptional<ZodNullable<ZodNumber>> =>
     .optional()
     .nullable() as unknown as ZodOptional<ZodNullable<ZodNumber>>;
 
-export const productSchema = z.object({
-  name: z.string().trim().min(2).max(200),
-  description: z.string().trim().min(10).max(5000),
-  sku: z.string().trim().min(1).max(64).optional().or(z.literal("")),
-  price: z.number().positive(),
-  discount_price: optionalNum(0.01),
-  stock: z.number().int().nonnegative(),
-  image_url: z.string().url().optional().nullable(),
-  specifications: jsonStringSchema.optional().or(z.literal("")),
-  category_id: z.string().min(1),
-  brand_id: z.string().min(1).optional().nullable(),
-});
+export const productSchema = z
+  .object({
+    name: z.string().trim().min(2).max(200),
+    description: z.string().trim().min(10).max(5000),
+    sku: z.string().trim().min(1).max(64).optional().or(z.literal("")),
+    /** Selling price in INR. */
+    price: z.number().positive("Selling price must be greater than zero"),
+    /** Optional original/list price in INR; must be above the selling price. */
+    mrp: optionalNum(0.01),
+    stock: z.number().int().nonnegative(),
+    image_url: z.string().url().optional().nullable(),
+    specifications: jsonStringSchema.optional().or(z.literal("")),
+    category_id: z.string().min(1, "Choose a category"),
+    brand_id: z.string().min(1).optional().nullable(),
+  })
+  .superRefine((v, ctx) => {
+    if (v.mrp != null && v.mrp <= v.price) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["mrp"],
+        message: "MRP must be greater than the selling price",
+      });
+    }
+  });
 
 export const variantSchema = z.object({
   sku: z.string().trim().min(1).max(64),

@@ -314,6 +314,7 @@ class TestOrderLifecycle:
 
         r = client.post(
             f"/api/orders/{order['id']}/cancel",
+            json={"reason": "change_of_mind"},
             headers=AUTH(customer_token),
         )
         assert r.status_code == 200, r.text
@@ -340,7 +341,9 @@ class TestOrderLifecycle:
         advance_order(client, admin_token, order["id"], "shipped")
 
         r = client.post(
-            f"/api/orders/{order['id']}/cancel", headers=AUTH(customer_token)
+            f"/api/orders/{order['id']}/cancel",
+            json={"reason": "change_of_mind"},
+            headers=AUTH(customer_token),
         )
         assert r.status_code == 400
 

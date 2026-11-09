@@ -9,8 +9,10 @@ import { ordersApi } from "@/lib/api/orders";
 import { formatCurrency, formatDate } from "@/lib/format";
 
 export const Route = createFileRoute("/dashboard")({
+  // Admins belong in /control-center. Excluding that role here means an admin
+  // can never render customer dashboard content, even when navigating directly.
   component: () => (
-    <RequireAuth>
+    <RequireAuth roles={["customer", "seller"]}>
       <Dashboard />
     </RequireAuth>
   ),

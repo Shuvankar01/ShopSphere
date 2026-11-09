@@ -16,12 +16,16 @@ from app.schemas.product import (
     BrandCreate,
     BrandResponse,
     BrandUpdate,
+    CatalogRequestCreate,
+    CatalogRequestModeration,
+    CatalogRequestResponse,
     CategoryCreate,
     CategoryResponse,
     CategoryUpdate,
     PaginatedProducts,
     ProductCreate,
     ProductImageCreate,
+    ProductImageReorder,
     ProductImageResponse,
     ProductResponse,
     ProductUpdate,
@@ -98,6 +102,41 @@ def update_brand(
     svc: ProductService = Depends(get_product_service),
 ):
     return svc.update_brand(brand_id, data, current_user)
+
+
+# ---------------------------------------------------------------------------
+# Catalog requests (seller-initiated category/brand creation)
+# ---------------------------------------------------------------------------
+
+@router.get("/catalog-requests", response_model=List[CatalogRequestResponse])
+def list_catalog_requests(
+    status: Optional[str] = None,
+    current_user: User = Depends(get_current_active_user),
+    svc: ProductService = Depends(get_product_service),
+):
+    return svc.list_catalog_requests(current_user, status=status)
+
+
+@router.post("/catalog-requests", response_model=CatalogRequestResponse, status_code=201)
+def create_catalog_request(
+    data: CatalogRequestCreate,
+    current_user: User = Depends(get_current_active_user),
+    svc: ProductService = Depends(get_product_service),
+):
+    return svc.create_catalog_request(data, current_user)
+
+
+@router.post(
+    "/catalog-requests/{request_id}/review",
+    response_model=CatalogRequestResponse,
+)
+def review_catalog_request(
+    request_id: str,
+    data: CatalogRequestModeration,
+    current_user: User = Depends(get_current_active_user),
+    svc: ProductService = Depends(get_product_service),
+):
+    return svc.moderate_catalog_request(request_id, data, current_user)
 
 
 # ---------------------------------------------------------------------------
@@ -189,6 +228,16 @@ def delete_product(
 # Product Images
 # ---------------------------------------------------------------------------
 
+@router.get("/products/{id}/images", response_model=List[ProductImageResponse])
+def get_images(
+    id: str,
+    current_user: Optional[User] = Depends(get_current_user_optional),
+    svc: ProductService = Depends(get_product_service),
+):
+    """Public gallery listing — browsing product images never requires auth."""
+    return svc.get_images(id, current_user)
+
+
 @router.post("/products/{id}/images", response_model=ProductImageResponse, status_code=201)
 def add_image(
     id: str,
@@ -208,6 +257,16 @@ def upload_image(
 ):
     """Upload a local image file for a product (development storage)."""
     return svc.upload_image(id, file, current_user)
+
+
+@router.put("/products/{id}/images/reorder", response_model=List[ProductImageResponse])
+def reorder_images(
+    id: str,
+    data: ProductImageReorder,
+    current_user: User = Depends(get_current_active_user),
+    svc: ProductService = Depends(get_product_service),
+):
+    return svc.reorder_images(id, data.image_ids, data.primary_image_id, current_user)
 
 
 @router.delete("/products/{id}/images/{image_id}", status_code=204)
@@ -268,6 +327,17 @@ def get_reviews(
     # Public listing shows approved reviews; the requester's own pending rows
     # are included so authors can see moderation status.
     return svc.get_reviews(id, current_user)
+
+
+@router.post("/products/{id}/reviews/images", status_code=201)
+def upload_review_image(
+    id: str,
+    file: UploadFile = File(...),
+    current_user: User = Depends(get_current_active_user),
+    svc: ProductService = Depends(get_product_service),
+):
+    """Upload one optional review photo (verified purchasers only)."""
+    return {"url": svc.upload_review_image(id, file, current_user)}
 
 
 @router.post("/products/{id}/reviews", response_model=ReviewResponse, status_code=201)

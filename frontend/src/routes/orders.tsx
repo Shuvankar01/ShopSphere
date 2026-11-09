@@ -7,9 +7,8 @@ import { Button } from "@/components/ui/button";
 import { RequireAuth } from "@/lib/auth/RequireAuth";
 import { ordersApi } from "@/lib/api/orders";
 import { formatCurrency, formatDate } from "@/lib/format";
-import type { OrderStatus } from "@/lib/types";
 
-const statusColor: Record<OrderStatus, string> = {
+const statusColor: Record<string, string> = {
   pending: "bg-yellow-500/15 text-yellow-700 dark:text-yellow-300",
   confirmed: "bg-blue-500/15 text-blue-700 dark:text-blue-300",
   processing: "bg-sky-500/15 text-sky-700 dark:text-sky-300",
@@ -18,6 +17,12 @@ const statusColor: Record<OrderStatus, string> = {
   out_for_delivery: "bg-teal-500/15 text-teal-700 dark:text-teal-300",
   delivered: "bg-accent/15 text-accent-foreground",
   cancelled: "bg-destructive/15 text-destructive",
+  return_requested: "bg-amber-500/15 text-amber-700 dark:text-amber-300",
+  return_approved: "bg-blue-500/15 text-blue-700 dark:text-blue-300",
+  return_rejected: "bg-destructive/15 text-destructive",
+  return_picked_up: "bg-purple-500/15 text-purple-700 dark:text-purple-300",
+  returned: "bg-indigo-500/15 text-indigo-700 dark:text-indigo-300",
+  refunded: "bg-accent/15 text-accent-foreground",
 };
 
 export const Route = createFileRoute("/orders")({

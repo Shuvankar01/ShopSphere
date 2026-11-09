@@ -48,6 +48,15 @@ def add_to_cart(
     return svc.add_item(payload.product_id, payload.quantity, current_user)
 
 
+@router.post("/buy-now", response_model=CartResponse)
+def buy_now(
+    payload: CartItemPayload,
+    current_user: User = Depends(get_current_active_user),
+    svc: CartService = Depends(get_cart_service),
+):
+    return svc.buy_now(payload.product_id, payload.quantity, current_user)
+
+
 @router.put("/update", response_model=CartResponse)
 def update_cart_item(
     payload: CartItemPayload,

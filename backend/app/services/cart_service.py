@@ -23,21 +23,15 @@ def cart_coupon_lines(cart) -> List[CouponLine]:
         product = item.product
         if not product:
             continue
-        price = (
-            product.discount_price
-            if product.discount_price is not None
-            else product.price
-        )
+        # `product.price` is the selling price in INR. Legacy `discount_price`
+        # rows are migrated to price + mrp, so there is no second price to pick.
+        price = product.price
         lines.append(
             CouponLine(
                 id=product.id,
                 category_id=product.category_id,
                 price=Decimal(str(price)),
-                discount_price=(
-                    product.discount_price
-                    if product.discount_price is not None
-                    else None
-                ),
+                discount_price=None,
                 quantity=item.quantity,
                 is_active=bool(product.is_active),
             )
@@ -119,6 +113,36 @@ class CartService:
 
         if existing:
             self.cart_repo.update_item_quantity(existing, existing.quantity + quantity)
+        else:
+            self.cart_repo.add_item(cart.id, product, quantity)
+
+        self._refresh_discount(cart)
+        return self._build_response(cart)
+
+    def buy_now(self, product_id: str, quantity: int, current_user: User) -> CartResponse:
+        """Set the selected product's cart line to exactly `quantity`.
+
+        This is the Buy Now contract: it never creates a duplicate line and it
+        does not silently add to an existing quantity. Stock limits still apply.
+        """
+        if quantity <= 0:
+            raise BadRequestException("Quantity must be greater than 0")
+
+        product = self.product_repo.get_product(product_id)
+        if not product:
+            raise NotFoundException("Product not found")
+        if not product.is_active:
+            raise BadRequestException("Product is not available")
+
+        inv = self.inventory_repo.get_by_product(product_id)
+        available = inv.available_stock if inv else product.stock
+        if available < quantity:
+            raise BadRequestException(f"Insufficient stock. Available: {max(0, available)}")
+
+        cart = self.cart_repo.get_cart_by_user(current_user.id)
+        existing = self.cart_repo.get_cart_item(cart.id, product_id)
+        if existing:
+            self.cart_repo.update_item_quantity(existing, quantity)
         else:
             self.cart_repo.add_item(cart.id, product, quantity)
 

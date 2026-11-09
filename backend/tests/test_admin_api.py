@@ -282,6 +282,178 @@ class TestBanners:
         )
 
 
+class TestAdminProductsPagination:
+    """Pagination for GET /api/admin/products."""
+
+    def _create_products(self, client, seller_token, category_id, count=7):
+        """Create `count` products and return their ids in creation order."""
+        ids = []
+        for i in range(count):
+            r = client.post(
+                "/api/products",
+                json={
+                    "name": f"Pagination Test Product {i + 1}",
+                    "description": f"Description for product {i + 1}",
+                    "price": "10.00",
+                    "stock": 10,
+                    "category_id": category_id,
+                },
+                headers={"Authorization": f"Bearer {seller_token}"},
+            )
+            assert r.status_code == 201, r.text
+            ids.append(r.json()["id"])
+        return ids
+
+    def test_first_page_returns_correct_slice(
+        self, client, admin_token, seller_token, category
+    ):
+        ids = self._create_products(client, seller_token, category["id"], count=7)
+        r = client.get(
+            "/api/admin/products?page=1&page_size=3",
+            headers={"Authorization": f"Bearer {admin_token}"},
+        )
+        assert r.status_code == 200, r.text
+        body = r.json()
+        assert body["page"] == 1
+        assert body["page_size"] == 3
+        assert body["total"] == 7
+        assert body["total_pages"] == 3
+        assert len(body["items"]) == 3
+        # All returned ids must belong to the created set.
+        returned_ids = [p["id"] for p in body["items"]]
+        assert all(pid in ids for pid in returned_ids)
+
+    def test_subsequent_pages_no_overlap_or_gaps(
+        self, client, admin_token, seller_token, category
+    ):
+        ids = self._create_products(client, seller_token, category["id"], count=7)
+        pages = []
+        for page_num in (1, 2, 3):
+            r = client.get(
+                f"/api/admin/products?page={page_num}&page_size=3",
+                headers={"Authorization": f"Bearer {admin_token}"},
+            )
+            assert r.status_code == 200, r.text
+            pages.append(r.json())
+        # Page sizes: 3, 3, 1 (remainder of 7 / 3).
+        assert len(pages[0]["items"]) == 3
+        assert len(pages[1]["items"]) == 3
+        assert len(pages[2]["items"]) == 1
+        # No duplicates across pages.
+        all_ids = [p["id"] for pg in pages for p in pg["items"]]
+        assert len(set(all_ids)) == len(all_ids)
+        # No gaps: all 7 created ids accounted for exactly once.
+        assert sorted(all_ids) == sorted(ids)
+
+    def test_last_page_has_remainder(
+        self, client, admin_token, seller_token, category
+    ):
+        self._create_products(client, seller_token, category["id"], count=7)
+        r = client.get(
+            "/api/admin/products?page=3&page_size=3",
+            headers={"Authorization": f"Bearer {admin_token}"},
+        )
+        assert r.status_code == 200, r.text
+        body = r.json()
+        assert body["page"] == 3
+        assert len(body["items"]) == 1  # remainder of 7 / 3
+
+    def test_empty_result(
+        self, client, admin_token, seller_token, category
+    ):
+        r = client.get(
+            "/api/admin/products?page=1&page_size=24",
+            headers={"Authorization": f"Bearer {admin_token}"},
+        )
+        assert r.status_code == 200, r.text
+        body = r.json()
+        assert body["total"] >= 0
+        assert body["page"] == 1
+        assert body["page_size"] == 24
+
+    def test_total_count_matches(
+        self, client, admin_token, seller_token, category
+    ):
+        self._create_products(client, seller_token, category["id"], count=5)
+        r = client.get(
+            "/api/admin/products?page=1&page_size=100",
+            headers={"Authorization": f"Bearer {admin_token}"},
+        )
+        assert r.status_code == 200, r.text
+        body = r.json()
+        assert body["total"] >= 5
+
+    def test_page_size_validation_rejects_zero(
+        self, client, admin_token
+    ):
+        r = client.get(
+            "/api/admin/products?page_size=0",
+            headers={"Authorization": f"Bearer {admin_token}"},
+        )
+        assert r.status_code == 422, r.text
+
+    def test_page_size_validation_rejects_negative(
+        self, client, admin_token
+    ):
+        r = client.get(
+            "/api/admin/products?page_size=-1",
+            headers={"Authorization": f"Bearer {admin_token}"},
+        )
+        assert r.status_code == 422, r.text
+
+    def test_page_size_validation_rejects_over_100(
+        self, client, admin_token
+    ):
+        r = client.get(
+            "/api/admin/products?page_size=101",
+            headers={"Authorization": f"Bearer {admin_token}"},
+        )
+        assert r.status_code == 422, r.text
+
+    def test_search_filter_preserved_across_pages(
+        self, client, admin_token, seller_token, category
+    ):
+        self._create_products(client, seller_token, category["id"], count=4)
+        r = client.post(
+            "/api/products",
+            json={
+                "name": "UniqueSearchTerm Widget",
+                "description": "A unique product",
+                "price": "99.00",
+                "stock": 1,
+                "category_id": category["id"],
+            },
+            headers={"Authorization": f"Bearer {seller_token}"},
+        )
+        assert r.status_code == 201, r.text
+        unique_id = r.json()["id"]
+
+        r = client.get(
+            "/api/admin/products?q=UniqueSearchTerm&page=1&page_size=24",
+            headers={"Authorization": f"Bearer {admin_token}"},
+        )
+        assert r.status_code == 200, r.text
+        body = r.json()
+        assert body["total"] >= 1
+        returned_ids = [p["id"] for p in body["items"]]
+        assert unique_id in returned_ids
+
+    def test_admin_authorization_required(
+        self, client, customer_token
+    ):
+        r = client.get(
+            "/api/admin/products",
+            headers={"Authorization": f"Bearer {customer_token}"},
+        )
+        assert r.status_code == 403, r.text
+
+    def test_no_authentication_rejected(
+        self, client
+    ):
+        r = client.get("/api/admin/products")
+        assert r.status_code == 401, r.text
+
+
 class TestAddressBook:
     def _create(self, client, token):
         r = client.post(

@@ -24,6 +24,9 @@ export const cartApi = {
   get: () => api.get<Cart>("/api/cart").then(mapCart),
   add: (product_id: string, quantity: number) =>
     api.post<Cart>("/api/cart/add", { product_id, quantity }).then(mapCart),
+  /** Buy Now: sets the cart line to exactly `quantity` (no duplicate line). */
+  buyNow: (product_id: string, quantity: number) =>
+    api.post<Cart>("/api/cart/buy-now", { product_id, quantity }).then(mapCart),
   update: (product_id: string, quantity: number) =>
     api.put<Cart>("/api/cart/update", { product_id, quantity }).then(mapCart),
   remove: (product_id: string) =>

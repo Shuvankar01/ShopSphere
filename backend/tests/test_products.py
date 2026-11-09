@@ -174,7 +174,7 @@ class TestSearch:
         assert r.status_code == 200
         data = r.json()
         assert data["page"] == 1
-        assert data["limit"] == 5
+        assert data["page_size"] == 5
 
     def test_search_suggestions(self, client, product):
         r = client.get("/api/products/search/suggestions", params={"q": "Te"})

@@ -89,7 +89,7 @@ function Home() {
             </div>
             <div className="mt-10 flex flex-wrap gap-6 text-sm text-muted-foreground">
               <div className="flex items-center gap-2">
-                <Truck className="h-4 w-4 text-accent" /> Free shipping over $50
+                <Truck className="h-4 w-4 text-accent" /> Tracked delivery
               </div>
               <div className="flex items-center gap-2">
                 <ShieldCheck className="h-4 w-4 text-accent" /> Buyer protection

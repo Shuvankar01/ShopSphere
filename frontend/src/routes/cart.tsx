@@ -77,7 +77,7 @@ function CartPage() {
             <div className="space-y-3">
               {cart.data.items.map((item) => {
                 const p = item.product;
-                const price = p.discount_price ?? p.price;
+                const price = p.price;
                 const imageSrc = resolveImageUrl(p.image_url || p.images?.[0]?.url);
                 return (
                   <div

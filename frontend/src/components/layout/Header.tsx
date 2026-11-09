@@ -9,9 +9,13 @@ import {
   LayoutDashboard,
   Store,
   Boxes,
+  Bell,
+  ShieldCheck,
+  Settings,
+  ScrollText,
 } from "lucide-react";
 import { useState } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -25,6 +29,8 @@ import {
 import { useAuth } from "@/lib/auth/AuthContext";
 import { useCart } from "@/hooks/useCart";
 import { wishlistApi } from "@/lib/api/wishlist";
+import { notificationsApi } from "@/lib/api/notifications";
+import { formatDateTime } from "@/lib/format";
 
 export function Header() {
   const { user, logout } = useAuth();
@@ -33,6 +39,22 @@ export function Header() {
     queryKey: ["wishlist"],
     queryFn: () => wishlistApi.get(),
     enabled: !!user,
+  });
+  const queryClient = useQueryClient();
+  const notifications = useQuery({
+    queryKey: ["notifications"],
+    queryFn: () => notificationsApi.list(),
+    enabled: !!user,
+    refetchInterval: 30000,
+  });
+  const unread = notifications.data?.filter((n) => !n.is_read).length ?? 0;
+  const markRead = useMutation({
+    mutationFn: (id: string) => notificationsApi.markRead(id),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["notifications"] }),
+  });
+  const markAllRead = useMutation({
+    mutationFn: () => notificationsApi.markAllRead(),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["notifications"] }),
   });
   const navigate = useNavigate();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
@@ -79,6 +101,7 @@ export function Header() {
               value={q}
               onChange={(e) => setQ(e.target.value)}
               placeholder="Search products…"
+              aria-label="Search products"
               className="pl-9"
             />
           </div>
@@ -107,48 +130,134 @@ export function Header() {
           </Link>
 
           {user ? (
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button variant="ghost" size="icon" aria-label="Account">
-                  <User className="h-5 w-5" />
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-56">
-                <DropdownMenuLabel>
-                  <div className="font-medium">{user.full_name}</div>
-                  <div className="text-xs font-normal text-muted-foreground capitalize">
-                    {user.role}
-                  </div>
-                </DropdownMenuLabel>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem onClick={() => navigate({ to: "/dashboard" })}>
-                  <LayoutDashboard className="mr-2 h-4 w-4" /> Dashboard
-                </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => navigate({ to: "/orders" })}>
-                  <Package className="mr-2 h-4 w-4" /> Orders
-                </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => navigate({ to: "/wishlist" })}>
-                  <Heart className="mr-2 h-4 w-4" /> Wishlist
-                </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => navigate({ to: "/profile" })}>
-                  <User className="mr-2 h-4 w-4" /> Profile
-                </DropdownMenuItem>
-                {user.role === "seller" && (
-                  <>
-                    <DropdownMenuItem onClick={() => navigate({ to: "/seller/products" })}>
-                      <Store className="mr-2 h-4 w-4" /> Seller hub
-                    </DropdownMenuItem>
-                    <DropdownMenuItem onClick={() => navigate({ to: "/seller/inventory" })}>
-                      <Boxes className="mr-2 h-4 w-4" /> Inventory
-                    </DropdownMenuItem>
-                  </>
-                )}
-                <DropdownMenuSeparator />
-                <DropdownMenuItem onClick={logout}>
-                  <LogOut className="mr-2 h-4 w-4" /> Sign out
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
+            <>
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className="relative"
+                    aria-label="Notifications"
+                  >
+                    <Bell className="h-5 w-5" />
+                    {unread > 0 && (
+                      <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-destructive px-1 text-[10px] font-semibold text-destructive-foreground">
+                        {unread}
+                      </span>
+                    )}
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="w-80">
+                  <DropdownMenuLabel className="flex items-center justify-between">
+                    <span>Notifications</span>
+                    {unread > 0 && (
+                      <button
+                        className="text-xs font-normal text-muted-foreground hover:text-foreground"
+                        onClick={() => markAllRead.mutate()}
+                      >
+                        Mark all read
+                      </button>
+                    )}
+                  </DropdownMenuLabel>
+                  <DropdownMenuSeparator />
+                  {notifications.data && notifications.data.length > 0 ? (
+                    <div className="max-h-80 overflow-y-auto">
+                      {notifications.data.slice(0, 12).map((n) => (
+                        <DropdownMenuItem
+                          key={n.id}
+                          className="flex flex-col items-start gap-1 py-2"
+                          onClick={() => !n.is_read && markRead.mutate(n.id)}
+                        >
+                          <div className="flex w-full items-center justify-between gap-2">
+                            <span className={n.is_read ? "font-normal" : "font-semibold"}>
+                              {n.title}
+                            </span>
+                            {!n.is_read && <span className="h-2 w-2 rounded-full bg-accent" />}
+                          </div>
+                          <span className="text-xs text-muted-foreground">{n.body}</span>
+                          <span className="text-[10px] text-muted-foreground">
+                            {formatDateTime(n.created_at)}
+                          </span>
+                        </DropdownMenuItem>
+                      ))}
+                    </div>
+                  ) : (
+                    <div className="px-3 py-6 text-center text-sm text-muted-foreground">
+                      No notifications yet
+                    </div>
+                  )}
+                </DropdownMenuContent>
+              </DropdownMenu>
+
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="ghost" size="icon" aria-label="Account">
+                    <User className="h-5 w-5" />
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="w-56">
+                  <DropdownMenuLabel>
+                    <div className="font-medium">{user.full_name}</div>
+                    <div className="text-xs font-normal text-muted-foreground capitalize">
+                      {user.role}
+                    </div>
+                  </DropdownMenuLabel>
+                  <DropdownMenuSeparator />
+                  {user.role === "admin" ? (
+                    <>
+                      <DropdownMenuItem onClick={() => navigate({ to: "/control-center" })}>
+                        <ShieldCheck className="mr-2 h-4 w-4" /> Control center
+                      </DropdownMenuItem>
+                      <DropdownMenuItem
+                        onClick={() => navigate({ to: "/control-center/settings" })}
+                      >
+                        <Settings className="mr-2 h-4 w-4" /> Admin settings
+                      </DropdownMenuItem>
+                      <DropdownMenuItem
+                        onClick={() => navigate({ to: "/control-center/audit-logs" })}
+                      >
+                        <ScrollText className="mr-2 h-4 w-4" /> Audit logs
+                      </DropdownMenuItem>
+                    </>
+                  ) : (
+                    <>
+                      <DropdownMenuItem onClick={() => navigate({ to: "/dashboard" })}>
+                        <LayoutDashboard className="mr-2 h-4 w-4" /> Dashboard
+                      </DropdownMenuItem>
+                      <DropdownMenuItem onClick={() => navigate({ to: "/orders" })}>
+                        <Package className="mr-2 h-4 w-4" /> Orders
+                      </DropdownMenuItem>
+                      <DropdownMenuItem onClick={() => navigate({ to: "/wishlist" })}>
+                        <Heart className="mr-2 h-4 w-4" /> Wishlist
+                      </DropdownMenuItem>
+                      <DropdownMenuItem onClick={() => navigate({ to: "/profile" })}>
+                        <User className="mr-2 h-4 w-4" /> Profile
+                      </DropdownMenuItem>
+                      {user.role === "seller" && (
+                        <>
+                          <DropdownMenuItem onClick={() => navigate({ to: "/seller/dashboard" })}>
+                            <LayoutDashboard className="mr-2 h-4 w-4" /> Dashboard
+                          </DropdownMenuItem>
+                          <DropdownMenuItem onClick={() => navigate({ to: "/seller/orders" })}>
+                            <Package className="mr-2 h-4 w-4" /> Seller orders
+                          </DropdownMenuItem>
+                          <DropdownMenuItem onClick={() => navigate({ to: "/seller/products" })}>
+                            <Store className="mr-2 h-4 w-4" /> Seller hub
+                          </DropdownMenuItem>
+                          <DropdownMenuItem onClick={() => navigate({ to: "/seller/inventory" })}>
+                            <Boxes className="mr-2 h-4 w-4" /> Inventory
+                          </DropdownMenuItem>
+                        </>
+                      )}
+                    </>
+                  )}
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem onClick={logout}>
+                    <LogOut className="mr-2 h-4 w-4" /> Sign out
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            </>
           ) : (
             <div className="flex items-center gap-1">
               <Link to="/login">
@@ -156,7 +265,7 @@ export function Header() {
                   Sign in
                 </Button>
               </Link>
-              <Link to="/register">
+              <Link to="/register" className="hidden sm:block">
                 <Button size="sm">Get started</Button>
               </Link>
             </div>

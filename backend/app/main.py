@@ -24,9 +24,11 @@ from app.models import (  # noqa: F401
     Brand,
     Cart,
     CartItem,
+    CatalogRequest,
     Category,
     Coupon,
     CouponUsage,
+    SellerApplication,
     Inventory,
     InventoryMovement,
     Notification,
@@ -67,6 +69,8 @@ from app.routers import (
     products,
     refunds,
     returns,
+    seller,
+    seller_application,
     shipping,
     users,
     wishlist,
@@ -82,7 +86,14 @@ app = FastAPI(
 # NOTE: Tables are created by Alembic migrations.
 # Do NOT call Base.metadata.create_all in production.
 
-# CORS
+# Middlewares are added outside-in: the last one added is the outermost.
+# Logging/security sit inside CORS so CORS can decorate their responses too.
+app.add_middleware(LoggingMiddleware)
+app.add_middleware(SecurityHeadersMiddleware)
+
+# CORS is outermost so error responses (including unhandled 500s and auth
+# failures) still carry the browser-visible CORS headers. Explicit origins
+# only — credentials cannot be combined with a wildcard.
 if settings.BACKEND_CORS_ORIGINS:
     app.add_middleware(
         CORSMiddleware,
@@ -91,10 +102,6 @@ if settings.BACKEND_CORS_ORIGINS:
         allow_methods=["*"],
         allow_headers=["*"],
     )
-
-# Middlewares (added last → outermost, so security headers cover CORS responses too)
-app.add_middleware(LoggingMiddleware)
-app.add_middleware(SecurityHeadersMiddleware)
 
 # Exception Handlers
 app.add_exception_handler(BaseAPIException, api_exception_handler)
@@ -111,6 +118,8 @@ app.include_router(orders.router, prefix=settings.API_V1_STR)
 app.include_router(payments.router, prefix=settings.API_V1_STR)
 app.include_router(refunds.router, prefix=settings.API_V1_STR)
 app.include_router(returns.router, prefix=settings.API_V1_STR)
+app.include_router(seller.router, prefix=settings.API_V1_STR)
+app.include_router(seller_application.router, prefix=settings.API_V1_STR)
 app.include_router(notifications.router, prefix=settings.API_V1_STR)
 app.include_router(banners.router, prefix=settings.API_V1_STR)
 app.include_router(invoices.router, prefix=settings.API_V1_STR)

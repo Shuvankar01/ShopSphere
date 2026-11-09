@@ -1,4 +1,5 @@
-from typing import List
+from datetime import datetime, timedelta, timezone
+from typing import List, Optional
 
 from sqlalchemy.orm import Session
 
@@ -10,6 +11,22 @@ class NotificationRepository:
         self.db = db
 
     def create(self, user_id: str, title: str, body: str, type_: str | None = None) -> Notification:
+        # Avoid duplicate notifications on repeated requests: skip if an
+        # identical notification was created for this user in the last 5 minutes.
+        since = datetime.now(timezone.utc) - timedelta(minutes=5)
+        existing = (
+            self.db.query(Notification)
+            .filter(
+                Notification.user_id == user_id,
+                Notification.title == title,
+                Notification.body == body,
+                Notification.type == type_,
+                Notification.created_at >= since,
+            )
+            .first()
+        )
+        if existing:
+            return existing
         n = Notification(user_id=user_id, title=title, body=body, type=type_)
         self.db.add(n)
         return n

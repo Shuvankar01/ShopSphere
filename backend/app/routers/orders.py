@@ -4,6 +4,7 @@ from sqlalchemy.orm import Session
 from typing import List, Optional
 
 from app.schemas.order import (
+    CancelOrderRequest,
     CheckoutQuoteRequest,
     CheckoutQuoteResponse,
     OrderCreate,
@@ -11,7 +12,10 @@ from app.schemas.order import (
     OrderStatusUpdate,
 )
 from app.services.order_service import OrderService
+from app.services.audit_service import AuditService
 from app.repositories.address_repo import AddressRepository
+from app.repositories.audit_repo import AuditLogRepository
+from app.repositories.notification_repo import NotificationRepository
 from app.repositories.order_repo import OrderRepository
 from app.repositories.cart_repo import CartRepository
 from app.repositories.coupon_repo import CouponRepository
@@ -32,6 +36,8 @@ def get_order_service(db: Session = Depends(get_db)) -> OrderService:
         CouponRepository(db),
         PaymentRepository(db),
         AddressRepository(db),
+        NotificationRepository(db),
+        AuditService(AuditLogRepository(db)),
     )
 
 
@@ -75,13 +81,19 @@ def get_order(
 @router.post("/{id}/cancel", response_model=OrderResponse)
 def cancel_order(
     id: str,
+    payload: Optional[CancelOrderRequest] = None,
     current_user: User = Depends(get_current_active_user),
     svc: OrderService = Depends(get_order_service),
     reason: Optional[str] = None,
 ):
     """Customers (and admins) can cancel from pre-shipment states; the demo
-    payment is auto-refunded if the order was already paid."""
-    return svc.cancel_order(id, current_user, reason=reason)
+    payment is auto-refunded if the order was already paid. The reason is
+    required and must be a structured cancellation reason key."""
+    effective_reason = (payload.reason if payload else None) or reason
+    explanation = payload.explanation if payload else None
+    return svc.cancel_order(
+        id, current_user, reason=effective_reason, explanation=explanation
+    )
 
 
 @router.put("/{id}/status", response_model=OrderResponse)

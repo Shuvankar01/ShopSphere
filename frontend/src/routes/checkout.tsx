@@ -51,7 +51,14 @@ function CheckoutPage() {
     mutationFn: async (v: FormValues) => {
       const shipping_address = `${v.full_name}, ${v.address_line}, ${v.city}, ${v.postal_code}, ${v.country}`;
       const order = await ordersApi.create({ shipping_address, payment_method: v.payment_method });
-      await paymentsApi.create({ order_id: order.id, payment_method: v.payment_method });
+      // DEMO checkout is two-phase: create the mock payment, then complete it
+      // explicitly. Completing marks the order paid (server-side) which is
+      // required before sellers can confirm/ship.
+      const payment = await paymentsApi.create({
+        order_id: order.id,
+        payment_method: v.payment_method,
+      });
+      await paymentsApi.complete(payment.transaction_id, "success");
       return order;
     },
     onSuccess: (order) => {
@@ -139,9 +146,7 @@ function CheckoutPage() {
                   <span className="text-muted-foreground">
                     {i.product.name} × {i.quantity}
                   </span>
-                  <span>
-                    {formatCurrency((i.product.discount_price ?? i.product.price) * i.quantity)}
-                  </span>
+                  <span>{formatCurrency(i.product.price * i.quantity)}</span>
                 </div>
               ))}
               <div className="mt-4 flex justify-between border-t border-border/60 pt-4 text-base font-semibold">

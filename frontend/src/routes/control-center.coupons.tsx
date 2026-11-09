@@ -6,7 +6,6 @@ import { useState } from "react";
 import { Plus, Pencil, Power, Ticket } from "lucide-react";
 import { toast } from "sonner";
 import type { z } from "zod";
-import { AppShell } from "@/components/layout/AppShell";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -35,18 +34,13 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Skeleton } from "@/components/ui/skeleton";
-import { RequireAuth } from "@/lib/auth/RequireAuth";
 import { couponsApi } from "@/lib/api/coupons";
 import { couponSchema } from "@/lib/schemas";
 import { formatCurrency, formatDate } from "@/lib/format";
 import type { Coupon } from "@/lib/types";
 
 export const Route = createFileRoute("/control-center/coupons")({
-  component: () => (
-    <RequireAuth roles={["admin"]}>
-      <AdminCoupons />
-    </RequireAuth>
-  ),
+  component: AdminCoupons,
 });
 
 type FormValues = z.infer<typeof couponSchema>;
@@ -98,113 +92,110 @@ function AdminCoupons() {
   });
 
   return (
-    <AppShell>
-      <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between">
-          <div>
-            <h1 className="font-display text-3xl font-semibold">Coupons</h1>
-            <p className="mt-1 text-sm text-muted-foreground">
-              Create discount codes customers can apply at checkout. Usage is recorded once per
-              order.
+    <div className="mx-auto max-w-5xl">
+      <div className="flex items-center justify-between">
+        <div>
+          <h1 className="font-display text-3xl font-semibold">Coupons</h1>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Create discount codes customers can apply at checkout. Usage is recorded once per order.
+          </p>
+        </div>
+        <Dialog
+          open={open}
+          onOpenChange={(o) => {
+            setOpen(o);
+            if (!o) setEditing(null);
+          }}
+        >
+          <DialogTrigger asChild>
+            <Button onClick={() => setEditing(null)}>
+              <Plus className="mr-1 h-4 w-4" /> New coupon
+            </Button>
+          </DialogTrigger>
+          <CouponDialog
+            key={editing?.id ?? "new"}
+            editing={editing}
+            onSubmit={(v) => save.mutate(v)}
+            loading={save.isPending}
+          />
+        </Dialog>
+      </div>
+
+      <div className="mt-8 overflow-hidden rounded-2xl border border-border/60 bg-card">
+        {coupons.isLoading ? (
+          <Skeleton className="h-64 w-full" />
+        ) : !coupons.data?.length ? (
+          <div className="p-12 text-center">
+            <Ticket className="mx-auto h-8 w-8 text-muted-foreground" />
+            <p className="mt-3 text-sm text-muted-foreground">
+              No coupons yet. Create your first code.
             </p>
           </div>
-          <Dialog
-            open={open}
-            onOpenChange={(o) => {
-              setOpen(o);
-              if (!o) setEditing(null);
-            }}
-          >
-            <DialogTrigger asChild>
-              <Button onClick={() => setEditing(null)}>
-                <Plus className="mr-1 h-4 w-4" /> New coupon
-              </Button>
-            </DialogTrigger>
-            <CouponDialog
-              key={editing?.id ?? "new"}
-              editing={editing}
-              onSubmit={(v) => save.mutate(v)}
-              loading={save.isPending}
-            />
-          </Dialog>
-        </div>
-
-        <div className="mt-8 overflow-hidden rounded-2xl border border-border/60 bg-card">
-          {coupons.isLoading ? (
-            <Skeleton className="h-64 w-full" />
-          ) : !coupons.data?.length ? (
-            <div className="p-12 text-center">
-              <Ticket className="mx-auto h-8 w-8 text-muted-foreground" />
-              <p className="mt-3 text-sm text-muted-foreground">
-                No coupons yet. Create your first code.
-              </p>
-            </div>
-          ) : (
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Code</TableHead>
-                  <TableHead>Discount</TableHead>
-                  <TableHead>Usage</TableHead>
-                  <TableHead>Min order</TableHead>
-                  <TableHead>Created</TableHead>
-                  <TableHead>Status</TableHead>
-                  <TableHead className="text-right">Actions</TableHead>
+        ) : (
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Code</TableHead>
+                <TableHead>Discount</TableHead>
+                <TableHead>Usage</TableHead>
+                <TableHead>Min order</TableHead>
+                <TableHead>Created</TableHead>
+                <TableHead>Status</TableHead>
+                <TableHead className="text-right">Actions</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {coupons.data.map((c) => (
+                <TableRow key={c.id} className={c.is_active ? "" : "opacity-60"}>
+                  <TableCell className="font-mono font-semibold uppercase">{c.code}</TableCell>
+                  <TableCell>
+                    {c.discount_type === "percent"
+                      ? `${c.discount_value}%`
+                      : formatCurrency(c.discount_value)}
+                  </TableCell>
+                  <TableCell>
+                    {c.used_count}
+                    {c.max_uses != null ? ` / ${c.max_uses}` : ""}
+                  </TableCell>
+                  <TableCell>
+                    {c.min_order_amount != null ? formatCurrency(c.min_order_amount) : "—"}
+                  </TableCell>
+                  <TableCell className="text-xs text-muted-foreground">
+                    {formatDate(c.created_at)}
+                  </TableCell>
+                  <TableCell>
+                    <Badge variant={c.is_active ? "secondary" : "outline"}>
+                      {c.is_active ? "Active" : "Inactive"}
+                    </Badge>
+                  </TableCell>
+                  <TableCell className="text-right">
+                    <Button
+                      size="icon"
+                      variant="ghost"
+                      onClick={() => {
+                        setEditing(c);
+                        setOpen(true);
+                      }}
+                    >
+                      <Pencil className="h-4 w-4" />
+                    </Button>
+                    <Button
+                      size="icon"
+                      variant="ghost"
+                      disabled={deactivate.isPending}
+                      onClick={() => deactivate.mutate(c)}
+                      title={c.is_active ? "Deactivate" : "Activate"}
+                    >
+                      <Power className="h-4 w-4" />
+                    </Button>
+                  </TableCell>
                 </TableRow>
-              </TableHeader>
-              <TableBody>
-                {coupons.data.map((c) => (
-                  <TableRow key={c.id} className={c.is_active ? "" : "opacity-60"}>
-                    <TableCell className="font-mono font-semibold uppercase">{c.code}</TableCell>
-                    <TableCell>
-                      {c.discount_type === "percent"
-                        ? `${c.discount_value}%`
-                        : formatCurrency(c.discount_value)}
-                    </TableCell>
-                    <TableCell>
-                      {c.used_count}
-                      {c.max_uses != null ? ` / ${c.max_uses}` : ""}
-                    </TableCell>
-                    <TableCell>
-                      {c.min_order_amount != null ? formatCurrency(c.min_order_amount) : "—"}
-                    </TableCell>
-                    <TableCell className="text-xs text-muted-foreground">
-                      {formatDate(c.created_at)}
-                    </TableCell>
-                    <TableCell>
-                      <Badge variant={c.is_active ? "secondary" : "outline"}>
-                        {c.is_active ? "Active" : "Inactive"}
-                      </Badge>
-                    </TableCell>
-                    <TableCell className="text-right">
-                      <Button
-                        size="icon"
-                        variant="ghost"
-                        onClick={() => {
-                          setEditing(c);
-                          setOpen(true);
-                        }}
-                      >
-                        <Pencil className="h-4 w-4" />
-                      </Button>
-                      <Button
-                        size="icon"
-                        variant="ghost"
-                        disabled={deactivate.isPending}
-                        onClick={() => deactivate.mutate(c)}
-                        title={c.is_active ? "Deactivate" : "Activate"}
-                      >
-                        <Power className="h-4 w-4" />
-                      </Button>
-                    </TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          )}
-        </div>
+              ))}
+            </TableBody>
+          </Table>
+        )}
       </div>
-    </AppShell>
+    </div>
   );
 }
 
@@ -260,7 +251,7 @@ function CouponDialog({
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="percent">Percent %</SelectItem>
-                <SelectItem value="fixed">Fixed $</SelectItem>
+                <SelectItem value="fixed">Fixed amount (₹)</SelectItem>
               </SelectContent>
             </Select>
           </div>
@@ -278,7 +269,7 @@ function CouponDialog({
         </div>
         <div className="grid grid-cols-2 gap-4">
           <div className="space-y-1.5">
-            <Label>Min order ($)</Label>
+            <Label>Min order (₹)</Label>
             <Input
               type="number"
               step="0.01"

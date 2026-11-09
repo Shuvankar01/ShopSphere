@@ -1,6 +1,6 @@
 import { api } from "./client";
 import { num } from "./normalize";
-import type { CheckoutQuote, Order, OrderItem } from "@/lib/types";
+import type { CheckoutQuote, Order, OrderItem, SellerOrder, SellerOrderItem } from "@/lib/types";
 
 type OrderRaw = Record<string, unknown>;
 type OrderItemRaw = Record<string, unknown>;
@@ -22,6 +22,17 @@ export function mapOrder(o: OrderRaw): Order {
     shipping_cost: num(o.shipping_cost) ?? 0,
     total_amount: num(o.total_amount) ?? 0,
     tracking_number: (o.tracking_number as string | null | undefined) ?? null,
+  };
+}
+
+export function mapSellerOrder(o: OrderRaw): SellerOrder {
+  const items = Array.isArray(o.items)
+    ? (o.items as SellerOrderItem[]).map((i) => ({ ...i, price: num(i.price) ?? 0 }))
+    : [];
+  return {
+    ...(o as unknown as SellerOrder),
+    items,
+    seller_subtotal: num(o.seller_subtotal) ?? 0,
   };
 }
 
@@ -49,12 +60,27 @@ export const ordersApi = {
       .then((items) => items.map((item) => mapOrder(item as unknown as OrderRaw))),
   get: (id: string) =>
     api.get<Order>(`/api/orders/${id}`).then((o) => mapOrder(o as unknown as OrderRaw)),
-  updateStatus: (id: string, status: Order["order_status"]) =>
+  updateStatus: (id: string, status: Order["order_status"], reason?: string) =>
     api
-      .put<Order>(`/api/orders/${id}/status`, { status })
+      .put<Order>(`/api/orders/${id}/status`, { status, reason })
       .then((o) => mapOrder(o as unknown as OrderRaw)),
-  cancel: (id: string, reason?: string) =>
+  cancel: (id: string, reason?: string, explanation?: string) =>
     api
-      .post<Order>(`/api/orders/${id}/cancel`, reason ? { reason } : {})
+      .post<Order>(`/api/orders/${id}/cancel`, reason ? { reason, explanation } : {})
       .then((o) => mapOrder(o as unknown as OrderRaw)),
+};
+
+export const sellerOrdersApi = {
+  list: () =>
+    api
+      .get<SellerOrder[]>("/api/seller/orders")
+      .then((items) => items.map((item) => mapSellerOrder(item as unknown as OrderRaw))),
+  get: (id: string) =>
+    api
+      .get<SellerOrder>(`/api/seller/orders/${id}`)
+      .then((o) => mapSellerOrder(o as unknown as OrderRaw)),
+  updateStatus: (id: string, status: Order["order_status"], reason?: string) =>
+    api
+      .put<SellerOrder>(`/api/seller/orders/${id}/status`, { status, reason })
+      .then((o) => mapSellerOrder(o as unknown as OrderRaw)),
 };

@@ -14,6 +14,7 @@ from app.dependencies.auth import get_current_active_user
 from app.models.user import User
 from app.repositories.order_repo import OrderRepository
 from app.repositories.payment_repo import PaymentRepository
+from app.repositories.notification_repo import NotificationRepository
 from app.schemas.payment import (
     PaymentCompleteRequest,
     PaymentCreate,
@@ -26,7 +27,11 @@ router = APIRouter(prefix="/payment", tags=["payment"])
 
 
 def get_payment_service(db: Session = Depends(get_db)) -> PaymentService:
-    return PaymentService(OrderRepository(db), PaymentRepository(db))
+    return PaymentService(
+        OrderRepository(db),
+        PaymentRepository(db),
+        NotificationRepository(db),
+    )
 
 
 @router.post("/create", response_model=PaymentResponse)
