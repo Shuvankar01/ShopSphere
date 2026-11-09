@@ -9,7 +9,7 @@ This is the FastAPI backend for the ShopSphere e-commerce application. It provid
 - **SQLAlchemy ORM**: Clean data models and repository pattern.
 - **Alembic**: Database schema migrations.
 - **JWT Authentication**: Secure role-based access control (Customer, Seller, Admin).
-- **Comprehensive Testing**: Pytest setup with in-memory SQLite for fast testing.
+- **Comprehensive Testing**: Pytest suite against a real PostgreSQL test database (`shopsphere_test`); SQLite is rejected.
 - **Pre-commit Hooks**: Enforces code quality with Black and Ruff.
 
 ## Project Structure
