@@ -29,11 +29,18 @@ def create_order(client, token, product_id):
         headers=AUTH(token),
     )
     assert response.status_code in (200, 201), response.text
+    q_res = client.post(
+        "/api/orders/quote",
+        json={"shipping_method": "standard", "shipping_address": "1 Analytics Street, Testville"},
+        headers=AUTH(token),
+    )
+    assert q_res.status_code == 200, q_res.text
     response = client.post(
         "/api/orders/create",
         json={
             "shipping_address": "1 Analytics Street, Testville",
             "payment_method": "card",
+            "quote_id": q_res.json()["quote_id"],
         },
         headers=AUTH(token),
     )

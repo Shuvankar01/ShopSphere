@@ -98,9 +98,19 @@ class TestWishlistEdges:
         ).json()["access_token"]
         client.post("/api/cart/add", json={"product_id": p["id"], "quantity": 1},
                     headers=_auth(other))
+        q_r = client.post(
+            "/api/orders/quote",
+            json={"shipping_method": "standard", "shipping_address": "1 Test Rd"},
+            headers=_auth(other),
+        )
+        assert q_r.status_code == 200, q_r.text
         r = client.post(
             "/api/orders/create",
-            json={"shipping_address": "1 Test Rd", "payment_method": "card"},
+            json={
+                "shipping_address": "1 Test Rd",
+                "payment_method": "card",
+                "quote_id": q_r.json()["quote_id"],
+            },
             headers=_auth(other),
         )
         assert r.status_code == 201, r.text

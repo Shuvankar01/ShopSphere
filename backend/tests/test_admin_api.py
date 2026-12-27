@@ -122,6 +122,25 @@ class TestAdminMutations:
         assert r.status_code == 201, r.text
         assert r.json()["code"] == "ADMINALIAS10"
 
+    def test_coupon_schedule_validation(self, client, admin_token):
+        from datetime import datetime, timezone, timedelta
+        now = datetime.now(timezone.utc)
+        start = now + timedelta(days=5)
+        end = now + timedelta(days=2)  # end before start
+
+        r_bad = client.post(
+            "/api/admin/coupons",
+            json={
+                "code": "BADSCHEDULE",
+                "discount_type": "percent",
+                "discount_value": 15,
+                "starts_at": start.isoformat(),
+                "ends_at": end.isoformat(),
+            },
+            headers=AUTH(admin_token),
+        )
+        assert r_bad.status_code == 422
+
     def test_coupons_require_admin(self, client, customer_token):
         assert (
             client.get("/api/admin/coupons", headers=AUTH(customer_token)).status_code
@@ -179,11 +198,18 @@ class TestAdminMutations:
             headers=AUTH(tok),
         )
         assert r.status_code in (200, 201), r.text
+        q_r = client.post(
+            "/api/orders/quote",
+            json={"shipping_method": "standard", "shipping_address": "1 Test Street, Testville"},
+            headers=AUTH(tok),
+        )
+        assert q_r.status_code == 200, q_r.text
         r = client.post(
             "/api/orders/create",
             json={
                 "shipping_address": "1 Test Street, Testville",
                 "payment_method": "card",
+                "quote_id": q_r.json()["quote_id"],
             },
             headers=AUTH(tok),
         )
@@ -280,6 +306,40 @@ class TestBanners:
             ).status_code
             == 403
         )
+
+    def test_banner_schedule_validation_and_script_protection(self, client, admin_token):
+        from datetime import datetime, timezone, timedelta
+        now = datetime.now(timezone.utc)
+        start = now + timedelta(days=2)
+        end = now + timedelta(days=1)  # end is before start
+
+        # Rejects end before start
+        r_invalid_dates = client.post(
+            "/api/banners",
+            json={
+                "title": "Bad Schedule",
+                "starts_at": start.isoformat(),
+                "ends_at": end.isoformat(),
+            },
+            headers=AUTH(admin_token),
+        )
+        assert r_invalid_dates.status_code == 422
+
+        # Rejects script tags in title
+        r_xss = client.post(
+            "/api/banners",
+            json={"title": "<script>alert('xss')</script> Summer Promo"},
+            headers=AUTH(admin_token),
+        )
+        assert r_xss.status_code == 422
+
+        # Rejects prohibited SVG images
+        r_svg = client.post(
+            "/api/banners",
+            json={"title": "SVG Banner", "image_url": "https://example.com/banner.svg"},
+            headers=AUTH(admin_token),
+        )
+        assert r_svg.status_code == 422
 
 
 class TestAdminProductsPagination:

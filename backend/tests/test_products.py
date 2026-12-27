@@ -117,12 +117,14 @@ class TestProductCRUD:
 
     def test_update_product_by_other_seller(self, client, product):
         # Register a second seller
+        from tests.conftest import promote_user_for_client
+
         other = client.post("/api/auth/register", json={
             "full_name": "Other Seller",
             "email": "other_seller@test.com",
             "password": "Password123!",
-            "role": "seller",
         }).json()
+        promote_user_for_client("other_seller@test.com", "seller")
         r = client.put(
             f"/api/products/{product['id']}",
             json={"name": "Stolen Name"},
@@ -198,12 +200,14 @@ class TestVariants:
         assert data["sku"] == "TEST-RED-XL"
 
     def test_create_variant_wrong_seller(self, client, product):
+        from tests.conftest import promote_user_for_client
+
         other = client.post("/api/auth/register", json={
             "full_name": "Variant Thief",
             "email": "variantthief@test.com",
             "password": "Password123!",
-            "role": "seller",
         }).json()
+        promote_user_for_client("variantthief@test.com", "seller")
         r = client.post(
             f"/api/products/{product['id']}/variants",
             json={"sku": "STOLEN-SKU", "name": "Stolen"},
@@ -224,9 +228,19 @@ def _buy(client, token, product):
         headers={"Authorization": f"Bearer {token}"},
     )
     assert r.status_code in (200, 201), r.text
+    q_r = client.post(
+        "/api/orders/quote",
+        json={"shipping_method": "standard", "shipping_address": "1 Test Street, Testville"},
+        headers={"Authorization": f"Bearer {token}"},
+    )
+    assert q_r.status_code == 200, q_r.text
     r = client.post(
         "/api/orders/create",
-        json={"shipping_address": "1 Test Street, Testville", "payment_method": "card"},
+        json={
+            "shipping_address": "1 Test Street, Testville",
+            "payment_method": "card",
+            "quote_id": q_r.json()["quote_id"],
+        },
         headers={"Authorization": f"Bearer {token}"},
     )
     assert r.status_code == 201, r.text

@@ -9,12 +9,16 @@ from app.models.user import User
 
 
 def _register(client: TestClient, email: str, role: str = "customer", name: str | None = None):
-    return client.post("/api/auth/register", json={
+    from tests.conftest import promote_user_for_client
+
+    res = client.post("/api/auth/register", json={
         "full_name": name or f"Test {role.title()}",
         "email": email,
         "password": "Password123!",
-        "role": role,
     })
+    if res.status_code == 200 and role != "customer":
+        promote_user_for_client(email, role)
+    return res
 
 
 def _make_admin(client: TestClient, db: Session, email: str) -> str:

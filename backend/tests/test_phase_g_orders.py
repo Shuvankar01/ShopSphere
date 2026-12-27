@@ -57,13 +57,20 @@ def _place_order(client: TestClient, customer_token: str, category_id: str, sell
     )
     assert r.status_code in (200, 201), r.text
 
-    # Checkout
+    # Checkout via signed quote
+    q_r = client.post(
+        "/api/orders/quote",
+        json={"shipping_method": "standard", "shipping_address": "123 Test St, Test City"},
+        headers={"Authorization": f"Bearer {customer_token}"},
+    )
+    assert q_r.status_code == 200, q_r.text
     r = client.post(
         "/api/orders/create",
         json={
             "shipping_address": "123 Test St, Test City",
             "shipping_method": "standard",
             "payment_method": "card",
+            "quote_id": q_r.json()["quote_id"],
         },
         headers={"Authorization": f"Bearer {customer_token}"},
     )

@@ -63,11 +63,25 @@ def checkout(client, token, **overrides):
     payload = {
         "shipping_address": "1 Test Street, Testville",
         "payment_method": "card",
+        "shipping_method": "standard",
     }
     payload.update(overrides)
     # An address id is mutually exclusive with the free-text address.
     if payload.get("shipping_address_id"):
         payload.pop("shipping_address", None)
+    if "quote_id" not in payload:
+        q_r = client.post(
+            "/api/orders/quote",
+            json={
+                "shipping_method": payload.get("shipping_method", "standard"),
+                "shipping_address": payload.get("shipping_address"),
+                "shipping_address_id": payload.get("shipping_address_id"),
+            },
+            headers=AUTH(token),
+        )
+        if q_r.status_code != 200:
+            return q_r
+        payload["quote_id"] = q_r.json()["quote_id"]
     return client.post("/api/orders/create", json=payload, headers=AUTH(token))
 
 
@@ -132,12 +146,19 @@ class TestCheckoutTotals:
         add_to_cart(client, customer_token, product["id"], qty=2)
 
         # The client tries to dictate the money — it must be ignored outright.
+        q_r = client.post(
+            "/api/orders/quote",
+            json={"shipping_method": "express", "shipping_address": "1 Test St"},
+            headers=AUTH(customer_token),
+        )
+        assert q_r.status_code == 200, q_r.text
         r = client.post(
             "/api/orders/create",
             json={
                 "shipping_address": "1 Test St",
                 "payment_method": "card",
                 "shipping_method": "express",
+                "quote_id": q_r.json()["quote_id"],
                 "subtotal": "1.00",
                 "tax_amount": "0.00",
                 "shipping_cost": "0.00",

@@ -19,16 +19,19 @@ ALLOWED_ORIGIN = "http://localhost:5173"
 # ---------------------------------------------------------------------------
 
 def register(client, email, role="customer", name="Enhancement User"):
+    from tests.conftest import promote_user_for_client
+
     r = client.post(
         "/api/auth/register",
         json={
             "full_name": name,
             "email": email,
             "password": "Password123!",
-            "role": role,
         },
     )
     assert r.status_code == 200, r.text
+    if role != "customer":
+        promote_user_for_client(email, role)
     return r.json()["access_token"]
 
 
@@ -59,11 +62,18 @@ def add_to_cart(client, token, product_id, qty=1):
 def buy(client, token, product, qty=1):
     """Cart -> order -> demo payment success. Returns the order dict."""
     add_to_cart(client, token, product["id"], qty)
+    q_r = client.post(
+        "/api/orders/quote",
+        json={"shipping_method": "standard", "shipping_address": "1 Test Street, Testville"},
+        headers=AUTH(token),
+    )
+    assert q_r.status_code == 200, q_r.text
     created = client.post(
         "/api/orders/create",
         json={
             "shipping_address": "1 Test Street, Testville",
             "payment_method": "card",
+            "quote_id": q_r.json()["quote_id"],
         },
         headers=AUTH(token),
     )
@@ -495,11 +505,18 @@ class TestSellerInventory:
         self, client, seller_token, customer_token, product
     ):
         add_to_cart(client, customer_token, product["id"], 5)
+        q_r = client.post(
+            "/api/orders/quote",
+            json={"shipping_method": "standard", "shipping_address": "1 Test Street, Testville"},
+            headers=AUTH(customer_token),
+        )
+        assert q_r.status_code == 200, q_r.text
         created = client.post(
             "/api/orders/create",
             json={
                 "shipping_address": "1 Test Street, Testville",
                 "payment_method": "cod",
+                "quote_id": q_r.json()["quote_id"],
             },
             headers=AUTH(customer_token),
         )
