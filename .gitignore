@@ -1,29 +1,86 @@
+# ==============================================================================
+# ShopSphere — Root .gitignore
+# Note: .gitignore only ignores untracked files. It does NOT untrack files
+# already committed to Git history or the Git index.
+# Never add blanket *.svg, *.png, *.jpg, *.jpeg, or *.webp rules here —
+# marketplace static assets under frontend/public/ must stay trackable.
+# ==============================================================================
+
+# Secrets & local environment files (keep safe *.env.example templates)
 .env
 .env.*
 !.env.example
+**/.env
+**/.env.*
+!**/.env.example
+*.pem
+*.p12
+*.pfx
+*.key
+*.crt
+*.jks
+secrets/
+credentials.json
 
+# Runtime private & public uploads (directories preserved locally)
+backend/private_uploads/
+backend/uploads/
+
+# Backend / Python generated & cache files
 __pycache__/
 *.py[cod]
-
-node_modules/
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+*.egg-info/
 dist/
 build/
 
-.venv/
-venv/
+# Frontend / Node generated & test artifacts
+node_modules/
+frontend/dist/
+frontend/build/
+.output/
+.nitro/
+.tanstack/
+coverage/
+frontend/coverage/
+frontend/test-results/
+frontend/playwright-report/
+frontend/blob-report/
+playwright/.cache/
+*.trace.zip
 
+# Databases, backups, dumps & logs
 *.db
 *.sqlite
 *.sqlite3
-
-.pytest_cache/
-.coverage
-htmlcov/
-
-.idea/
-.vscode/
-
+*.dump
+*.bak
+*.sql.gz
+*.sql.bak
 *.log
+backend/logs/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
 
-# Runtime upload directory (populated by the image-upload endpoint)
-backend/uploads/
+# Temporary debug/local exports
+tmp/
+*.tmp
+.cache/
+
+# OS & editor files (keep shared workspace Tailwind v4 config)
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json

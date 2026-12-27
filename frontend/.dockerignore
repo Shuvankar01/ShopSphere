@@ -1,0 +1,26 @@
+# Dependencies & build output
+node_modules/
+dist/
+build/
+.output/
+.nitro/
+.tanstack/
+.cache/
+
+# VCS & local secrets
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Tests, reports & logs
+tests/
+test-results/
+playwright-report/
+blob-report/
+coverage/
+*.trace.zip
+*.log
