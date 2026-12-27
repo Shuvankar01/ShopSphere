@@ -2,7 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useMutation } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { CalendarDays, KeyRound, Mail, ShieldCheck, UserRound } from "lucide-react";
+import { useEffect } from "react";
+import { CalendarDays, KeyRound, Mail, Phone, ShieldCheck, UserRound } from "lucide-react";
 import { toast } from "sonner";
 import type { z } from "zod";
 import { Badge } from "@/components/ui/badge";
@@ -28,14 +29,34 @@ function AdminSettings() {
   const {
     register,
     handleSubmit,
+    reset,
     formState: { errors },
   } = useForm<ProfileValues>({
     resolver: zodResolver(profileSchema),
-    defaultValues: { full_name: user?.full_name ?? "", email: user?.email ?? "" },
+    defaultValues: {
+      full_name: user?.full_name ?? "",
+      email: user?.email ?? "",
+      phone: user?.phone ?? "",
+    },
   });
 
+  useEffect(() => {
+    if (user) {
+      reset({
+        full_name: user.full_name ?? "",
+        email: user.email ?? "",
+        phone: user.phone ?? "",
+      });
+    }
+  }, [user, reset]);
+
   const saveProfile = useMutation({
-    mutationFn: (values: ProfileValues) => usersApi.updateProfile(values),
+    mutationFn: (values: ProfileValues) =>
+      usersApi.updateProfile({
+        full_name: values.full_name.trim(),
+        email: values.email.trim().toLowerCase(),
+        phone: values.phone?.trim() ? values.phone.trim() : null,
+      }),
     onSuccess: async () => {
       toast.success("Administrator profile updated");
       await refresh();
@@ -74,6 +95,11 @@ function AdminSettings() {
               <span className="inline-flex items-center gap-1">
                 <Mail className="h-3.5 w-3.5" /> {user?.email}
               </span>
+              {user?.phone && (
+                <span className="inline-flex items-center gap-1">
+                  <Phone className="h-3.5 w-3.5" /> {user.phone}
+                </span>
+              )}
               {user?.created_at && (
                 <span className="inline-flex items-center gap-1">
                   <CalendarDays className="h-3.5 w-3.5" /> Joined {formatDate(user.created_at)}
@@ -107,6 +133,17 @@ function AdminSettings() {
             <Label htmlFor="admin-email">Email</Label>
             <Input id="admin-email" type="email" {...register("email")} />
             {errors.email && <p className="text-xs text-destructive">{errors.email.message}</p>}
+          </div>
+          <div className="space-y-1.5">
+            <Label htmlFor="admin-phone">Phone number</Label>
+            <Input
+              id="admin-phone"
+              type="tel"
+              autoComplete="tel"
+              placeholder="+91 98765 43210"
+              {...register("phone")}
+            />
+            {errors.phone && <p className="text-xs text-destructive">{errors.phone.message}</p>}
           </div>
           <Button type="submit" disabled={saveProfile.isPending}>
             {saveProfile.isPending ? "Saving…" : "Save profile"}

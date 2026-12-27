@@ -142,10 +142,10 @@ function SectionHeading({ title, description }: { title: string; description?: s
 type Tone = "accent" | "emerald" | "amber" | "rose" | "muted";
 
 const TONE_CLASSES: Record<Tone, string> = {
-  accent: "bg-accent/10 text-accent",
-  emerald: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
-  amber: "bg-amber-500/10 text-amber-600 dark:text-amber-400",
-  rose: "bg-rose-500/10 text-rose-600 dark:text-rose-400",
+  accent: "bg-primary/10 text-primary",
+  emerald: "bg-success/10 text-success",
+  amber: "bg-accent/10 text-accent",
+  rose: "bg-destructive/10 text-destructive",
   muted: "bg-muted text-muted-foreground",
 };
 

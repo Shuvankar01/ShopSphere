@@ -9,85 +9,60 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as WishlistRouteImport } from './routes/wishlist'
-import { Route as RegisterRouteImport } from './routes/register'
-import { Route as ProfileRouteImport } from './routes/profile'
-import { Route as ProductsRouteImport } from './routes/products'
-import { Route as OrdersRouteImport } from './routes/orders'
-import { Route as LoginRouteImport } from './routes/login'
-import { Route as DashboardRouteImport } from './routes/dashboard'
-import { Route as ControlCenterRouteImport } from './routes/control-center'
-import { Route as CheckoutRouteImport } from './routes/checkout'
-import { Route as CartRouteImport } from './routes/cart'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as CartRouteImport } from './routes/cart'
+import { Route as CheckoutRouteImport } from './routes/checkout'
+import { Route as CompareRouteImport } from './routes/compare'
+import { Route as ControlCenterRouteImport } from './routes/control-center'
+import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as HelpRouteImport } from './routes/help'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as NotificationsRouteImport } from './routes/notifications'
+import { Route as OrdersRouteImport } from './routes/orders'
+import { Route as ProductsRouteImport } from './routes/products'
+import { Route as ProfileRouteImport } from './routes/profile'
+import { Route as RegisterRouteImport } from './routes/register'
+import { Route as WishlistRouteImport } from './routes/wishlist'
+import { Route as AccountAddressesRouteImport } from './routes/account.addresses'
 import { Route as ControlCenterIndexRouteImport } from './routes/control-center.index'
-import { Route as SellerProductsRouteImport } from './routes/seller.products'
-import { Route as SellerOrdersRouteImport } from './routes/seller.orders'
-import { Route as SellerInventoryRouteImport } from './routes/seller.inventory'
-import { Route as SellerDashboardRouteImport } from './routes/seller.dashboard'
-import { Route as SellerApplyRouteImport } from './routes/seller.apply'
-import { Route as ProductsIdRouteImport } from './routes/products_.$id'
-import { Route as OrdersIdRouteImport } from './routes/orders_.$id'
-import { Route as ControlCenterUsersRouteImport } from './routes/control-center.users'
-import { Route as ControlCenterSettingsRouteImport } from './routes/control-center.settings'
-import { Route as ControlCenterSellersRouteImport } from './routes/control-center.sellers'
-import { Route as ControlCenterSellerApplicationsRouteImport } from './routes/control-center.seller-applications'
-import { Route as ControlCenterReviewsRouteImport } from './routes/control-center.reviews'
-import { Route as ControlCenterReturnsRouteImport } from './routes/control-center.returns'
-import { Route as ControlCenterProductsRouteImport } from './routes/control-center.products'
-import { Route as ControlCenterOrdersRouteImport } from './routes/control-center.orders'
-import { Route as ControlCenterNotificationsRouteImport } from './routes/control-center.notifications'
-import { Route as ControlCenterCouponsRouteImport } from './routes/control-center.coupons'
-import { Route as ControlCenterCategoriesRouteImport } from './routes/control-center.categories'
-import { Route as ControlCenterCatalogRequestsRouteImport } from './routes/control-center.catalog-requests'
-import { Route as ControlCenterBrandsRouteImport } from './routes/control-center.brands'
-import { Route as ControlCenterAuditLogsRouteImport } from './routes/control-center.audit-logs'
 import { Route as ControlCenterAnalyticsRouteImport } from './routes/control-center.analytics'
+import { Route as ControlCenterAuditLogsRouteImport } from './routes/control-center.audit-logs'
+import { Route as ControlCenterBannersRouteImport } from './routes/control-center.banners'
+import { Route as ControlCenterBrandsRouteImport } from './routes/control-center.brands'
+import { Route as ControlCenterCatalogRequestsRouteImport } from './routes/control-center.catalog-requests'
+import { Route as ControlCenterCategoriesRouteImport } from './routes/control-center.categories'
+import { Route as ControlCenterCouponsRouteImport } from './routes/control-center.coupons'
+import { Route as ControlCenterNotificationsRouteImport } from './routes/control-center.notifications'
+import { Route as ControlCenterOrdersRouteImport } from './routes/control-center.orders'
+import { Route as ControlCenterProductsRouteImport } from './routes/control-center.products'
+import { Route as ControlCenterReturnsRouteImport } from './routes/control-center.returns'
+import { Route as ControlCenterReviewsRouteImport } from './routes/control-center.reviews'
+import { Route as ControlCenterSellerApplicationsRouteImport } from './routes/control-center.seller-applications'
+import { Route as ControlCenterSellersRouteImport } from './routes/control-center.sellers'
+import { Route as ControlCenterSettingsRouteImport } from './routes/control-center.settings'
+import { Route as ControlCenterTicketsRouteImport } from './routes/control-center.tickets'
+import { Route as ControlCenterUsersRouteImport } from './routes/control-center.users'
+import { Route as OrdersIdRouteImport } from './routes/orders_.$id'
+import { Route as ProductsIdRouteImport } from './routes/products_.$id'
+import { Route as SellerAddressesRouteImport } from './routes/seller.addresses'
+import { Route as SellerApplyRouteImport } from './routes/seller.apply'
+import { Route as SellerDashboardRouteImport } from './routes/seller.dashboard'
+import { Route as SellerInventoryRouteImport } from './routes/seller.inventory'
+import { Route as SellerOrdersRouteImport } from './routes/seller.orders'
+import { Route as SellerProductsRouteImport } from './routes/seller.products'
+import { Route as SupportTicketsRouteImport } from './routes/support.tickets'
 import { Route as ControlCenterOrdersIdRouteImport } from './routes/control-center.orders_.$id'
+import { Route as OrdersIdReceiptRouteImport } from './routes/orders_.$id_.receipt'
 
-const WishlistRoute = WishlistRouteImport.update({
-  id: '/wishlist',
-  path: '/wishlist',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const RegisterRoute = RegisterRouteImport.update({
-  id: '/register',
-  path: '/register',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ProfileRoute = ProfileRouteImport.update({
-  id: '/profile',
-  path: '/profile',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ProductsRoute = ProductsRouteImport.update({
-  id: '/products',
-  path: '/products',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const OrdersRoute = OrdersRouteImport.update({
-  id: '/orders',
-  path: '/orders',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LoginRoute = LoginRouteImport.update({
-  id: '/login',
-  path: '/login',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DashboardRoute = DashboardRouteImport.update({
-  id: '/dashboard',
-  path: '/dashboard',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ControlCenterRoute = ControlCenterRouteImport.update({
-  id: '/control-center',
-  path: '/control-center',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CheckoutRoute = CheckoutRouteImport.update({
-  id: '/checkout',
-  path: '/checkout',
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CartRoute = CartRouteImport.update({
@@ -95,9 +70,69 @@ const CartRoute = CartRouteImport.update({
   path: '/cart',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const CheckoutRoute = CheckoutRouteImport.update({
+  id: '/checkout',
+  path: '/checkout',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CompareRoute = CompareRouteImport.update({
+  id: '/compare',
+  path: '/compare',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ControlCenterRoute = ControlCenterRouteImport.update({
+  id: '/control-center',
+  path: '/control-center',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardRoute = DashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HelpRoute = HelpRouteImport.update({
+  id: '/help',
+  path: '/help',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NotificationsRoute = NotificationsRouteImport.update({
+  id: '/notifications',
+  path: '/notifications',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OrdersRoute = OrdersRouteImport.update({
+  id: '/orders',
+  path: '/orders',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProductsRoute = ProductsRouteImport.update({
+  id: '/products',
+  path: '/products',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProfileRoute = ProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RegisterRoute = RegisterRouteImport.update({
+  id: '/register',
+  path: '/register',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WishlistRoute = WishlistRouteImport.update({
+  id: '/wishlist',
+  path: '/wishlist',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AccountAddressesRoute = AccountAddressesRouteImport.update({
+  id: '/account/addresses',
+  path: '/account/addresses',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ControlCenterIndexRoute = ControlCenterIndexRouteImport.update({
@@ -105,96 +140,24 @@ const ControlCenterIndexRoute = ControlCenterIndexRouteImport.update({
   path: '/',
   getParentRoute: () => ControlCenterRoute,
 } as any)
-const SellerProductsRoute = SellerProductsRouteImport.update({
-  id: '/seller/products',
-  path: '/seller/products',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SellerOrdersRoute = SellerOrdersRouteImport.update({
-  id: '/seller/orders',
-  path: '/seller/orders',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SellerInventoryRoute = SellerInventoryRouteImport.update({
-  id: '/seller/inventory',
-  path: '/seller/inventory',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SellerDashboardRoute = SellerDashboardRouteImport.update({
-  id: '/seller/dashboard',
-  path: '/seller/dashboard',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SellerApplyRoute = SellerApplyRouteImport.update({
-  id: '/seller/apply',
-  path: '/seller/apply',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ProductsIdRoute = ProductsIdRouteImport.update({
-  id: '/products_/$id',
-  path: '/products/$id',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const OrdersIdRoute = OrdersIdRouteImport.update({
-  id: '/orders_/$id',
-  path: '/orders/$id',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ControlCenterUsersRoute = ControlCenterUsersRouteImport.update({
-  id: '/users',
-  path: '/users',
+const ControlCenterAnalyticsRoute = ControlCenterAnalyticsRouteImport.update({
+  id: '/analytics',
+  path: '/analytics',
   getParentRoute: () => ControlCenterRoute,
 } as any)
-const ControlCenterSettingsRoute = ControlCenterSettingsRouteImport.update({
-  id: '/settings',
-  path: '/settings',
+const ControlCenterAuditLogsRoute = ControlCenterAuditLogsRouteImport.update({
+  id: '/audit-logs',
+  path: '/audit-logs',
   getParentRoute: () => ControlCenterRoute,
 } as any)
-const ControlCenterSellersRoute = ControlCenterSellersRouteImport.update({
-  id: '/sellers',
-  path: '/sellers',
+const ControlCenterBannersRoute = ControlCenterBannersRouteImport.update({
+  id: '/banners',
+  path: '/banners',
   getParentRoute: () => ControlCenterRoute,
 } as any)
-const ControlCenterSellerApplicationsRoute =
-  ControlCenterSellerApplicationsRouteImport.update({
-    id: '/seller-applications',
-    path: '/seller-applications',
-    getParentRoute: () => ControlCenterRoute,
-  } as any)
-const ControlCenterReviewsRoute = ControlCenterReviewsRouteImport.update({
-  id: '/reviews',
-  path: '/reviews',
-  getParentRoute: () => ControlCenterRoute,
-} as any)
-const ControlCenterReturnsRoute = ControlCenterReturnsRouteImport.update({
-  id: '/returns',
-  path: '/returns',
-  getParentRoute: () => ControlCenterRoute,
-} as any)
-const ControlCenterProductsRoute = ControlCenterProductsRouteImport.update({
-  id: '/products',
-  path: '/products',
-  getParentRoute: () => ControlCenterRoute,
-} as any)
-const ControlCenterOrdersRoute = ControlCenterOrdersRouteImport.update({
-  id: '/orders',
-  path: '/orders',
-  getParentRoute: () => ControlCenterRoute,
-} as any)
-const ControlCenterNotificationsRoute =
-  ControlCenterNotificationsRouteImport.update({
-    id: '/notifications',
-    path: '/notifications',
-    getParentRoute: () => ControlCenterRoute,
-  } as any)
-const ControlCenterCouponsRoute = ControlCenterCouponsRouteImport.update({
-  id: '/coupons',
-  path: '/coupons',
-  getParentRoute: () => ControlCenterRoute,
-} as any)
-const ControlCenterCategoriesRoute = ControlCenterCategoriesRouteImport.update({
-  id: '/categories',
-  path: '/categories',
+const ControlCenterBrandsRoute = ControlCenterBrandsRouteImport.update({
+  id: '/brands',
+  path: '/brands',
   getParentRoute: () => ControlCenterRoute,
 } as any)
 const ControlCenterCatalogRequestsRoute =
@@ -203,41 +166,144 @@ const ControlCenterCatalogRequestsRoute =
     path: '/catalog-requests',
     getParentRoute: () => ControlCenterRoute,
   } as any)
-const ControlCenterBrandsRoute = ControlCenterBrandsRouteImport.update({
-  id: '/brands',
-  path: '/brands',
+const ControlCenterCategoriesRoute = ControlCenterCategoriesRouteImport.update({
+  id: '/categories',
+  path: '/categories',
   getParentRoute: () => ControlCenterRoute,
 } as any)
-const ControlCenterAuditLogsRoute = ControlCenterAuditLogsRouteImport.update({
-  id: '/audit-logs',
-  path: '/audit-logs',
+const ControlCenterCouponsRoute = ControlCenterCouponsRouteImport.update({
+  id: '/coupons',
+  path: '/coupons',
   getParentRoute: () => ControlCenterRoute,
 } as any)
-const ControlCenterAnalyticsRoute = ControlCenterAnalyticsRouteImport.update({
-  id: '/analytics',
-  path: '/analytics',
+const ControlCenterNotificationsRoute =
+  ControlCenterNotificationsRouteImport.update({
+    id: '/notifications',
+    path: '/notifications',
+    getParentRoute: () => ControlCenterRoute,
+  } as any)
+const ControlCenterOrdersRoute = ControlCenterOrdersRouteImport.update({
+  id: '/orders',
+  path: '/orders',
   getParentRoute: () => ControlCenterRoute,
+} as any)
+const ControlCenterProductsRoute = ControlCenterProductsRouteImport.update({
+  id: '/products',
+  path: '/products',
+  getParentRoute: () => ControlCenterRoute,
+} as any)
+const ControlCenterReturnsRoute = ControlCenterReturnsRouteImport.update({
+  id: '/returns',
+  path: '/returns',
+  getParentRoute: () => ControlCenterRoute,
+} as any)
+const ControlCenterReviewsRoute = ControlCenterReviewsRouteImport.update({
+  id: '/reviews',
+  path: '/reviews',
+  getParentRoute: () => ControlCenterRoute,
+} as any)
+const ControlCenterSellerApplicationsRoute =
+  ControlCenterSellerApplicationsRouteImport.update({
+    id: '/seller-applications',
+    path: '/seller-applications',
+    getParentRoute: () => ControlCenterRoute,
+  } as any)
+const ControlCenterSellersRoute = ControlCenterSellersRouteImport.update({
+  id: '/sellers',
+  path: '/sellers',
+  getParentRoute: () => ControlCenterRoute,
+} as any)
+const ControlCenterSettingsRoute = ControlCenterSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => ControlCenterRoute,
+} as any)
+const ControlCenterTicketsRoute = ControlCenterTicketsRouteImport.update({
+  id: '/tickets',
+  path: '/tickets',
+  getParentRoute: () => ControlCenterRoute,
+} as any)
+const ControlCenterUsersRoute = ControlCenterUsersRouteImport.update({
+  id: '/users',
+  path: '/users',
+  getParentRoute: () => ControlCenterRoute,
+} as any)
+const OrdersIdRoute = OrdersIdRouteImport.update({
+  id: '/orders_/$id',
+  path: '/orders/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProductsIdRoute = ProductsIdRouteImport.update({
+  id: '/products_/$id',
+  path: '/products/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SellerAddressesRoute = SellerAddressesRouteImport.update({
+  id: '/seller/addresses',
+  path: '/seller/addresses',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SellerApplyRoute = SellerApplyRouteImport.update({
+  id: '/seller/apply',
+  path: '/seller/apply',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SellerDashboardRoute = SellerDashboardRouteImport.update({
+  id: '/seller/dashboard',
+  path: '/seller/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SellerInventoryRoute = SellerInventoryRouteImport.update({
+  id: '/seller/inventory',
+  path: '/seller/inventory',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SellerOrdersRoute = SellerOrdersRouteImport.update({
+  id: '/seller/orders',
+  path: '/seller/orders',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SellerProductsRoute = SellerProductsRouteImport.update({
+  id: '/seller/products',
+  path: '/seller/products',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SupportTicketsRoute = SupportTicketsRouteImport.update({
+  id: '/support/tickets',
+  path: '/support/tickets',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const ControlCenterOrdersIdRoute = ControlCenterOrdersIdRouteImport.update({
   id: '/orders_/$id',
   path: '/orders/$id',
   getParentRoute: () => ControlCenterRoute,
 } as any)
+const OrdersIdReceiptRoute = OrdersIdReceiptRouteImport.update({
+  id: '/orders_/$id_/receipt',
+  path: '/orders/$id/receipt',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
   '/cart': typeof CartRoute
   '/checkout': typeof CheckoutRoute
+  '/compare': typeof CompareRoute
   '/control-center': typeof ControlCenterRouteWithChildren
   '/dashboard': typeof DashboardRoute
+  '/help': typeof HelpRoute
   '/login': typeof LoginRoute
+  '/notifications': typeof NotificationsRoute
   '/orders': typeof OrdersRoute
   '/products': typeof ProductsRoute
   '/profile': typeof ProfileRoute
   '/register': typeof RegisterRoute
   '/wishlist': typeof WishlistRoute
+  '/account/addresses': typeof AccountAddressesRoute
   '/control-center/analytics': typeof ControlCenterAnalyticsRoute
   '/control-center/audit-logs': typeof ControlCenterAuditLogsRoute
+  '/control-center/banners': typeof ControlCenterBannersRoute
   '/control-center/brands': typeof ControlCenterBrandsRoute
   '/control-center/catalog-requests': typeof ControlCenterCatalogRequestsRoute
   '/control-center/categories': typeof ControlCenterCategoriesRoute
@@ -250,30 +316,40 @@ export interface FileRoutesByFullPath {
   '/control-center/seller-applications': typeof ControlCenterSellerApplicationsRoute
   '/control-center/sellers': typeof ControlCenterSellersRoute
   '/control-center/settings': typeof ControlCenterSettingsRoute
+  '/control-center/tickets': typeof ControlCenterTicketsRoute
   '/control-center/users': typeof ControlCenterUsersRoute
   '/orders/$id': typeof OrdersIdRoute
   '/products/$id': typeof ProductsIdRoute
+  '/seller/addresses': typeof SellerAddressesRoute
   '/seller/apply': typeof SellerApplyRoute
   '/seller/dashboard': typeof SellerDashboardRoute
   '/seller/inventory': typeof SellerInventoryRoute
   '/seller/orders': typeof SellerOrdersRoute
   '/seller/products': typeof SellerProductsRoute
+  '/support/tickets': typeof SupportTicketsRoute
   '/control-center/': typeof ControlCenterIndexRoute
   '/control-center/orders/$id': typeof ControlCenterOrdersIdRoute
+  '/orders/$id/receipt': typeof OrdersIdReceiptRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
   '/cart': typeof CartRoute
   '/checkout': typeof CheckoutRoute
+  '/compare': typeof CompareRoute
   '/dashboard': typeof DashboardRoute
+  '/help': typeof HelpRoute
   '/login': typeof LoginRoute
+  '/notifications': typeof NotificationsRoute
   '/orders': typeof OrdersRoute
   '/products': typeof ProductsRoute
   '/profile': typeof ProfileRoute
   '/register': typeof RegisterRoute
   '/wishlist': typeof WishlistRoute
+  '/account/addresses': typeof AccountAddressesRoute
   '/control-center/analytics': typeof ControlCenterAnalyticsRoute
   '/control-center/audit-logs': typeof ControlCenterAuditLogsRoute
+  '/control-center/banners': typeof ControlCenterBannersRoute
   '/control-center/brands': typeof ControlCenterBrandsRoute
   '/control-center/catalog-requests': typeof ControlCenterCatalogRequestsRoute
   '/control-center/categories': typeof ControlCenterCategoriesRoute
@@ -286,32 +362,42 @@ export interface FileRoutesByTo {
   '/control-center/seller-applications': typeof ControlCenterSellerApplicationsRoute
   '/control-center/sellers': typeof ControlCenterSellersRoute
   '/control-center/settings': typeof ControlCenterSettingsRoute
+  '/control-center/tickets': typeof ControlCenterTicketsRoute
   '/control-center/users': typeof ControlCenterUsersRoute
   '/orders/$id': typeof OrdersIdRoute
   '/products/$id': typeof ProductsIdRoute
+  '/seller/addresses': typeof SellerAddressesRoute
   '/seller/apply': typeof SellerApplyRoute
   '/seller/dashboard': typeof SellerDashboardRoute
   '/seller/inventory': typeof SellerInventoryRoute
   '/seller/orders': typeof SellerOrdersRoute
   '/seller/products': typeof SellerProductsRoute
+  '/support/tickets': typeof SupportTicketsRoute
   '/control-center': typeof ControlCenterIndexRoute
   '/control-center/orders/$id': typeof ControlCenterOrdersIdRoute
+  '/orders/$id/receipt': typeof OrdersIdReceiptRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
   '/cart': typeof CartRoute
   '/checkout': typeof CheckoutRoute
+  '/compare': typeof CompareRoute
   '/control-center': typeof ControlCenterRouteWithChildren
   '/dashboard': typeof DashboardRoute
+  '/help': typeof HelpRoute
   '/login': typeof LoginRoute
+  '/notifications': typeof NotificationsRoute
   '/orders': typeof OrdersRoute
   '/products': typeof ProductsRoute
   '/profile': typeof ProfileRoute
   '/register': typeof RegisterRoute
   '/wishlist': typeof WishlistRoute
+  '/account/addresses': typeof AccountAddressesRoute
   '/control-center/analytics': typeof ControlCenterAnalyticsRoute
   '/control-center/audit-logs': typeof ControlCenterAuditLogsRoute
+  '/control-center/banners': typeof ControlCenterBannersRoute
   '/control-center/brands': typeof ControlCenterBrandsRoute
   '/control-center/catalog-requests': typeof ControlCenterCatalogRequestsRoute
   '/control-center/categories': typeof ControlCenterCategoriesRoute
@@ -324,33 +410,43 @@ export interface FileRoutesById {
   '/control-center/seller-applications': typeof ControlCenterSellerApplicationsRoute
   '/control-center/sellers': typeof ControlCenterSellersRoute
   '/control-center/settings': typeof ControlCenterSettingsRoute
+  '/control-center/tickets': typeof ControlCenterTicketsRoute
   '/control-center/users': typeof ControlCenterUsersRoute
   '/orders_/$id': typeof OrdersIdRoute
   '/products_/$id': typeof ProductsIdRoute
+  '/seller/addresses': typeof SellerAddressesRoute
   '/seller/apply': typeof SellerApplyRoute
   '/seller/dashboard': typeof SellerDashboardRoute
   '/seller/inventory': typeof SellerInventoryRoute
   '/seller/orders': typeof SellerOrdersRoute
   '/seller/products': typeof SellerProductsRoute
+  '/support/tickets': typeof SupportTicketsRoute
   '/control-center/': typeof ControlCenterIndexRoute
   '/control-center/orders_/$id': typeof ControlCenterOrdersIdRoute
+  '/orders_/$id_/receipt': typeof OrdersIdReceiptRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/admin'
     | '/cart'
     | '/checkout'
+    | '/compare'
     | '/control-center'
     | '/dashboard'
+    | '/help'
     | '/login'
+    | '/notifications'
     | '/orders'
     | '/products'
     | '/profile'
     | '/register'
     | '/wishlist'
+    | '/account/addresses'
     | '/control-center/analytics'
     | '/control-center/audit-logs'
+    | '/control-center/banners'
     | '/control-center/brands'
     | '/control-center/catalog-requests'
     | '/control-center/categories'
@@ -363,30 +459,40 @@ export interface FileRouteTypes {
     | '/control-center/seller-applications'
     | '/control-center/sellers'
     | '/control-center/settings'
+    | '/control-center/tickets'
     | '/control-center/users'
     | '/orders/$id'
     | '/products/$id'
+    | '/seller/addresses'
     | '/seller/apply'
     | '/seller/dashboard'
     | '/seller/inventory'
     | '/seller/orders'
     | '/seller/products'
+    | '/support/tickets'
     | '/control-center/'
     | '/control-center/orders/$id'
+    | '/orders/$id/receipt'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/admin'
     | '/cart'
     | '/checkout'
+    | '/compare'
     | '/dashboard'
+    | '/help'
     | '/login'
+    | '/notifications'
     | '/orders'
     | '/products'
     | '/profile'
     | '/register'
     | '/wishlist'
+    | '/account/addresses'
     | '/control-center/analytics'
     | '/control-center/audit-logs'
+    | '/control-center/banners'
     | '/control-center/brands'
     | '/control-center/catalog-requests'
     | '/control-center/categories'
@@ -399,31 +505,41 @@ export interface FileRouteTypes {
     | '/control-center/seller-applications'
     | '/control-center/sellers'
     | '/control-center/settings'
+    | '/control-center/tickets'
     | '/control-center/users'
     | '/orders/$id'
     | '/products/$id'
+    | '/seller/addresses'
     | '/seller/apply'
     | '/seller/dashboard'
     | '/seller/inventory'
     | '/seller/orders'
     | '/seller/products'
+    | '/support/tickets'
     | '/control-center'
     | '/control-center/orders/$id'
+    | '/orders/$id/receipt'
   id:
     | '__root__'
     | '/'
+    | '/admin'
     | '/cart'
     | '/checkout'
+    | '/compare'
     | '/control-center'
     | '/dashboard'
+    | '/help'
     | '/login'
+    | '/notifications'
     | '/orders'
     | '/products'
     | '/profile'
     | '/register'
     | '/wishlist'
+    | '/account/addresses'
     | '/control-center/analytics'
     | '/control-center/audit-logs'
+    | '/control-center/banners'
     | '/control-center/brands'
     | '/control-center/catalog-requests'
     | '/control-center/categories'
@@ -436,102 +552,65 @@ export interface FileRouteTypes {
     | '/control-center/seller-applications'
     | '/control-center/sellers'
     | '/control-center/settings'
+    | '/control-center/tickets'
     | '/control-center/users'
     | '/orders_/$id'
     | '/products_/$id'
+    | '/seller/addresses'
     | '/seller/apply'
     | '/seller/dashboard'
     | '/seller/inventory'
     | '/seller/orders'
     | '/seller/products'
+    | '/support/tickets'
     | '/control-center/'
     | '/control-center/orders_/$id'
+    | '/orders_/$id_/receipt'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdminRoute: typeof AdminRoute
   CartRoute: typeof CartRoute
   CheckoutRoute: typeof CheckoutRoute
+  CompareRoute: typeof CompareRoute
   ControlCenterRoute: typeof ControlCenterRouteWithChildren
   DashboardRoute: typeof DashboardRoute
+  HelpRoute: typeof HelpRoute
   LoginRoute: typeof LoginRoute
+  NotificationsRoute: typeof NotificationsRoute
   OrdersRoute: typeof OrdersRoute
   ProductsRoute: typeof ProductsRoute
   ProfileRoute: typeof ProfileRoute
   RegisterRoute: typeof RegisterRoute
   WishlistRoute: typeof WishlistRoute
+  AccountAddressesRoute: typeof AccountAddressesRoute
   OrdersIdRoute: typeof OrdersIdRoute
   ProductsIdRoute: typeof ProductsIdRoute
+  SellerAddressesRoute: typeof SellerAddressesRoute
   SellerApplyRoute: typeof SellerApplyRoute
   SellerDashboardRoute: typeof SellerDashboardRoute
   SellerInventoryRoute: typeof SellerInventoryRoute
   SellerOrdersRoute: typeof SellerOrdersRoute
   SellerProductsRoute: typeof SellerProductsRoute
+  SupportTicketsRoute: typeof SupportTicketsRoute
+  OrdersIdReceiptRoute: typeof OrdersIdReceiptRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/wishlist': {
-      id: '/wishlist'
-      path: '/wishlist'
-      fullPath: '/wishlist'
-      preLoaderRoute: typeof WishlistRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/register': {
-      id: '/register'
-      path: '/register'
-      fullPath: '/register'
-      preLoaderRoute: typeof RegisterRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/profile': {
-      id: '/profile'
-      path: '/profile'
-      fullPath: '/profile'
-      preLoaderRoute: typeof ProfileRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/products': {
-      id: '/products'
-      path: '/products'
-      fullPath: '/products'
-      preLoaderRoute: typeof ProductsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/orders': {
-      id: '/orders'
-      path: '/orders'
-      fullPath: '/orders'
-      preLoaderRoute: typeof OrdersRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/login': {
-      id: '/login'
-      path: '/login'
-      fullPath: '/login'
-      preLoaderRoute: typeof LoginRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/dashboard': {
-      id: '/dashboard'
-      path: '/dashboard'
-      fullPath: '/dashboard'
-      preLoaderRoute: typeof DashboardRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/control-center': {
-      id: '/control-center'
-      path: '/control-center'
-      fullPath: '/control-center'
-      preLoaderRoute: typeof ControlCenterRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/checkout': {
-      id: '/checkout'
-      path: '/checkout'
-      fullPath: '/checkout'
-      preLoaderRoute: typeof CheckoutRouteImport
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/cart': {
@@ -541,11 +620,95 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CartRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/checkout': {
+      id: '/checkout'
+      path: '/checkout'
+      fullPath: '/checkout'
+      preLoaderRoute: typeof CheckoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/compare': {
+      id: '/compare'
+      path: '/compare'
+      fullPath: '/compare'
+      preLoaderRoute: typeof CompareRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/control-center': {
+      id: '/control-center'
+      path: '/control-center'
+      fullPath: '/control-center'
+      preLoaderRoute: typeof ControlCenterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/help': {
+      id: '/help'
+      path: '/help'
+      fullPath: '/help'
+      preLoaderRoute: typeof HelpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/notifications': {
+      id: '/notifications'
+      path: '/notifications'
+      fullPath: '/notifications'
+      preLoaderRoute: typeof NotificationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/orders': {
+      id: '/orders'
+      path: '/orders'
+      fullPath: '/orders'
+      preLoaderRoute: typeof OrdersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/products': {
+      id: '/products'
+      path: '/products'
+      fullPath: '/products'
+      preLoaderRoute: typeof ProductsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/profile': {
+      id: '/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof ProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/register': {
+      id: '/register'
+      path: '/register'
+      fullPath: '/register'
+      preLoaderRoute: typeof RegisterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/wishlist': {
+      id: '/wishlist'
+      path: '/wishlist'
+      fullPath: '/wishlist'
+      preLoaderRoute: typeof WishlistRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/account/addresses': {
+      id: '/account/addresses'
+      path: '/account/addresses'
+      fullPath: '/account/addresses'
+      preLoaderRoute: typeof AccountAddressesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/control-center/': {
@@ -555,144 +718,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ControlCenterIndexRouteImport
       parentRoute: typeof ControlCenterRoute
     }
-    '/seller/products': {
-      id: '/seller/products'
-      path: '/seller/products'
-      fullPath: '/seller/products'
-      preLoaderRoute: typeof SellerProductsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/seller/orders': {
-      id: '/seller/orders'
-      path: '/seller/orders'
-      fullPath: '/seller/orders'
-      preLoaderRoute: typeof SellerOrdersRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/seller/inventory': {
-      id: '/seller/inventory'
-      path: '/seller/inventory'
-      fullPath: '/seller/inventory'
-      preLoaderRoute: typeof SellerInventoryRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/seller/dashboard': {
-      id: '/seller/dashboard'
-      path: '/seller/dashboard'
-      fullPath: '/seller/dashboard'
-      preLoaderRoute: typeof SellerDashboardRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/seller/apply': {
-      id: '/seller/apply'
-      path: '/seller/apply'
-      fullPath: '/seller/apply'
-      preLoaderRoute: typeof SellerApplyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/products_/$id': {
-      id: '/products_/$id'
-      path: '/products/$id'
-      fullPath: '/products/$id'
-      preLoaderRoute: typeof ProductsIdRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/orders_/$id': {
-      id: '/orders_/$id'
-      path: '/orders/$id'
-      fullPath: '/orders/$id'
-      preLoaderRoute: typeof OrdersIdRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/control-center/users': {
-      id: '/control-center/users'
-      path: '/users'
-      fullPath: '/control-center/users'
-      preLoaderRoute: typeof ControlCenterUsersRouteImport
-      parentRoute: typeof ControlCenterRoute
-    }
-    '/control-center/settings': {
-      id: '/control-center/settings'
-      path: '/settings'
-      fullPath: '/control-center/settings'
-      preLoaderRoute: typeof ControlCenterSettingsRouteImport
-      parentRoute: typeof ControlCenterRoute
-    }
-    '/control-center/sellers': {
-      id: '/control-center/sellers'
-      path: '/sellers'
-      fullPath: '/control-center/sellers'
-      preLoaderRoute: typeof ControlCenterSellersRouteImport
-      parentRoute: typeof ControlCenterRoute
-    }
-    '/control-center/seller-applications': {
-      id: '/control-center/seller-applications'
-      path: '/seller-applications'
-      fullPath: '/control-center/seller-applications'
-      preLoaderRoute: typeof ControlCenterSellerApplicationsRouteImport
-      parentRoute: typeof ControlCenterRoute
-    }
-    '/control-center/reviews': {
-      id: '/control-center/reviews'
-      path: '/reviews'
-      fullPath: '/control-center/reviews'
-      preLoaderRoute: typeof ControlCenterReviewsRouteImport
-      parentRoute: typeof ControlCenterRoute
-    }
-    '/control-center/returns': {
-      id: '/control-center/returns'
-      path: '/returns'
-      fullPath: '/control-center/returns'
-      preLoaderRoute: typeof ControlCenterReturnsRouteImport
-      parentRoute: typeof ControlCenterRoute
-    }
-    '/control-center/products': {
-      id: '/control-center/products'
-      path: '/products'
-      fullPath: '/control-center/products'
-      preLoaderRoute: typeof ControlCenterProductsRouteImport
-      parentRoute: typeof ControlCenterRoute
-    }
-    '/control-center/orders': {
-      id: '/control-center/orders'
-      path: '/orders'
-      fullPath: '/control-center/orders'
-      preLoaderRoute: typeof ControlCenterOrdersRouteImport
-      parentRoute: typeof ControlCenterRoute
-    }
-    '/control-center/notifications': {
-      id: '/control-center/notifications'
-      path: '/notifications'
-      fullPath: '/control-center/notifications'
-      preLoaderRoute: typeof ControlCenterNotificationsRouteImport
-      parentRoute: typeof ControlCenterRoute
-    }
-    '/control-center/coupons': {
-      id: '/control-center/coupons'
-      path: '/coupons'
-      fullPath: '/control-center/coupons'
-      preLoaderRoute: typeof ControlCenterCouponsRouteImport
-      parentRoute: typeof ControlCenterRoute
-    }
-    '/control-center/categories': {
-      id: '/control-center/categories'
-      path: '/categories'
-      fullPath: '/control-center/categories'
-      preLoaderRoute: typeof ControlCenterCategoriesRouteImport
-      parentRoute: typeof ControlCenterRoute
-    }
-    '/control-center/catalog-requests': {
-      id: '/control-center/catalog-requests'
-      path: '/catalog-requests'
-      fullPath: '/control-center/catalog-requests'
-      preLoaderRoute: typeof ControlCenterCatalogRequestsRouteImport
-      parentRoute: typeof ControlCenterRoute
-    }
-    '/control-center/brands': {
-      id: '/control-center/brands'
-      path: '/brands'
-      fullPath: '/control-center/brands'
-      preLoaderRoute: typeof ControlCenterBrandsRouteImport
+    '/control-center/analytics': {
+      id: '/control-center/analytics'
+      path: '/analytics'
+      fullPath: '/control-center/analytics'
+      preLoaderRoute: typeof ControlCenterAnalyticsRouteImport
       parentRoute: typeof ControlCenterRoute
     }
     '/control-center/audit-logs': {
@@ -702,12 +732,173 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ControlCenterAuditLogsRouteImport
       parentRoute: typeof ControlCenterRoute
     }
-    '/control-center/analytics': {
-      id: '/control-center/analytics'
-      path: '/analytics'
-      fullPath: '/control-center/analytics'
-      preLoaderRoute: typeof ControlCenterAnalyticsRouteImport
+    '/control-center/banners': {
+      id: '/control-center/banners'
+      path: '/banners'
+      fullPath: '/control-center/banners'
+      preLoaderRoute: typeof ControlCenterBannersRouteImport
       parentRoute: typeof ControlCenterRoute
+    }
+    '/control-center/brands': {
+      id: '/control-center/brands'
+      path: '/brands'
+      fullPath: '/control-center/brands'
+      preLoaderRoute: typeof ControlCenterBrandsRouteImport
+      parentRoute: typeof ControlCenterRoute
+    }
+    '/control-center/catalog-requests': {
+      id: '/control-center/catalog-requests'
+      path: '/catalog-requests'
+      fullPath: '/control-center/catalog-requests'
+      preLoaderRoute: typeof ControlCenterCatalogRequestsRouteImport
+      parentRoute: typeof ControlCenterRoute
+    }
+    '/control-center/categories': {
+      id: '/control-center/categories'
+      path: '/categories'
+      fullPath: '/control-center/categories'
+      preLoaderRoute: typeof ControlCenterCategoriesRouteImport
+      parentRoute: typeof ControlCenterRoute
+    }
+    '/control-center/coupons': {
+      id: '/control-center/coupons'
+      path: '/coupons'
+      fullPath: '/control-center/coupons'
+      preLoaderRoute: typeof ControlCenterCouponsRouteImport
+      parentRoute: typeof ControlCenterRoute
+    }
+    '/control-center/notifications': {
+      id: '/control-center/notifications'
+      path: '/notifications'
+      fullPath: '/control-center/notifications'
+      preLoaderRoute: typeof ControlCenterNotificationsRouteImport
+      parentRoute: typeof ControlCenterRoute
+    }
+    '/control-center/orders': {
+      id: '/control-center/orders'
+      path: '/orders'
+      fullPath: '/control-center/orders'
+      preLoaderRoute: typeof ControlCenterOrdersRouteImport
+      parentRoute: typeof ControlCenterRoute
+    }
+    '/control-center/products': {
+      id: '/control-center/products'
+      path: '/products'
+      fullPath: '/control-center/products'
+      preLoaderRoute: typeof ControlCenterProductsRouteImport
+      parentRoute: typeof ControlCenterRoute
+    }
+    '/control-center/returns': {
+      id: '/control-center/returns'
+      path: '/returns'
+      fullPath: '/control-center/returns'
+      preLoaderRoute: typeof ControlCenterReturnsRouteImport
+      parentRoute: typeof ControlCenterRoute
+    }
+    '/control-center/reviews': {
+      id: '/control-center/reviews'
+      path: '/reviews'
+      fullPath: '/control-center/reviews'
+      preLoaderRoute: typeof ControlCenterReviewsRouteImport
+      parentRoute: typeof ControlCenterRoute
+    }
+    '/control-center/seller-applications': {
+      id: '/control-center/seller-applications'
+      path: '/seller-applications'
+      fullPath: '/control-center/seller-applications'
+      preLoaderRoute: typeof ControlCenterSellerApplicationsRouteImport
+      parentRoute: typeof ControlCenterRoute
+    }
+    '/control-center/sellers': {
+      id: '/control-center/sellers'
+      path: '/sellers'
+      fullPath: '/control-center/sellers'
+      preLoaderRoute: typeof ControlCenterSellersRouteImport
+      parentRoute: typeof ControlCenterRoute
+    }
+    '/control-center/settings': {
+      id: '/control-center/settings'
+      path: '/settings'
+      fullPath: '/control-center/settings'
+      preLoaderRoute: typeof ControlCenterSettingsRouteImport
+      parentRoute: typeof ControlCenterRoute
+    }
+    '/control-center/tickets': {
+      id: '/control-center/tickets'
+      path: '/tickets'
+      fullPath: '/control-center/tickets'
+      preLoaderRoute: typeof ControlCenterTicketsRouteImport
+      parentRoute: typeof ControlCenterRoute
+    }
+    '/control-center/users': {
+      id: '/control-center/users'
+      path: '/users'
+      fullPath: '/control-center/users'
+      preLoaderRoute: typeof ControlCenterUsersRouteImport
+      parentRoute: typeof ControlCenterRoute
+    }
+    '/orders_/$id': {
+      id: '/orders_/$id'
+      path: '/orders/$id'
+      fullPath: '/orders/$id'
+      preLoaderRoute: typeof OrdersIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/products_/$id': {
+      id: '/products_/$id'
+      path: '/products/$id'
+      fullPath: '/products/$id'
+      preLoaderRoute: typeof ProductsIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/seller/addresses': {
+      id: '/seller/addresses'
+      path: '/seller/addresses'
+      fullPath: '/seller/addresses'
+      preLoaderRoute: typeof SellerAddressesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/seller/apply': {
+      id: '/seller/apply'
+      path: '/seller/apply'
+      fullPath: '/seller/apply'
+      preLoaderRoute: typeof SellerApplyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/seller/dashboard': {
+      id: '/seller/dashboard'
+      path: '/seller/dashboard'
+      fullPath: '/seller/dashboard'
+      preLoaderRoute: typeof SellerDashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/seller/inventory': {
+      id: '/seller/inventory'
+      path: '/seller/inventory'
+      fullPath: '/seller/inventory'
+      preLoaderRoute: typeof SellerInventoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/seller/orders': {
+      id: '/seller/orders'
+      path: '/seller/orders'
+      fullPath: '/seller/orders'
+      preLoaderRoute: typeof SellerOrdersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/seller/products': {
+      id: '/seller/products'
+      path: '/seller/products'
+      fullPath: '/seller/products'
+      preLoaderRoute: typeof SellerProductsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/support/tickets': {
+      id: '/support/tickets'
+      path: '/support/tickets'
+      fullPath: '/support/tickets'
+      preLoaderRoute: typeof SupportTicketsRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/control-center/orders_/$id': {
       id: '/control-center/orders_/$id'
@@ -716,12 +907,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ControlCenterOrdersIdRouteImport
       parentRoute: typeof ControlCenterRoute
     }
+    '/orders_/$id_/receipt': {
+      id: '/orders_/$id_/receipt'
+      path: '/orders/$id/receipt'
+      fullPath: '/orders/$id/receipt'
+      preLoaderRoute: typeof OrdersIdReceiptRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 interface ControlCenterRouteChildren {
   ControlCenterAnalyticsRoute: typeof ControlCenterAnalyticsRoute
   ControlCenterAuditLogsRoute: typeof ControlCenterAuditLogsRoute
+  ControlCenterBannersRoute: typeof ControlCenterBannersRoute
   ControlCenterBrandsRoute: typeof ControlCenterBrandsRoute
   ControlCenterCatalogRequestsRoute: typeof ControlCenterCatalogRequestsRoute
   ControlCenterCategoriesRoute: typeof ControlCenterCategoriesRoute
@@ -734,6 +933,7 @@ interface ControlCenterRouteChildren {
   ControlCenterSellerApplicationsRoute: typeof ControlCenterSellerApplicationsRoute
   ControlCenterSellersRoute: typeof ControlCenterSellersRoute
   ControlCenterSettingsRoute: typeof ControlCenterSettingsRoute
+  ControlCenterTicketsRoute: typeof ControlCenterTicketsRoute
   ControlCenterUsersRoute: typeof ControlCenterUsersRoute
   ControlCenterIndexRoute: typeof ControlCenterIndexRoute
   ControlCenterOrdersIdRoute: typeof ControlCenterOrdersIdRoute
@@ -742,6 +942,7 @@ interface ControlCenterRouteChildren {
 const ControlCenterRouteChildren: ControlCenterRouteChildren = {
   ControlCenterAnalyticsRoute: ControlCenterAnalyticsRoute,
   ControlCenterAuditLogsRoute: ControlCenterAuditLogsRoute,
+  ControlCenterBannersRoute: ControlCenterBannersRoute,
   ControlCenterBrandsRoute: ControlCenterBrandsRoute,
   ControlCenterCatalogRequestsRoute: ControlCenterCatalogRequestsRoute,
   ControlCenterCategoriesRoute: ControlCenterCategoriesRoute,
@@ -754,6 +955,7 @@ const ControlCenterRouteChildren: ControlCenterRouteChildren = {
   ControlCenterSellerApplicationsRoute: ControlCenterSellerApplicationsRoute,
   ControlCenterSellersRoute: ControlCenterSellersRoute,
   ControlCenterSettingsRoute: ControlCenterSettingsRoute,
+  ControlCenterTicketsRoute: ControlCenterTicketsRoute,
   ControlCenterUsersRoute: ControlCenterUsersRoute,
   ControlCenterIndexRoute: ControlCenterIndexRoute,
   ControlCenterOrdersIdRoute: ControlCenterOrdersIdRoute,
@@ -765,23 +967,31 @@ const ControlCenterRouteWithChildren = ControlCenterRoute._addFileChildren(
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdminRoute: AdminRoute,
   CartRoute: CartRoute,
   CheckoutRoute: CheckoutRoute,
+  CompareRoute: CompareRoute,
   ControlCenterRoute: ControlCenterRouteWithChildren,
   DashboardRoute: DashboardRoute,
+  HelpRoute: HelpRoute,
   LoginRoute: LoginRoute,
+  NotificationsRoute: NotificationsRoute,
   OrdersRoute: OrdersRoute,
   ProductsRoute: ProductsRoute,
   ProfileRoute: ProfileRoute,
   RegisterRoute: RegisterRoute,
   WishlistRoute: WishlistRoute,
+  AccountAddressesRoute: AccountAddressesRoute,
   OrdersIdRoute: OrdersIdRoute,
   ProductsIdRoute: ProductsIdRoute,
+  SellerAddressesRoute: SellerAddressesRoute,
   SellerApplyRoute: SellerApplyRoute,
   SellerDashboardRoute: SellerDashboardRoute,
   SellerInventoryRoute: SellerInventoryRoute,
   SellerOrdersRoute: SellerOrdersRoute,
   SellerProductsRoute: SellerProductsRoute,
+  SupportTicketsRoute: SupportTicketsRoute,
+  OrdersIdReceiptRoute: OrdersIdReceiptRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

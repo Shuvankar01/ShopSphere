@@ -5,6 +5,7 @@
  */
 export interface BuyNowIntent {
   product_id: string;
+  variant_id?: string | null;
   quantity: number;
   return_to: string;
 }
@@ -27,6 +28,7 @@ export function readBuyNowIntent(): BuyNowIntent | null {
     if (!parsed.product_id || !parsed.quantity || parsed.quantity < 1) return null;
     return {
       product_id: parsed.product_id,
+      variant_id: parsed.variant_id ?? null,
       quantity: Math.floor(parsed.quantity),
       return_to: parsed.return_to || "/",
     };

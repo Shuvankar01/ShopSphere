@@ -19,6 +19,7 @@ import {
   Tags,
   Ticket,
   Users,
+  LifeBuoy,
 } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -92,6 +93,8 @@ const NAV_GROUPS: NavGroup[] = [
       },
       { label: "Reviews", to: "/control-center/reviews", icon: Star },
       { label: "Coupons", to: "/control-center/coupons", icon: Ticket },
+      { label: "Banners", to: "/control-center/banners", icon: Tags },
+      { label: "Support Tickets", to: "/control-center/tickets", icon: LifeBuoy },
     ],
   },
   {
@@ -134,6 +137,14 @@ export function AdminLayout({ children }: { children: ReactNode }) {
 
   return (
     <div className="min-h-screen bg-muted/20">
+      {/* Skip link for keyboard users */}
+      <a
+        href="#admin-main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:bg-primary focus:text-primary-foreground focus:rounded-md focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-ring"
+      >
+        Skip to main content
+      </a>
+
       <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col border-r border-border/70 bg-card lg:flex">
         <AdminBrand />
         <nav className="flex-1 overflow-y-auto px-3 py-4" aria-label="Administration">
@@ -217,7 +228,13 @@ export function AdminLayout({ children }: { children: ReactNode }) {
           </div>
         </header>
 
-        <main className="mx-auto w-full max-w-[1400px] p-4 sm:p-6 lg:p-8">{children}</main>
+        <main
+          id="admin-main-content"
+          className="mx-auto w-full max-w-[1400px] p-4 sm:p-6 lg:p-8 focus:outline-none"
+          tabIndex={-1}
+        >
+          {children}
+        </main>
 
         <footer className="border-t border-border/70 px-4 py-5 text-center text-xs text-muted-foreground sm:px-6">
           ShopSphere Admin Console · Payments and refunds are simulated · Local portfolio

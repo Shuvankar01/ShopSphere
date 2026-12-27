@@ -17,7 +17,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import type { z } from "zod";
-import { AppShell } from "@/components/layout/AppShell";
+import { SellerShell } from "@/components/layout/SellerShell";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -46,7 +46,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Badge } from "@/components/ui/badge";
+import { PremiumBadge } from "@/components/ui/premium";
 import { RequireAuth } from "@/lib/auth/RequireAuth";
 import {
   brandsAdminApi,
@@ -155,11 +155,11 @@ function SellerProducts() {
   });
 
   return (
-    <AppShell>
+    <SellerShell>
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h1 className="font-display text-3xl font-semibold">Manage products</h1>
+            <h1 className="font-display text-3xl font-semibold tracking-tight">Manage products</h1>
             <p className="mt-1 text-sm text-muted-foreground">
               Create, edit, and remove your listings. Prices are in INR.
             </p>
@@ -242,12 +242,9 @@ function SellerProducts() {
                         </TableCell>
                         <TableCell className="text-right">
                           {discount != null ? (
-                            <Badge
-                              variant="secondary"
-                              className="bg-accent/15 text-accent-foreground"
-                            >
+                            <PremiumBadge variant="outline" size="sm">
                               {discount}%
-                            </Badge>
+                            </PremiumBadge>
                           ) : (
                             "—"
                           )}
@@ -304,7 +301,7 @@ function SellerProducts() {
           )}
         </div>
       </div>
-    </AppShell>
+    </SellerShell>
   );
 }
 
@@ -429,8 +426,27 @@ function ProductDialog({
           </div>
         </div>
         <div className="space-y-1.5">
-          <Label>Cover image URL (optional)</Label>
-          <Input {...register("image_url")} placeholder="https://example.com/image.jpg" />
+          <Label htmlFor="cover-image-url">Cover image URL (optional)</Label>
+          <Input
+            id="cover-image-url"
+            {...register("image_url")}
+            placeholder="https://example.com/image.jpg or /images/..."
+          />
+          {!watch("image_url")?.trim() ? (
+            <div className="flex items-start gap-2 rounded-lg border border-dashed border-border bg-muted/30 p-2.5 text-xs text-muted-foreground">
+              <ImagePlus className="mt-0.5 h-4 w-4 shrink-0 opacity-70" />
+              <span>
+                No cover image set — this product will save normally as a seller/admin listing.
+                Customer-facing discovery shelves only display products that have at least one
+                image.
+              </span>
+            </div>
+          ) : (
+            <p className="text-[11px] text-muted-foreground">
+              Provide a valid http(s) URL or local path starting with /. Leave blank to add images
+              later.
+            </p>
+          )}
           {errors.image_url && (
             <p className="text-xs text-destructive">{errors.image_url.message}</p>
           )}

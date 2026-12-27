@@ -24,7 +24,11 @@ interface RequestOptions extends Omit<RequestInit, "body"> {
 
 let refreshInFlight: Promise<string | null> | null = null;
 
-async function refreshAccessToken(): Promise<string | null> {
+export function isAuthRejectionStatus(status: number): boolean {
+  return status === 401 || status === 403;
+}
+
+export async function refreshAccessToken(): Promise<string | null> {
   if (refreshInFlight) return refreshInFlight;
   const refresh = tokenStore.getRefresh();
   if (!refresh) return null;
@@ -36,7 +40,11 @@ async function refreshAccessToken(): Promise<string | null> {
         body: JSON.stringify({ refresh_token: refresh }),
       });
       if (!res.ok) {
-        tokenStore.clear();
+        // Only clear persisted credentials when the server explicitly rejects the refresh token.
+        // Transient 5xx/429 responses must not log the user out.
+        if (isAuthRejectionStatus(res.status)) {
+          tokenStore.clear();
+        }
         return null;
       }
       const data = (await res.json()) as { access_token: string; refresh_token?: string };
@@ -44,7 +52,7 @@ async function refreshAccessToken(): Promise<string | null> {
       if (data.refresh_token) tokenStore.setRefresh(data.refresh_token);
       return data.access_token;
     } catch {
-      tokenStore.clear();
+      // Preserve tokens on AbortError, page reload cancellations, or transient network errors.
       return null;
     } finally {
       refreshInFlight = null;
@@ -113,6 +121,8 @@ export const api = {
     request<T>(path, { ...opts, method: "POST", body }),
   put: <T>(path: string, body?: unknown, opts?: RequestOptions) =>
     request<T>(path, { ...opts, method: "PUT", body }),
+  patch: <T>(path: string, body?: unknown, opts?: RequestOptions) =>
+    request<T>(path, { ...opts, method: "PATCH", body }),
   del: <T>(path: string, opts?: RequestOptions) => request<T>(path, { ...opts, method: "DELETE" }),
 };
 

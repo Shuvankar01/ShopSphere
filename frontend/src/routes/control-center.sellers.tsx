@@ -41,7 +41,7 @@ function AdminSellers() {
       }),
   });
 
-  const sellers = query.data ?? [];
+  const sellers = useMemo(() => query.data ?? [], [query.data]);
 
   const visible = useMemo(() => {
     const q = search.trim().toLowerCase();

@@ -1,10 +1,13 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import {
+  ArrowLeft,
   CheckCircle2,
   Circle,
   Clock,
+  Copy,
+  FileText,
   MapPin,
   Package,
   RotateCcw,
@@ -46,20 +49,20 @@ export const Route = createFileRoute("/orders_/$id")({
 const statusLabel = (s: string) => s.replace(/_/g, " ");
 
 const statusColor: Record<string, string> = {
-  pending: "bg-yellow-500/15 text-yellow-700 dark:text-yellow-300",
-  confirmed: "bg-blue-500/15 text-blue-700 dark:text-blue-300",
-  processing: "bg-sky-500/15 text-sky-700 dark:text-sky-300",
-  packed: "bg-indigo-500/15 text-indigo-700 dark:text-indigo-300",
-  shipped: "bg-purple-500/15 text-purple-700 dark:text-purple-300",
-  out_for_delivery: "bg-teal-500/15 text-teal-700 dark:text-teal-300",
-  delivered: "bg-accent/15 text-accent-foreground",
-  cancelled: "bg-destructive/15 text-destructive",
-  return_requested: "bg-amber-500/15 text-amber-700 dark:text-amber-300",
-  return_approved: "bg-blue-500/15 text-blue-700 dark:text-blue-300",
-  return_rejected: "bg-destructive/15 text-destructive",
-  return_picked_up: "bg-purple-500/15 text-purple-700 dark:text-purple-300",
-  returned: "bg-indigo-500/15 text-indigo-700 dark:text-indigo-300",
-  refunded: "bg-accent/15 text-accent-foreground",
+  pending: "bg-accent/15 text-accent-foreground",
+  confirmed: "bg-primary/15 text-primary",
+  processing: "bg-primary/15 text-primary",
+  packed: "bg-primary/15 text-primary",
+  shipped: "bg-accent/15 text-accent-foreground",
+  out_for_delivery: "bg-accent/15 text-accent-foreground",
+  delivered: "bg-success/15 text-success-foreground",
+  cancelled: "bg-destructive/15 text-destructive-foreground",
+  return_requested: "bg-accent/15 text-accent-foreground",
+  return_approved: "bg-primary/15 text-primary-foreground",
+  return_rejected: "bg-destructive/15 text-destructive-foreground",
+  return_picked_up: "bg-accent/15 text-accent-foreground",
+  returned: "bg-accent/15 text-accent-foreground",
+  refunded: "bg-success/15 text-success-foreground",
 };
 
 const FULFILLMENT = [
@@ -86,6 +89,15 @@ const CANCELLATION_REASONS: { value: string; label: string }[] = [
   { value: "duplicate", label: "Duplicate order" },
   { value: "other", label: "Other" },
 ];
+
+const RETURN_REASONS = [
+  "Damaged or defective product",
+  "Wrong item received",
+  "Product not as described",
+  "Missing parts or accessories",
+  "Changed my mind",
+  "Other",
+] as const;
 
 function OrderDetail() {
   const { id } = Route.useParams();
@@ -168,6 +180,21 @@ function OrderDetail() {
       <AppShell>
         <div className="mx-auto max-w-2xl px-4 py-20 text-center">
           <h1 className="text-2xl font-semibold">Order not found</h1>
+          <p className="mt-2 text-sm text-muted-foreground">
+            This order may not exist or you may not have permission to view it.
+          </p>
+          <div className="mt-6 flex items-center justify-center gap-3">
+            <Link to="/orders">
+              <Button variant="outline" className="min-h-[44px]">
+                Back to My Orders
+              </Button>
+            </Link>
+            {order.isError && (
+              <Button onClick={() => order.refetch()} className="min-h-[44px]">
+                Retry
+              </Button>
+            )}
+          </div>
         </div>
       </AppShell>
     );
@@ -211,18 +238,62 @@ function OrderDetail() {
 
   return (
     <AppShell>
-      <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-5xl overflow-x-clip px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+        <div className="mb-4">
+          <Link
+            to="/orders"
+            className="inline-flex min-h-[44px] items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-foreground"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            <span>Back to My Orders</span>
+          </Link>
+        </div>
+        {/* Order Confirmation Banner */}
+        <div className="mb-6 rounded-xl border border-secondary/40 bg-secondary/10 p-4 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <div className="h-9 w-9 rounded-full bg-secondary/20 flex items-center justify-center shrink-0">
+              <CheckCircle2 className="h-5 w-5 text-secondary" />
+            </div>
+            <div>
+              <h2 className="text-sm font-semibold text-foreground">Order Confirmed</h2>
+              <p className="text-xs text-muted-foreground">
+                Thank you! Your demo purchase has been processed and recorded in the system.
+              </p>
+            </div>
+          </div>
+          <Badge variant="outline" className="border-secondary/50 text-secondary text-xs">
+            Demo Marketplace
+          </Badge>
+        </div>
+
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <p className="text-xs text-muted-foreground">Order</p>
-            <h1 className="font-display text-2xl font-semibold">#{o.id.slice(0, 8)}</h1>
-            <p className="mt-1 text-sm text-muted-foreground">
-              Placed {formatDateTime(o.created_at)}
+            <div className="flex items-center gap-2">
+              <h1 className="font-display text-2xl font-semibold">Order #{o.id.slice(0, 8)}</h1>
+              <Button
+                variant="ghost"
+                size="sm"
+                className="h-7 px-2 text-xs text-muted-foreground hover:text-foreground"
+                onClick={() => {
+                  navigator.clipboard.writeText(o.id);
+                  toast.success("Full Order ID copied to clipboard");
+                }}
+                title="Copy Full Order ID"
+              >
+                <Copy className="h-3.5 w-3.5 mr-1" />
+                <span className="font-mono text-[11px]">Copy ID</span>
+              </Button>
+            </div>
+            <p className="mt-1 text-xs text-muted-foreground">
+              Placed on {formatDateTime(o.created_at)}
             </p>
           </div>
-          <div className="flex flex-col items-end gap-2">
+          <div className="flex flex-col items-end gap-1.5">
             <Badge className={statusColor[o.order_status]}>{statusLabel(o.order_status)}</Badge>
-            <Badge variant="outline">Payment: {statusLabel(o.payment_status)}</Badge>
+            <Badge variant="outline">Simulated Payment: {statusLabel(o.payment_status)}</Badge>
+            <span className="text-[11px] text-muted-foreground text-right">
+              Simulated transaction — no bank account was charged.
+            </span>
           </div>
         </div>
 
@@ -238,18 +309,21 @@ function OrderDetail() {
           </div>
         )}
 
-        <div className="mt-6 grid gap-6 lg:grid-cols-[1.4fr_1fr]">
-          <section className="rounded-2xl border border-border/60 bg-card p-6">
+        <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[1.4fr_1fr]">
+          <section className="min-w-0 rounded-2xl border border-border/60 bg-card p-4 sm:p-6">
             <h2 className="font-display text-lg font-semibold">Items</h2>
             <ul className="mt-4 divide-y divide-border/60">
               {o.items.map((i) => (
-                <li key={i.id} className="flex items-center gap-4 py-3">
+                <li
+                  key={i.id}
+                  className="flex flex-wrap items-start gap-3 py-3 sm:flex-nowrap sm:items-center sm:gap-4"
+                >
                   <div className="h-14 w-14 shrink-0 overflow-hidden rounded-lg bg-muted">
                     {i.image_url ? (
                       <img
                         src={resolveImageUrl(i.image_url)}
                         alt={i.product_name}
-                        className="h-full w-full object-cover"
+                        className="h-full w-full object-contain p-1"
                       />
                     ) : (
                       <div className="flex h-full w-full items-center justify-center text-muted-foreground">
@@ -258,12 +332,17 @@ function OrderDetail() {
                     )}
                   </div>
                   <div className="min-w-0 flex-1">
-                    <div className="truncate font-medium">{i.product_name}</div>
+                    <div className="break-words font-medium">{i.product_name}</div>
+                    {i.variant_name && (
+                      <div className="break-words text-xs text-muted-foreground font-medium">
+                        Option: {i.variant_name} {i.variant_sku ? `· SKU: ${i.variant_sku}` : ""}
+                      </div>
+                    )}
                     <div className="text-xs text-muted-foreground">
                       Qty {i.quantity} · {formatCurrency(i.price)} each
                     </div>
                   </div>
-                  <span className="text-sm font-medium">
+                  <span className="shrink-0 text-sm font-medium tabular-nums">
                     {formatCurrency(i.price * i.quantity)}
                   </span>
                 </li>
@@ -281,26 +360,45 @@ function OrderDetail() {
                 </div>
               )}
               <div className="flex justify-between text-muted-foreground">
-                <span>Tax</span>
+                <span>Estimated Tax</span>
                 <span>{formatCurrency(o.tax_amount)}</span>
               </div>
               <div className="flex justify-between text-muted-foreground">
                 <span>Shipping</span>
                 <span>{formatCurrency(o.shipping_cost)}</span>
               </div>
+              <div className="mt-4 flex flex-col gap-2 border-t border-border/60 pt-4">
+                <Link
+                  to="/orders/$id/receipt"
+                  params={{ id: o.id }}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full"
+                >
+                  <Button variant="outline" size="sm" className="w-full min-h-[40px] text-xs">
+                    <FileText className="mr-1.5 h-3.5 w-3.5" /> View Demo Order Receipt
+                  </Button>
+                </Link>
+              </div>
+
               <div className="flex justify-between border-t border-border/60 pt-2 text-base font-semibold">
                 <span>Total</span>
                 <span>{formatCurrency(o.total_amount)}</span>
               </div>
+              <p className="mt-2 text-[11px] text-muted-foreground text-right">
+                Simulated transaction · No real funds charged
+              </p>
             </div>
           </section>
 
-          <div className="space-y-6">
-            <section className="rounded-2xl border border-border/60 bg-card p-6">
+          <div className="min-w-0 space-y-6">
+            <section className="min-w-0 rounded-2xl border border-border/60 bg-card p-4 sm:p-6">
               <h2 className="font-display text-lg font-semibold">Delivery</h2>
               <div className="mt-3 flex items-start gap-2 text-sm text-muted-foreground">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0" />
-                <span className="whitespace-pre-line">{o.shipping_address}</span>
+                <span className="whitespace-pre-line break-words min-w-0">
+                  {o.shipping_address}
+                </span>
               </div>
               <div className="mt-3 flex items-center gap-2 text-sm">
                 <Clock className="h-4 w-4 text-muted-foreground" />
@@ -539,13 +637,50 @@ function OrderDetail() {
             </div>
             <div className="space-y-2">
               <Label htmlFor="return-reason">Reason</Label>
-              <Input
-                id="return-reason"
-                value={returnReason}
-                onChange={(e) => setReturnReason(e.target.value)}
-                placeholder="e.g. Damaged on arrival"
-                maxLength={2000}
-              />
+              <div className="space-y-2">
+                {RETURN_REASONS.map((r) => (
+                  <div key={r} className="flex items-center gap-2">
+                    <input
+                      type="radio"
+                      name="return-reason"
+                      value={r}
+                      checked={
+                        returnReason === r ||
+                        (r === "Other" &&
+                          !(RETURN_REASONS as readonly string[]).includes(returnReason) &&
+                          returnReason !== "")
+                      }
+                      onChange={() => {
+                        if (r === "Other") {
+                          setReturnReason("Other: ");
+                        } else {
+                          setReturnReason(r);
+                        }
+                      }}
+                      className="h-4 w-4 text-accent"
+                    />
+                    <label className="text-sm cursor-pointer">{r}</label>
+                  </div>
+                ))}
+                {(returnReason.startsWith("Other") ||
+                  (!(RETURN_REASONS as readonly string[]).includes(returnReason) &&
+                    returnReason !== "")) && (
+                  <Input
+                    id="return-reason-other"
+                    value={
+                      returnReason.startsWith("Other: ")
+                        ? returnReason.slice(7)
+                        : returnReason === "Other"
+                          ? ""
+                          : returnReason
+                    }
+                    onChange={(e) => setReturnReason(`Other: ${e.target.value}`)}
+                    placeholder="Please specify reason"
+                    maxLength={500}
+                    className="mt-1"
+                  />
+                )}
+              </div>
             </div>
             <div className="space-y-2">
               <Label htmlFor="return-description">Details (optional)</Label>

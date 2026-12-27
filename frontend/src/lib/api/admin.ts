@@ -1,4 +1,5 @@
-import { api } from "./client";
+import { api, BASE_URL } from "./client";
+import { tokenStore } from "@/lib/auth/tokenStore";
 import { mapOrder } from "./orders";
 import { mapProduct } from "./products";
 import type {
@@ -266,6 +267,18 @@ export const adminApi = {
     api.get<PaginatedSellerApplications>("/api/admin/seller-applications", {
       query: params as Record<string, string | number | boolean | undefined>,
     }),
+  sellerApplicationDetail: (id: string) =>
+    api.get<SellerApplication>(`/api/admin/seller-applications/${id}`),
+  fetchSellerApplicationDocumentBlob: async (id: string): Promise<Blob> => {
+    const token = tokenStore.getAccess();
+    const res = await fetch(`${BASE_URL}/api/admin/seller-applications/${id}/document`, {
+      headers: token ? { Authorization: `Bearer ${token}` } : {},
+    });
+    if (!res.ok) {
+      throw new Error("Could not load verification document");
+    }
+    return res.blob();
+  },
   reviewSellerApplication: (
     id: string,
     data: { action: "approve" | "reject"; admin_reason?: string | null },

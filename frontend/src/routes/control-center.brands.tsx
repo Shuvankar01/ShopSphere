@@ -32,7 +32,7 @@ function AdminBrands() {
     queryFn: () => brandsApi.list(),
   });
 
-  const brands = query.data ?? [];
+  const brands = useMemo(() => query.data ?? [], [query.data]);
 
   const toggleBrand = useMutation({
     mutationFn: ({ id, isActive }: { id: string; isActive: boolean }) =>

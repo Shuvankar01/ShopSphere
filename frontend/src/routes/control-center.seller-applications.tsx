@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useMemo, useState } from "react";
-import { CheckCircle2, Search, ShieldAlert, Store, UserRoundCheck, X, Clock } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { CheckCircle2, FileText, Search, UserRoundCheck, X, Clock } from "lucide-react";
 import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -53,6 +53,36 @@ function AdminSellerApplications() {
   const [page, setPage] = useState(1);
   const [reviewDialog, setReviewDialog] = useState<SellerApplication | null>(null);
   const [reviewNote, setReviewNote] = useState("");
+  const [kycPreviewUrl, setKycPreviewUrl] = useState<string | null>(null);
+  const [kycLoading, setKycLoading] = useState(false);
+
+  useEffect(() => {
+    return () => {
+      if (kycPreviewUrl) URL.revokeObjectURL(kycPreviewUrl);
+    };
+  }, [kycPreviewUrl]);
+
+  const closeDialog = () => {
+    if (kycPreviewUrl) {
+      URL.revokeObjectURL(kycPreviewUrl);
+      setKycPreviewUrl(null);
+    }
+    setReviewDialog(null);
+    setReviewNote("");
+  };
+
+  const loadKycDocument = async (appId: string) => {
+    setKycLoading(true);
+    try {
+      const blob = await adminApi.fetchSellerApplicationDocumentBlob(appId);
+      if (kycPreviewUrl) URL.revokeObjectURL(kycPreviewUrl);
+      setKycPreviewUrl(URL.createObjectURL(blob));
+    } catch (e) {
+      toast.error((e as Error).message || "Could not load verification document");
+    } finally {
+      setKycLoading(false);
+    }
+  };
 
   const params = {
     status: filter === "all" ? undefined : filter,
@@ -65,7 +95,7 @@ function AdminSellerApplications() {
     queryFn: () => adminApi.sellerApplications(params),
   });
 
-  const apps = query.data?.items ?? [];
+  const apps = useMemo(() => query.data?.items ?? [], [query.data?.items]);
   const total = query.data?.total ?? 0;
 
   const review = useMutation({
@@ -85,9 +115,13 @@ function AdminSellerApplications() {
       );
       setReviewDialog(null);
       setReviewNote("");
+      if (kycPreviewUrl) {
+        URL.revokeObjectURL(kycPreviewUrl);
+        setKycPreviewUrl(null);
+      }
     },
-    onError: (e: { response?: { data?: { detail?: string } } }) => {
-      toast.error(e.response?.data?.detail || "Failed to review application");
+    onError: (e: Error & { response?: { data?: { detail?: string } } }) => {
+      toast.error(e.response?.data?.detail || e.message || "Failed to review application");
     },
   });
 
@@ -221,20 +255,17 @@ function AdminSellerApplications() {
                     {formatDateTime(app.created_at)}
                   </TableCell>
                   <TableCell className="text-right">
-                    {app.status === "pending" ? (
-                      <Button
-                        size="sm"
-                        onClick={() => {
-                          setReviewDialog(app);
-                        }}
-                      >
-                        Review
-                      </Button>
-                    ) : (
-                      <Badge variant="outline" className="text-xs capitalize">
-                        {app.status}
-                      </Badge>
-                    )}
+                    <Button
+                      size="sm"
+                      variant={app.status === "pending" ? "default" : "outline"}
+                      onClick={() => {
+                        setReviewDialog(app);
+                        setReviewNote(app.admin_reason ?? "");
+                        setKycPreviewUrl(null);
+                      }}
+                    >
+                      {app.status === "pending" ? "Review" : "View"}
+                    </Button>
                   </TableCell>
                 </TableRow>
               ))}
@@ -274,85 +305,141 @@ function AdminSellerApplications() {
       <Dialog
         open={!!reviewDialog}
         onOpenChange={(open) => {
-          if (!open) {
-            setReviewDialog(null);
-            setReviewNote("");
-          }
+          if (!open) closeDialog();
         }}
       >
-        <DialogContent>
+        <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-lg">
           <DialogHeader>
-            <DialogTitle>Review Application</DialogTitle>
+            <DialogTitle>
+              {reviewDialog?.status === "pending" ? "Review Application" : "Application Details"}
+            </DialogTitle>
             <DialogDescription>
-              {reviewDialog?.store_name} by {reviewDialog?.requested_by_name}
+              {reviewDialog?.store_name}
+              {reviewDialog?.requested_by_name ? ` by ${reviewDialog.requested_by_name}` : ""}
             </DialogDescription>
           </DialogHeader>
-          <div className="space-y-4">
-            <div>
-              <Label>Store name</Label>
-              <p className="text-sm text-muted-foreground">{reviewDialog?.store_name}</p>
+          <div className="space-y-3 text-sm">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div>
+                <Label className="text-xs text-muted-foreground">Store name</Label>
+                <p className="font-medium">{reviewDialog?.store_name}</p>
+              </div>
+              <div>
+                <Label className="text-xs text-muted-foreground">Status</Label>
+                <div className="mt-0.5">
+                  {reviewDialog ? statusBadge(reviewDialog.status) : null}
+                </div>
+              </div>
+              <div>
+                <Label className="text-xs text-muted-foreground">Registered business name</Label>
+                <p className="text-muted-foreground">{reviewDialog?.business_name || "—"}</p>
+              </div>
+              <div>
+                <Label className="text-xs text-muted-foreground">Applicant</Label>
+                <p className="text-muted-foreground">{reviewDialog?.requested_by_name || "—"}</p>
+              </div>
+              <div>
+                <Label className="text-xs text-muted-foreground">Contact email</Label>
+                <p className="text-muted-foreground break-all">{reviewDialog?.contact_email}</p>
+              </div>
+              <div>
+                <Label className="text-xs text-muted-foreground">Contact phone</Label>
+                <p className="text-muted-foreground">{reviewDialog?.contact_phone || "—"}</p>
+              </div>
             </div>
             <div>
-              <Label>Business name</Label>
-              <p className="text-sm text-muted-foreground">{reviewDialog?.business_name || "—"}</p>
+              <Label className="text-xs text-muted-foreground">Operating business address</Label>
+              <p className="text-muted-foreground">{reviewDialog?.address || "—"}</p>
             </div>
             <div>
-              <Label>Contact email</Label>
-              <p className="text-sm text-muted-foreground">{reviewDialog?.contact_email}</p>
+              <Label className="text-xs text-muted-foreground">Tax Identifier (Masked)</Label>
+              <p className="mt-0.5 w-fit rounded bg-muted/40 px-2 py-1 font-mono text-xs text-foreground">
+                {reviewDialog?.tax_identifier_masked || "Not provided"}
+              </p>
             </div>
             <div>
-              <Label>Contact phone</Label>
-              <p className="text-sm text-muted-foreground">{reviewDialog?.contact_phone || "—"}</p>
+              <Label className="text-xs text-muted-foreground">KYC Verification Document</Label>
+              {reviewDialog?.has_document ? (
+                <div className="mt-1 space-y-2">
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    disabled={kycLoading}
+                    className="gap-1.5 text-xs"
+                    onClick={() => reviewDialog && loadKycDocument(reviewDialog.id)}
+                  >
+                    <FileText className="h-3.5 w-3.5" />
+                    {kycLoading
+                      ? "Loading…"
+                      : kycPreviewUrl
+                        ? "Reload Document"
+                        : "View Private KYC Document"}
+                  </Button>
+                  {kycPreviewUrl && (
+                    <img
+                      src={kycPreviewUrl}
+                      alt="Seller KYC verification document"
+                      className="max-h-64 w-full rounded-lg border border-border object-contain bg-muted/20"
+                    />
+                  )}
+                </div>
+              ) : (
+                <p className="text-xs text-muted-foreground">No verification document uploaded</p>
+              )}
             </div>
-            <div>
-              <Label>Address</Label>
-              <p className="text-sm text-muted-foreground">{reviewDialog?.address || "—"}</p>
-            </div>
-            <div>
-              <Label>Admin note (optional)</Label>
-              <Textarea
-                value={reviewNote}
-                onChange={(e) => setReviewNote(e.target.value)}
-                placeholder="Reason for approval or rejection…"
-                className="h-32"
-              />
-            </div>
+            {reviewDialog?.reviewed_at && (
+              <div className="rounded-lg border border-border/60 bg-muted/20 p-3 text-xs text-muted-foreground">
+                Reviewed on {formatDateTime(reviewDialog.reviewed_at)}
+                {reviewDialog.admin_reason ? ` · Note: ${reviewDialog.admin_reason}` : ""}
+              </div>
+            )}
+            {reviewDialog?.status === "pending" && (
+              <div>
+                <Label htmlFor="admin-review-note">Admin note (optional)</Label>
+                <Textarea
+                  id="admin-review-note"
+                  value={reviewNote}
+                  onChange={(e) => setReviewNote(e.target.value)}
+                  placeholder="Reason for approval or rejection…"
+                  className="mt-1 h-24"
+                />
+              </div>
+            )}
           </div>
           <DialogFooter>
-            <Button
-              variant="outline"
-              onClick={() => {
-                setReviewDialog(null);
-                setReviewNote("");
-              }}
-            >
-              Cancel
+            <Button variant="outline" onClick={closeDialog}>
+              Close
             </Button>
-            <Button
-              variant="destructive"
-              disabled={review.isPending}
-              onClick={() => {
-                if (!reviewDialog) return;
-                review.mutate({
-                  id: reviewDialog.id,
-                  data: { action: "reject", admin_reason: reviewNote || null },
-                });
-              }}
-            >
-              {review.isPending ? "Rejecting…" : "Reject"}
-            </Button>
-            <Button
-              disabled={review.isPending}
-              onClick={() => {
-                if (!reviewDialog) return;
-                review.mutate({
-                  id: reviewDialog.id,
-                  data: { action: "approve", admin_reason: reviewNote || null },
-                });
-              }}
-            >
-              {review.isPending ? "Approving…" : "Approve & Activate Seller"}
-            </Button>
+            {reviewDialog?.status === "pending" && (
+              <>
+                <Button
+                  variant="destructive"
+                  disabled={review.isPending}
+                  onClick={() => {
+                    if (!reviewDialog) return;
+                    review.mutate({
+                      id: reviewDialog.id,
+                      data: { action: "reject", admin_reason: reviewNote || null },
+                    });
+                  }}
+                >
+                  {review.isPending ? "Rejecting…" : "Reject"}
+                </Button>
+                <Button
+                  disabled={review.isPending}
+                  onClick={() => {
+                    if (!reviewDialog) return;
+                    review.mutate({
+                      id: reviewDialog.id,
+                      data: { action: "approve", admin_reason: reviewNote || null },
+                    });
+                  }}
+                >
+                  {review.isPending ? "Approving…" : "Approve & Activate Seller"}
+                </Button>
+              </>
+            )}
           </DialogFooter>
         </DialogContent>
       </Dialog>

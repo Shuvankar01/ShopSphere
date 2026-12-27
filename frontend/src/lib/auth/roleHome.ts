@@ -9,7 +9,7 @@ import type { Role } from "@/lib/types";
  */
 export const ROLE_HOME: Record<Role, string> = {
   customer: "/dashboard",
-  seller: "/seller/products",
+  seller: "/seller/dashboard",
   admin: "/control-center",
 };
 
@@ -34,13 +34,32 @@ export function isAllowedPostLoginPath(role: Role, path: string | null | undefin
   if (path === "/login" || path === "/register") return false;
 
   if (role === "admin") {
-    return path === "/control-center" || path.startsWith("/control-center/");
+    return (
+      path === "/control-center" ||
+      path.startsWith("/control-center/") ||
+      path === "/admin" ||
+      path.startsWith("/admin/")
+    );
   }
   if (role === "seller") {
-    return path === "/seller" || path.startsWith("/seller/");
+    return (
+      path === "/seller" ||
+      path.startsWith("/seller/") ||
+      path === "/orders" ||
+      path.startsWith("/orders/") ||
+      path === "/profile" ||
+      path === "/wishlist" ||
+      path === "/compare" ||
+      path === "/cart" ||
+      path === "/checkout" ||
+      path === "/account/addresses"
+    );
   }
-  // Customers may use storefront/customer routes, never admin or seller areas.
-  return !path.startsWith("/control-center") && !path.startsWith("/seller");
+  // Customers may use storefront/customer routes, never admin or seller areas (except /seller/apply).
+  if (path === "/seller/apply") return true;
+  return (
+    !path.startsWith("/control-center") && !path.startsWith("/admin") && !path.startsWith("/seller")
+  );
 }
 
 /** Resolve the effective post-login destination for the authenticated role. */

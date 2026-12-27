@@ -3,7 +3,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { AlertTriangle, Package, Plus, Minus, Save } from "lucide-react";
 import { toast } from "sonner";
-import { AppShell } from "@/components/layout/AppShell";
+import { SellerShell } from "@/components/layout/SellerShell";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Badge } from "@/components/ui/badge";
@@ -218,11 +218,11 @@ function SellerInventory() {
   const low = inventory.data?.filter((r) => r.inventory.is_low_stock) ?? [];
 
   return (
-    <AppShell>
+    <SellerShell>
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h1 className="font-display text-3xl font-semibold">Inventory</h1>
+            <h1 className="font-display text-3xl font-semibold tracking-tight">Inventory</h1>
             <p className="mt-1 text-sm text-muted-foreground">
               Physical, reserved, and available stock for your products. Adjustments are recorded in
               the movement history.
@@ -274,6 +274,6 @@ function SellerInventory() {
           )}
         </div>
       </div>
-    </AppShell>
+    </SellerShell>
   );
 }

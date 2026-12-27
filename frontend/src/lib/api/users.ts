@@ -3,6 +3,6 @@ import type { User } from "@/lib/types";
 
 export const usersApi = {
   profile: () => api.get<User>("/api/users/profile"),
-  updateProfile: (data: Partial<Pick<User, "full_name" | "email">>) =>
+  updateProfile: (data: { full_name?: string; email?: string; phone?: string | null }) =>
     api.put<User>("/api/users/profile", data),
 };

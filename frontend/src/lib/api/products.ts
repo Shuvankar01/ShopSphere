@@ -6,7 +6,9 @@ import type {
   Category,
   Paginated,
   Product,
+  ProductAnswer,
   ProductImage,
+  ProductQuestion,
   ProductVariant,
   Review,
 } from "@/lib/types";
@@ -20,7 +22,8 @@ export interface ProductQuery {
   min_rating?: number;
   in_stock?: boolean;
   has_discount?: boolean;
-  sort?: "newest" | "price_asc" | "price_desc" | "rating";
+  has_image?: boolean;
+  sort?: "newest" | "price_asc" | "price_desc" | "rating" | "popularity" | "discount";
   seller_id?: string;
   page?: number;
   limit?: number;
@@ -121,10 +124,14 @@ export const productsApi = {
     api
       .get<Review[]>(`/api/products/${id}/reviews`)
       .then((items) => items.map((item) => mapReview(item as unknown as ReviewRaw))),
-  related: (id: string) =>
+  related: (id: string, hasImage: boolean = true) =>
     api
-      .get<ProductRaw[]>(`/api/products/${id}/related`)
+      .get<ProductRaw[]>(`/api/products/${id}/related`, {
+        query: hasImage ? { has_image: true } : undefined,
+      })
       .then((items) => items.map((item) => mapProduct(item))),
+  suggestions: (q: string) =>
+    api.get<string[]>(`/api/products/search/suggestions?q=${encodeURIComponent(q)}`),
   addReview: (
     id: string,
     data: { rating: number; comment?: string | null; image_urls?: string[] },
@@ -136,6 +143,18 @@ export const productsApi = {
     api
       .post<{ url: string }>(`/api/products/${id}/reviews/images`, uploadForm(file))
       .then((r) => r.url),
+  voteHelpful: (reviewId: string) =>
+    api.post<{ helpful_count: number }>(`/api/reviews/${reviewId}/vote`),
+  reportReview: (reviewId: string, reason: string, details?: string) =>
+    api.post<{ status: string }>(`/api/reviews/${reviewId}/report`, { reason, details }),
+  replyReview: (reviewId: string, response: string) =>
+    api.post<Review>(`/api/reviews/${reviewId}/reply`, { response }),
+  getQuestions: (productId: string) =>
+    api.get<ProductQuestion[]>(`/api/products/${productId}/questions`),
+  askQuestion: (productId: string, question: string) =>
+    api.post<ProductQuestion>(`/api/products/${productId}/questions`, { question }),
+  answerQuestion: (questionId: string, answer: string) =>
+    api.post<ProductAnswer>(`/api/questions/${questionId}/answers`, { answer }),
   listImages: (id: string) => api.get<ProductImage[]>(`/api/products/${id}/images`),
   addImage: (id: string, data: { url: string; alt_text?: string | null; sort_order?: number }) =>
     api.post<ProductImage>(`/api/products/${id}/images`, data),

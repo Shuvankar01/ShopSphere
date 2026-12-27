@@ -4,6 +4,7 @@ export interface User {
   id: string;
   full_name: string;
   email: string;
+  phone?: string | null;
   role: Role;
   is_active: boolean;
   status: "active" | "suspended" | "deactivated";
@@ -11,6 +12,10 @@ export interface User {
   status_changed_at?: string | null;
   suspended_until?: string | null;
   created_at: string;
+  seller_application_id?: string | null;
+  seller_application_status?: SellerApplicationStatus | null;
+  seller_application_store_name?: string | null;
+  seller_application_reason?: string | null;
 }
 
 export interface UserDetail extends User {
@@ -48,6 +53,11 @@ export interface SellerApplication {
   contact_email: string;
   contact_phone?: string | null;
   address?: string | null;
+  tax_identifier?: string | null;
+  tax_identifier_masked?: string | null;
+  has_document?: boolean;
+  document_endpoint?: string | null;
+  document_url?: string | null;
   status: SellerApplicationStatus;
   admin_reason?: string | null;
   reviewed_by?: string | null;
@@ -83,9 +93,11 @@ export interface PaginatedUsers {
 export interface Category {
   id: string;
   name: string;
+  slug?: string | null;
   description?: string | null;
   parent_id?: string | null;
   is_active?: boolean;
+  created_at?: string;
 }
 
 export interface Brand {
@@ -145,6 +157,7 @@ export interface Product {
   category_id: string;
   brand_id?: string | null;
   seller_id: string;
+  seller_name?: string | null;
   is_active: boolean;
   created_at: string;
   rating?: number;
@@ -158,7 +171,9 @@ export interface Product {
 export interface CartItem {
   id: string;
   product_id: string;
+  variant_id?: string | null;
   product: Product;
+  variant?: ProductVariant | null;
   quantity: number;
   unit_price: number;
 }
@@ -209,7 +224,11 @@ export type ShipmentStatus =
 export interface OrderItem {
   id: string;
   product_id: string;
+  variant_id?: string | null;
   product_name: string;
+  variant_name?: string | null;
+  variant_sku?: string | null;
+  variant_attributes?: string | null;
   quantity: number;
   price: number;
   image_url?: string | null;
@@ -256,9 +275,13 @@ export interface SellerOrderItem {
   id: string;
   product_id: string;
   product_name: string;
+  variant_name?: string | null;
+  variant_sku?: string | null;
   quantity: number;
   price: number;
   image_url?: string | null;
+  pickup_address_id?: string | null;
+  pickup_address_snapshot?: string | null;
 }
 
 export interface SellerOrder {
@@ -275,6 +298,8 @@ export interface SellerOrder {
   tracking_number?: string | null;
   shipment_status: ShipmentStatus;
   customer_name?: string | null;
+  pickup_address_id?: string | null;
+  pickup_address_snapshot?: string | null;
   items: SellerOrderItem[];
   seller_subtotal: number;
 }
@@ -305,8 +330,64 @@ export interface Review {
   is_verified?: boolean;
   moderation_status?: "pending" | "approved" | "rejected";
   moderation_reason?: string | null;
+  seller_response?: string | null;
+  seller_response_at?: string | null;
+  helpful_count?: number;
   images?: ReviewImage[];
   created_at: string;
+}
+
+export interface ProductAnswer {
+  id: string;
+  question_id: string;
+  user_id: string;
+  user_name: string;
+  user_role: "seller" | "admin";
+  answer: string;
+  status: "approved" | "pending" | "rejected";
+  created_at: string;
+}
+
+export interface ProductQuestion {
+  id: string;
+  product_id: string;
+  user_id: string;
+  user_name: string;
+  question: string;
+  status: "approved" | "pending" | "rejected";
+  created_at: string;
+  answers: ProductAnswer[];
+}
+
+export type TicketCategory = "order" | "return" | "payment" | "product" | "account" | "general";
+export type TicketStatus = "open" | "in_progress" | "resolved" | "closed";
+export type TicketPriority = "low" | "normal" | "high" | "urgent";
+
+export interface TicketMessage {
+  id: string;
+  ticket_id: string;
+  sender_id: string;
+  sender_role: "customer" | "seller" | "admin";
+  sender_name?: string | null;
+  message: string;
+  attachment_url?: string | null;
+  created_at: string;
+}
+
+export interface SupportTicket {
+  id: string;
+  user_id: string;
+  user_name?: string | null;
+  order_id?: string | null;
+  subject: string;
+  category: TicketCategory;
+  status: TicketStatus;
+  priority: TicketPriority;
+  assigned_to?: string | null;
+  assigned_agent_name?: string | null;
+  created_at: string;
+  updated_at: string;
+  messages: TicketMessage[];
 }
 
 export type CatalogRequestType = "category" | "brand";
@@ -357,6 +438,37 @@ export interface AddressInput {
   is_default?: boolean;
 }
 
+export interface SellerPickupAddress {
+  id: string;
+  seller_id: string;
+  label: string;
+  contact_name: string;
+  phone: string;
+  line1: string;
+  line2?: string | null;
+  city: string;
+  state?: string | null;
+  postal_code: string;
+  country: string;
+  is_default: boolean;
+  is_active: boolean;
+  created_at?: string;
+  updated_at?: string | null;
+}
+
+export interface SellerPickupAddressInput {
+  label: string;
+  contact_name: string;
+  phone: string;
+  line1: string;
+  line2?: string;
+  city: string;
+  state?: string;
+  postal_code: string;
+  country: string;
+  is_default?: boolean;
+}
+
 export interface ShippingMethod {
   code: string;
   name: string;
@@ -369,6 +481,7 @@ export interface ShippingMethod {
 
 /** Backend-authoritative pre-checkout totals (POST /api/orders/quote). */
 export interface CheckoutQuote {
+  quote_id: string;
   subtotal: number;
   discount_amount: number;
   tax_amount: number;
@@ -379,6 +492,7 @@ export interface CheckoutQuote {
   estimated_delivery: string;
   coupon_code?: string | null;
   currency: string;
+  expires_at: string;
 }
 
 export type PaymentTransactionStatus =
