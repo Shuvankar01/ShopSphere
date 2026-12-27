@@ -3,8 +3,8 @@ import uuid
 from decimal import Decimal
 
 from sqlalchemy import (
-    Column,
     CheckConstraint,
+    Column,
     DateTime,
     ForeignKey,
     Integer,
@@ -45,9 +45,12 @@ class CartItem(Base):
     id = Column(String, primary_key=True, default=lambda: str(uuid.uuid4()), index=True)
     cart_id = Column(String, ForeignKey("carts.id"), nullable=False, index=True)
     product_id = Column(String, ForeignKey("products.id"), nullable=False)
+    variant_id = Column(String, ForeignKey("product_variants.id", ondelete="SET NULL"), nullable=True, index=True)
+    variant_name = Column(String(200), nullable=True)
     quantity = Column(Integer, nullable=False, default=1)
     unit_price = Column(Numeric(10, 2), nullable=False)   # price snapshotted at add-time
     created_at = Column(DateTime(timezone=True), server_default=func.now())
 
     cart = relationship("Cart", back_populates="items")
     product = relationship("Product")
+    variant = relationship("ProductVariant")

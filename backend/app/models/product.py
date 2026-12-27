@@ -117,6 +117,7 @@ class Product(Base):
 
     category = relationship("Category", back_populates="products")
     brand = relationship("Brand", back_populates="products")
+    seller = relationship("User", foreign_keys=[seller_id], viewonly=True)
     reviews = relationship("Review", back_populates="product", cascade="all, delete-orphan")
     variants = relationship("ProductVariant", back_populates="product", cascade="all, delete-orphan")
     images = relationship("ProductImage", back_populates="product", cascade="all, delete-orphan", order_by="ProductImage.sort_order")
@@ -207,10 +208,14 @@ class Review(Base):
     is_verified = Column(Boolean, nullable=False, default=False)
     moderation_status = Column(String(20), nullable=False, default="pending")  # pending / approved / rejected
     moderation_reason = Column(Text, nullable=True)  # admin-recorded reason for approve/reject
+    seller_response = Column(Text, nullable=True)  # seller reply to the customer review
+    seller_response_at = Column(DateTime(timezone=True), nullable=True)
+    helpful_count = Column(Integer, nullable=False, default=0)
     created_at = Column(DateTime(timezone=True), server_default=func.now())
 
     product = relationship("Product", back_populates="reviews")
     images = relationship("ReviewImage", back_populates="review", cascade="all, delete-orphan")
+    helpful_votes = relationship("ReviewVote", back_populates="review", cascade="all, delete-orphan")
 
     __table_args__ = (
         UniqueConstraint("user_id", "product_id", name="uq_one_review_per_user_product"),
@@ -234,6 +239,94 @@ class ReviewImage(Base):
     review = relationship("Review", back_populates="images")
 
 
+class ReviewVote(Base):
+    """Helpful votes on reviews: one vote per user per review."""
+    __tablename__ = "review_votes"
+
+    id = Column(String, primary_key=True, default=lambda: str(uuid.uuid4()), index=True)
+    review_id = Column(String, ForeignKey("reviews.id", ondelete="CASCADE"), nullable=False, index=True)
+    user_id = Column(String, ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
+    created_at = Column(DateTime(timezone=True), server_default=func.now())
+
+    review = relationship("Review", back_populates="helpful_votes")
+    user = relationship("User")
+
+    __table_args__ = (
+        UniqueConstraint("review_id", "user_id", name="uq_review_votes_review_user"),
+    )
+
+
+class ReviewReport(Base):
+    """Flagging/reporting reviews for moderation."""
+    __tablename__ = "review_reports"
+
+    id = Column(String, primary_key=True, default=lambda: str(uuid.uuid4()), index=True)
+    review_id = Column(String, ForeignKey("reviews.id", ondelete="CASCADE"), nullable=False, index=True)
+    user_id = Column(String, ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
+    reason = Column(String(50), nullable=False)  # spam, inappropriate, fake, irrelevant, other
+    details = Column(Text, nullable=True)
+    status = Column(String(20), nullable=False, default="pending")  # pending, reviewed, dismissed
+    created_at = Column(DateTime(timezone=True), server_default=func.now())
+
+    review = relationship("Review")
+    reporter = relationship("User")
+
+    __table_args__ = (
+        UniqueConstraint("review_id", "user_id", name="uq_review_reports_review_user"),
+        CheckConstraint(
+            "reason IN ('spam', 'inappropriate', 'fake', 'irrelevant', 'other')",
+            name="ck_review_reports_reason",
+        ),
+        CheckConstraint(
+            "status IN ('pending', 'reviewed', 'dismissed')",
+            name="ck_review_reports_status",
+        ),
+    )
+
+
+class ProductQuestion(Base):
+    """Customer questions on products."""
+    __tablename__ = "product_questions"
+
+    id = Column(String, primary_key=True, default=lambda: str(uuid.uuid4()), index=True)
+    product_id = Column(String, ForeignKey("products.id", ondelete="CASCADE"), nullable=False, index=True)
+    user_id = Column(String, ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
+    user_name = Column(String(100), nullable=False)
+    question = Column(Text, nullable=False)
+    status = Column(String(20), nullable=False, default="approved")  # approved, pending, rejected
+    created_at = Column(DateTime(timezone=True), server_default=func.now())
+
+    product = relationship("Product")
+    user = relationship("User")
+    answers = relationship("ProductAnswer", back_populates="question", cascade="all, delete-orphan", order_by="ProductAnswer.created_at")
+
+    __table_args__ = (
+        CheckConstraint("status IN ('approved', 'pending', 'rejected')", name="ck_product_questions_status"),
+    )
+
+
+class ProductAnswer(Base):
+    """Answers to product questions (by owning sellers or admins)."""
+    __tablename__ = "product_answers"
+
+    id = Column(String, primary_key=True, default=lambda: str(uuid.uuid4()), index=True)
+    question_id = Column(String, ForeignKey("product_questions.id", ondelete="CASCADE"), nullable=False, index=True)
+    user_id = Column(String, ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
+    user_name = Column(String(100), nullable=False)
+    user_role = Column(String(20), nullable=False)  # seller, admin
+    answer = Column(Text, nullable=False)
+    status = Column(String(20), nullable=False, default="approved")  # approved, pending, rejected
+    created_at = Column(DateTime(timezone=True), server_default=func.now())
+
+    question = relationship("ProductQuestion", back_populates="answers")
+    user = relationship("User")
+
+    __table_args__ = (
+        CheckConstraint("user_role IN ('seller', 'admin')", name="ck_product_answers_user_role"),
+        CheckConstraint("status IN ('approved', 'pending', 'rejected')", name="ck_product_answers_status"),
+    )
+
+
 class SellerApplication(Base):
     """Seller application workflow: not_applied -> pending -> approved / rejected.
 
@@ -252,6 +345,8 @@ class SellerApplication(Base):
     contact_email = Column(String(255), nullable=False)
     contact_phone = Column(String(50), nullable=True)
     address = Column(Text, nullable=True)
+    tax_identifier = Column(String(100), nullable=True)  # PAN / GSTIN / Tax ID (masked on ordinary views)
+    document_url = Column(String(1000), nullable=True)   # KYC verification document (private)
     status = Column(String(20), nullable=False, default="pending", index=True)  # not_applied / pending / approved / rejected
     admin_reason = Column(Text, nullable=True)
     reviewed_by = Column(String, ForeignKey("users.id"), nullable=True)

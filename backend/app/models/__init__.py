@@ -3,10 +3,12 @@ from .base import Base
 from .user import User
 from .role import Role, UserRole
 from .address import Address
+from .seller_pickup_address import SellerPickupAddress
 from .product import (
     Category, Brand, CatalogRequest, SellerApplication, Product, ProductVariant,
-    ProductImage, Review, ReviewImage,
+    ProductImage, Review, ReviewImage, ReviewVote, ReviewReport, ProductQuestion, ProductAnswer,
 )
+from .ticket import SupportTicket, TicketMessage
 from .inventory import Inventory, InventoryMovement
 from .cart import Cart, CartItem
 from .order import Order, OrderItem, OrderStatusHistory
@@ -24,6 +26,7 @@ __all__ = [
     "Role",
     "UserRole",
     "Address",
+    "SellerPickupAddress",
     "Category",
     "Brand",
     "CatalogRequest",
@@ -33,6 +36,12 @@ __all__ = [
     "ProductImage",
     "Review",
     "ReviewImage",
+    "ReviewVote",
+    "ReviewReport",
+    "ProductQuestion",
+    "ProductAnswer",
+    "SupportTicket",
+    "TicketMessage",
     "Inventory",
     "InventoryMovement",
     "Cart",

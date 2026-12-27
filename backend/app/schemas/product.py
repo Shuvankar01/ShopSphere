@@ -171,6 +171,16 @@ class ProductBase(BaseModel):
             raise ValueError("Price must be greater than zero")
         return v
 
+    @field_validator("image_url", mode="before")
+    @classmethod
+    def normalize_optional_image_url(cls, v):
+        if v is None:
+            return None
+        if isinstance(v, str):
+            s = v.strip()
+            return s or None
+        return v
+
     @field_validator("discount_percentage")
     @classmethod
     def discount_pct_range(cls, v: Optional[Decimal]) -> Optional[Decimal]:
@@ -224,6 +234,16 @@ class ProductUpdate(BaseModel):
     brand_id: Optional[str] = None
     is_active: Optional[bool] = None
 
+    @field_validator("image_url", mode="before")
+    @classmethod
+    def normalize_update_image_url(cls, v):
+        if v is None:
+            return None
+        if isinstance(v, str):
+            s = v.strip()
+            return s or None
+        return v
+
     @field_validator("price", "mrp")
     @classmethod
     def price_must_be_positive(cls, v: Optional[Decimal]) -> Optional[Decimal]:
@@ -250,6 +270,7 @@ class ProductResponse(BaseModel):
     category_id: str
     brand_id: Optional[str] = None
     seller_id: str
+    seller_name: Optional[str] = None
     is_active: bool
     created_at: datetime
     updated_at: Optional[datetime] = None
@@ -330,8 +351,90 @@ class ReviewResponse(BaseModel):
     is_verified: bool = False
     moderation_status: str = "approved"
     moderation_reason: Optional[str] = None
+    seller_response: Optional[str] = None
+    seller_response_at: Optional[datetime] = None
+    helpful_count: int = 0
     images: List[ReviewImageResponse] = []
     created_at: datetime
+
+    model_config = ConfigDict(from_attributes=True)
+
+
+class ReviewSellerReply(BaseModel):
+    response: str = Field(min_length=2, max_length=2000)
+
+    @field_validator("response")
+    @classmethod
+    def clean_response(cls, v: str) -> str:
+        cleaned = v.strip()
+        if not cleaned:
+            raise ValueError("Response cannot be blank")
+        return cleaned
+
+
+class ReviewReportCreate(BaseModel):
+    reason: Literal["spam", "inappropriate", "fake", "irrelevant", "other"]
+    details: Optional[str] = Field(default=None, max_length=1000)
+
+
+class ReviewReportResponse(BaseModel):
+    id: str
+    review_id: str
+    user_id: str
+    reason: str
+    details: Optional[str] = None
+    status: str
+    created_at: datetime
+
+    model_config = ConfigDict(from_attributes=True)
+
+
+class ProductAnswerCreate(BaseModel):
+    answer: str = Field(min_length=2, max_length=2000)
+
+    @field_validator("answer")
+    @classmethod
+    def clean_answer(cls, v: str) -> str:
+        cleaned = v.strip()
+        if not cleaned:
+            raise ValueError("Answer cannot be blank")
+        return cleaned
+
+
+class ProductAnswerResponse(BaseModel):
+    id: str
+    question_id: str
+    user_id: str
+    user_name: str
+    user_role: str
+    answer: str
+    status: str
+    created_at: datetime
+
+    model_config = ConfigDict(from_attributes=True)
+
+
+class ProductQuestionCreate(BaseModel):
+    question: str = Field(min_length=5, max_length=1000)
+
+    @field_validator("question")
+    @classmethod
+    def clean_question(cls, v: str) -> str:
+        cleaned = v.strip()
+        if not cleaned:
+            raise ValueError("Question cannot be blank")
+        return cleaned
+
+
+class ProductQuestionResponse(BaseModel):
+    id: str
+    product_id: str
+    user_id: str
+    user_name: str
+    question: str
+    status: str
+    created_at: datetime
+    answers: List[ProductAnswerResponse] = []
 
     model_config = ConfigDict(from_attributes=True)
 
