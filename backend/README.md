@@ -47,11 +47,11 @@ backend/
 ### 2. Virtual Environment
 ```bash
 cd backend
-python -m venv venv
-# Windows
-.\venv\Scripts\activate
+python -m venv .venv
+# Windows PowerShell
+.\.venv\Scripts\Activate.ps1
 # macOS/Linux
-source venv/bin/activate
+source .venv/bin/activate
 ```
 
 ### 3. Install Dependencies
@@ -68,9 +68,8 @@ Ensure your `DATABASE_URL` is set correctly. The format is:
 `postgresql+psycopg://<user>:<password>@<host>:<port>/<dbname>`
 
 ### 5. Database Migrations
-Create the initial schema in your PostgreSQL database:
+Apply existing Alembic migrations to your PostgreSQL database:
 ```bash
-alembic revision --autogenerate -m "Initial migration"
 alembic upgrade head
 ```
 
@@ -101,7 +100,7 @@ Run the comprehensive Pytest suite (from `backend/`):
 ```bash
 python -m pytest
 ```
-Tests run against a real PostgreSQL database — `shopsphere_test` by default,
+Tests run against a real PostgreSQL database — `shopsphere_backend_test` by default,
 overridable with `TEST_DATABASE_URL`. SQLite URLs are rejected.
 
 For a live HTTP smoke test of every public API surface, start the server and
