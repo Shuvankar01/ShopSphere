@@ -97,7 +97,7 @@ _SHIPPING_METHODS: Dict[str, dict] = {
         "charge": Decimal("39.00"),
         "estimated_days_min": 4,
         "estimated_days_max": 7,
-        "description": "Delivered in 4–7 business days",
+        "description": "Estimated delivery: 4–7 business days",
     },
     "express": {
         "code": "express",
@@ -105,7 +105,7 @@ _SHIPPING_METHODS: Dict[str, dict] = {
         "charge": Decimal("89.00"),
         "estimated_days_min": 1,
         "estimated_days_max": 2,
-        "description": "Delivered in 1–2 business days",
+        "description": "Estimated delivery: 1–2 business days",
     },
     "priority": {
         "code": "priority",
@@ -113,7 +113,7 @@ _SHIPPING_METHODS: Dict[str, dict] = {
         "charge": Decimal("149.00"),
         "estimated_days_min": 0,
         "estimated_days_max": 1,
-        "description": "Next business day delivery",
+        "description": "Estimated delivery: 0–1 business days",
     },
 }
 

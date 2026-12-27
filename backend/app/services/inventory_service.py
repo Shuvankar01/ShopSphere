@@ -99,7 +99,6 @@ class InventoryService:
                 inv, quantity=data.quantity, actor_id=current_user.id, note=data.note
             )
         except ValueError as e:
-            self.inventory_repo.db.rollback()
             raise BadRequestException(str(e)) from None
         return InventoryResponse.model_validate(updated)
 

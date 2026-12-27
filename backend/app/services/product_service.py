@@ -14,6 +14,7 @@ from app.core.exceptions import (
     UnauthorizedException,
 )
 from app.core.logging import logger
+from app.models.cart import CartItem
 from app.models.user import User
 from app.repositories.inventory_repo import InventoryRepository
 from app.repositories.order_repo import OrderRepository
@@ -288,6 +289,14 @@ class ProductService:
     # Products
     # ------------------------------------------------------------------
 
+    @staticmethod
+    def _to_product_response(product) -> ProductResponse:
+        resp = ProductResponse.model_validate(product)
+        seller = getattr(product, "seller", None)
+        if seller is not None and getattr(seller, "full_name", None):
+            resp.seller_name = seller.full_name
+        return resp
+
     def list_products(
         self,
         q: Optional[str] = None,
@@ -298,6 +307,7 @@ class ProductService:
         min_rating: Optional[float] = None,
         in_stock: Optional[bool] = None,
         has_discount: Optional[bool] = None,
+        has_image: Optional[bool] = None,
         sort: str = "newest",
         page: int = 1,
         limit: int = 24,
@@ -323,12 +333,12 @@ class ProductService:
         products, total = self.product_repo.list_products(
             q=q, category=category, brand_id=brand_id,
             min_price=min_d, max_price=max_d, min_rating=min_rating,
-            in_stock=in_stock, has_discount=has_discount,
+            in_stock=in_stock, has_discount=has_discount, has_image=has_image,
             sort=sort, skip=skip, limit=limit,
             seller_id=seller_id, include_inactive=include_inactive,
         )
         return PaginatedProducts(
-            items=[ProductResponse.model_validate(p) for p in products],
+            items=[self._to_product_response(p) for p in products],
             total=total,
             page=page,
             page_size=limit,
@@ -347,7 +357,7 @@ class ProductService:
                 and current_user.role != "admin"
             ):
                 raise NotFoundException("Product not found")
-        return ProductResponse.model_validate(product)
+        return self._to_product_response(product)
 
     def create_product(self, data: ProductCreate, current_user: User) -> ProductResponse:
         if current_user.role not in ("seller", "admin"):
@@ -548,6 +558,7 @@ class ProductService:
         self._ensure_upload_capacity(product_id)
         if not (
             data.url.startswith("/uploads/")
+            or data.url.startswith("/images/")
             or data.url.startswith("http://")
             or data.url.startswith("https://")
         ):
@@ -653,7 +664,11 @@ class ProductService:
             raise ForbiddenException(
                 f"Account is {current_user.status} — cannot modify listings"
             )
-        variant = self.product_repo.create_variant(product_id, data)
+        try:
+            variant = self.product_repo.create_variant(product_id, data)
+        except IntegrityError:
+            self.product_repo.db.rollback()
+            raise ConflictException(f"A variant with SKU '{data.sku}' already exists") from None
         self._recompute_variant_stock(product, current_user)
         return ProductVariantResponse.model_validate(variant)
 
@@ -668,7 +683,11 @@ class ProductService:
             raise ForbiddenException(
                 f"Account is {current_user.status} — cannot modify listings"
             )
-        updated = self.product_repo.update_variant(variant, data)
+        try:
+            updated = self.product_repo.update_variant(variant, data)
+        except IntegrityError:
+            self.product_repo.db.rollback()
+            raise ConflictException(f"A variant with SKU '{data.sku}' already exists") from None
         self._recompute_variant_stock(product, current_user)
         return ProductVariantResponse.model_validate(updated)
 
@@ -683,6 +702,19 @@ class ProductService:
             raise ForbiddenException(
                 f"Account is {current_user.status} — cannot modify listings"
             )
+
+        # Safety: if any active customer carts reference this variant, soft-deactivate instead of physical delete
+        cart_count = (
+            self.product_repo.db.query(CartItem)
+            .filter(CartItem.variant_id == variant.id)
+            .count()
+        )
+        if cart_count > 0:
+            variant.is_active = False
+            self.product_repo.db.commit()
+            self._recompute_variant_stock(product, current_user)
+            return
+
         self.product_repo.delete_variant(variant)
         self._recompute_variant_stock(product, current_user)
 
@@ -722,12 +754,16 @@ class ProductService:
     # Related products
     # ------------------------------------------------------------------
 
-    def get_related_products(self, product_id: str, limit: int = 8) -> List[ProductResponse]:
+    def get_related_products(
+        self, product_id: str, limit: int = 8, has_image: Optional[bool] = None
+    ) -> List[ProductResponse]:
         product = self.product_repo.get_product(product_id)
         if not product:
             raise NotFoundException("Product not found")
-        related = self.product_repo.get_related_products(product, limit=limit)
-        return [ProductResponse.model_validate(p) for p in related]
+        related = self.product_repo.get_related_products(
+            product, limit=limit, has_image=has_image
+        )
+        return [self._to_product_response(p) for p in related]
 
     # ------------------------------------------------------------------
     # Reviews (eligibility is derived from backend order data; moderation is
@@ -851,3 +887,141 @@ class ProductService:
                 logger.exception("Failed to write audit log for review.moderate")
 
         return ReviewResponse.model_validate(review)
+
+    def vote_helpful(self, review_id: str, current_user: User) -> dict:
+        review = self.product_repo.get_review(review_id)
+        if not review:
+            raise NotFoundException("Review not found")
+        if review.moderation_status != "approved":
+            raise BadRequestException("Only approved reviews can receive votes")
+        if review.user_id == current_user.id:
+            raise BadRequestException("You cannot vote for your own review")
+
+        existing = self.product_repo.get_review_vote(review_id, current_user.id)
+        if existing:
+            raise ConflictException("You have already voted this review as helpful")
+
+        self.product_repo.add_review_vote(review, current_user.id)
+        return {"helpful_count": review.helpful_count}
+
+    def report_review(
+        self, review_id: str, reason: str, details: Optional[str], current_user: User
+    ) -> dict:
+        review = self.product_repo.get_review(review_id)
+        if not review:
+            raise NotFoundException("Review not found")
+
+        existing = self.product_repo.get_review_report(review_id, current_user.id)
+        if existing:
+            raise ConflictException("You have already reported this review")
+
+        self.product_repo.create_review_report(review_id, current_user.id, reason, details)
+        return {"status": "reported"}
+
+    def reply_to_review(self, review_id: str, response_text: str, current_user: User) -> ReviewResponse:
+        review = self.product_repo.get_review(review_id)
+        if not review:
+            raise NotFoundException("Review not found")
+        product = self.product_repo.get_product(review.product_id)
+        if not product:
+            raise NotFoundException("Product not found")
+
+        # Only the owning seller or an admin may reply to a review
+        is_owner_seller = current_user.role == "seller" and product.seller_id == current_user.id
+        is_admin = current_user.role == "admin"
+        if not (is_owner_seller or is_admin):
+            raise ForbiddenException("Only the product seller or admin can reply to reviews")
+
+        updated = self.product_repo.add_seller_response(review, response_text)
+
+        # Notify the reviewer
+        if self.notification_repo:
+            from app.services.notification_service import NotificationService
+            notif_svc = NotificationService(self.notification_repo)
+            notif_svc.notification_repo.create(
+                user_id=review.user_id,
+                title="Seller replied to your review",
+                body=f"The seller responded to your review on '{product.name}'.",
+                type_="review_reply",
+            )
+            self.notification_repo.db.commit()
+
+        return ReviewResponse.model_validate(updated)
+
+    # ------------------------------------------------------------------
+    # Product Q&A
+    # ------------------------------------------------------------------
+
+    def get_questions(self, product_id: str) -> List[dict]:
+        product = self.product_repo.get_product(product_id)
+        if not product:
+            raise NotFoundException("Product not found")
+        questions = self.product_repo.get_product_questions(product_id)
+        from app.schemas.product import ProductQuestionResponse
+        return [ProductQuestionResponse.model_validate(q).model_dump(mode="json") for q in questions]
+
+    def ask_question(self, product_id: str, question_text: str, current_user: User) -> dict:
+        product = self.product_repo.get_product(product_id)
+        if not product:
+            raise NotFoundException("Product not found")
+        if current_user.status != "active":
+            raise ForbiddenException(f"Account is {current_user.status} — cannot ask questions")
+
+        q = self.product_repo.create_question(
+            product_id=product_id,
+            user_id=current_user.id,
+            user_name=current_user.full_name,
+            question=question_text,
+        )
+
+        # Notify product seller of the question
+        if self.notification_repo and product.seller_id != current_user.id:
+            from app.services.notification_service import NotificationService
+            notif_svc = NotificationService(self.notification_repo)
+            notif_svc.notification_repo.create(
+                user_id=product.seller_id,
+                title="New product question",
+                body=f"A customer asked a question about '{product.name}'.",
+                type_="product_question",
+            )
+            self.notification_repo.db.commit()
+
+        from app.schemas.product import ProductQuestionResponse
+        return ProductQuestionResponse.model_validate(q).model_dump(mode="json")
+
+    def answer_question(self, question_id: str, answer_text: str, current_user: User) -> dict:
+        question = self.product_repo.get_question(question_id)
+        if not question:
+            raise NotFoundException("Question not found")
+        product = self.product_repo.get_product(question.product_id)
+        if not product:
+            raise NotFoundException("Product not found")
+
+        # Only the owning seller or an admin may answer
+        is_owner = current_user.role == "seller" and product.seller_id == current_user.id
+        is_admin = current_user.role == "admin"
+        if not (is_owner or is_admin):
+            raise ForbiddenException("Only the seller or admin can answer this question")
+
+        ans = self.product_repo.create_answer(
+            question=question,
+            user_id=current_user.id,
+            user_name=current_user.full_name,
+            user_role="admin" if is_admin else "seller",
+            answer=answer_text,
+        )
+
+        # Notify the question author
+        if self.notification_repo and question.user_id != current_user.id:
+            from app.services.notification_service import NotificationService
+            notif_svc = NotificationService(self.notification_repo)
+            notif_svc.notification_repo.create(
+                user_id=question.user_id,
+                title="Your question was answered",
+                body=f"An answer was posted to your question about '{product.name}'.",
+                type_="product_answer",
+            )
+            self.notification_repo.db.commit()
+
+        from app.schemas.product import ProductAnswerResponse
+        return ProductAnswerResponse.model_validate(ans).model_dump(mode="json")

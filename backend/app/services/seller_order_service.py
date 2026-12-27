@@ -41,6 +41,12 @@ class SellerOrderService:
             (Decimal(str(item.price)) * item.quantity for item in items),
             Decimal("0.00"),
         )
+        first_pickup_id = next(
+            (i.pickup_address_id for i in items if i.pickup_address_id), None
+        )
+        first_pickup_snapshot = next(
+            (i.pickup_address_snapshot for i in items if i.pickup_address_snapshot), None
+        )
         return SellerOrderResponse(
             id=order.id,
             order_status=order.order_status,
@@ -55,6 +61,8 @@ class SellerOrderService:
             tracking_number=order.tracking_number,
             shipment_status=order.shipment_status,
             customer_name=order.customer_name,
+            pickup_address_id=first_pickup_id,
+            pickup_address_snapshot=first_pickup_snapshot,
             items=[SellerOrderItemResponse.model_validate(i) for i in items],
             seller_subtotal=subtotal,
         )

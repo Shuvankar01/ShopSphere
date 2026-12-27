@@ -1,8 +1,7 @@
 from datetime import datetime, timedelta
 from decimal import Decimal
-from typing import List, Optional, Tuple
 
-from sqlalchemy import desc, func, or_
+from sqlalchemy import desc, or_
 from sqlalchemy.orm import Session, joinedload, selectinload
 
 from app.models.order import Order, OrderItem, OrderStatusHistory
@@ -15,25 +14,28 @@ class OrderRepository:
     def __init__(self, db: Session):
         self.db = db
 
-    def get_order(self, order_id: str) -> Order | None:
-        return self.db.query(Order).filter(Order.id == order_id).first()
+    def get_order(self, order_id: str, for_update: bool = False) -> Order | None:
+        q = self.db.query(Order).filter(Order.id == order_id)
+        if for_update:
+            q = q.with_for_update()
+        return q.first()
 
-    def get_user_orders(self, user_id: str) -> List[Order]:
+    def get_user_orders(self, user_id: str) -> list[Order]:
         return self.db.query(Order).filter(Order.user_id == user_id).order_by(desc(Order.created_at)).all()
 
-    def get_all_orders(self) -> List[Order]:
+    def get_all_orders(self) -> list[Order]:
         return self.db.query(Order).order_by(desc(Order.created_at)).all()
 
     def get_all_orders_filtered(
         self,
-        q: Optional[str] = None,
-        order_status: Optional[str] = None,
-        payment_status: Optional[str] = None,
-        from_date: Optional[str] = None,
-        to_date: Optional[str] = None,
+        q: str | None = None,
+        order_status: str | None = None,
+        payment_status: str | None = None,
+        from_date: str | None = None,
+        to_date: str | None = None,
         skip: int = 0,
         limit: int = 24,
-    ) -> Tuple[List[Order], int]:
+    ) -> tuple[list[Order], int]:
         """Admin listing of all orders with search and filters.
 
         `q` matches order id (prefix) or customer name/email.
@@ -84,10 +86,10 @@ class OrderRepository:
         total = self.db.query(func.sum(Order.total_amount)).filter(Order.payment_status == 'paid').scalar()
         return Decimal(total) if total is not None else Decimal("0.00")
 
-    def get_recent_orders(self, limit: int = 5) -> List[Order]:
+    def get_recent_orders(self, limit: int = 5) -> list[Order]:
         return self.db.query(Order).order_by(desc(Order.created_at)).limit(limit).all()
 
-    def get_order_items(self, order_id: str) -> List[OrderItem]:
+    def get_order_items(self, order_id: str) -> list[OrderItem]:
         return self.db.query(OrderItem).filter(OrderItem.order_id == order_id).all()
 
     # ------------------------------------------------------------------
@@ -95,7 +97,7 @@ class OrderRepository:
     # products.seller_id, never by trusting a client-supplied id.
     # ------------------------------------------------------------------
 
-    def get_seller_orders(self, seller_id: str) -> List[Order]:
+    def get_seller_orders(self, seller_id: str) -> list[Order]:
         return (
             self.db.query(Order)
             .join(OrderItem, OrderItem.order_id == Order.id)
@@ -116,7 +118,7 @@ class OrderRepository:
             .first()
         )
 
-    def get_seller_line_items(self, order_id: str, seller_id: str) -> List[OrderItem]:
+    def get_seller_line_items(self, order_id: str, seller_id: str) -> list[OrderItem]:
         return (
             self.db.query(OrderItem)
             .join(Product, Product.id == OrderItem.product_id)
@@ -162,8 +164,8 @@ class OrderRepository:
         total_amount: Decimal,
         shipping_method: str,
         shipping_address: str,
-        shipping_address_snapshot: Optional[str] = None,
-        coupon_id: Optional[str] = None,
+        shipping_address_snapshot: str | None = None,
+        coupon_id: str | None = None,
         expected_delivery_date=None,
     ) -> Order:
         """Build and persist the order row (no commit — caller commits so that
@@ -187,13 +189,28 @@ class OrderRepository:
         self.db.refresh(db_order)
         return db_order
 
-    def add_order_item(self, order_id: str, product_id: str, product_name: str, quantity: int, price: Decimal):
+    def add_order_item(
+        self,
+        order_id: str,
+        product_id: str,
+        product_name: str,
+        quantity: int,
+        price: Decimal,
+        variant_id: str | None = None,
+        variant_name: str | None = None,
+        variant_sku: str | None = None,
+        variant_attributes: str | None = None,
+    ):
         item = OrderItem(
             order_id=order_id,
             product_id=product_id,
             product_name=product_name,
             quantity=quantity,
             price=price,
+            variant_id=variant_id,
+            variant_name=variant_name,
+            variant_sku=variant_sku,
+            variant_attributes=variant_attributes,
         )
         self.db.add(item)
         self.db.flush()
@@ -218,19 +235,19 @@ class OrderRepository:
     def set_delivered_at(self, order: Order, when) -> None:
         order.delivered_at = when
 
-    def set_cancellation(self, order: Order, when, reason: Optional[str]) -> None:
+    def set_cancellation(self, order: Order, when, reason: str | None) -> None:
         order.cancelled_at = when
         order.cancellation_reason = reason
 
     def add_status_history(
         self,
         order_id: str,
-        from_status: Optional[str],
+        from_status: str | None,
         to_status: str,
-        changed_by: Optional[str] = None,
-        note: Optional[str] = None,
-        location: Optional[str] = None,
-        description: Optional[str] = None,
+        changed_by: str | None = None,
+        note: str | None = None,
+        location: str | None = None,
+        description: str | None = None,
     ) -> OrderStatusHistory:
         """Append an order status history row (no commit — caller commits)."""
         row = OrderStatusHistory(

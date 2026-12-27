@@ -25,7 +25,8 @@ class UserRepository:
         self.db = db
 
     def get_by_email(self, email: str) -> User | None:
-        return self.db.query(User).filter(User.email == email).first()
+        normalized = (email or "").strip().lower()
+        return self.db.query(User).filter(func.lower(User.email) == normalized).first()
 
     def get_by_id(self, id: str) -> User | None:
         return self.db.query(User).filter(User.id == id).first()
@@ -125,6 +126,7 @@ class UserRepository:
         return (
             self.db.query(SellerApplication)
             .filter(SellerApplication.user_id == user_id)
+            .order_by(SellerApplication.created_at.desc())
             .first()
         )
 
@@ -143,6 +145,8 @@ class UserRepository:
         contact_email: str,
         contact_phone: Optional[str],
         address: Optional[str],
+        tax_identifier: Optional[str] = None,
+        document_url: Optional[str] = None,
     ) -> SellerApplication:
         app = SellerApplication(
             user_id=user_id,
@@ -151,6 +155,8 @@ class UserRepository:
             contact_email=contact_email,
             contact_phone=contact_phone,
             address=address,
+            tax_identifier=tax_identifier,
+            document_url=document_url,
             status="pending",
         )
         self.db.add(app)
@@ -213,14 +219,16 @@ class UserRepository:
                 raise
         return role
 
-    def create(self, user_in: UserCreate) -> User:
-        role_name = user_in.role or "customer"
+    def create(self, user_in: UserCreate, *, force_role: str = "customer") -> User:
+        # Public registration always creates active customer accounts.
+        # Privileged roles can only be assigned through controlled internal workflows.
+        role_name = force_role if force_role in ("customer", "seller", "admin") else "customer"
         role = self._get_or_create_role(role_name)
 
         hashed_password = get_password_hash(user_in.password)
         db_user = User(
-            full_name=user_in.full_name,
-            email=user_in.email,
+            full_name=user_in.full_name.strip(),
+            email=user_in.email.strip().lower(),
             hashed_password=hashed_password,
             role=role_name,
             status="active",
@@ -235,8 +243,13 @@ class UserRepository:
 
     def update(self, db_user: User, user_in: UserUpdate) -> User:
         update_data = user_in.model_dump(exclude_unset=True)
+        # Strict allow-list prevents mass assignment of role/status/is_active.
+        allowed_fields = {"full_name", "email", "phone"}
         for field, value in update_data.items():
-            setattr(db_user, field, value)
+            if field in allowed_fields:
+                if field == "email" and isinstance(value, str):
+                    value = value.strip().lower()
+                setattr(db_user, field, value)
         self.db.commit()
         self.db.refresh(db_user)
         return db_user

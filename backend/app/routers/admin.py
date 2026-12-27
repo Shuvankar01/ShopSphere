@@ -293,6 +293,36 @@ def list_seller_applications(
     return admin_service.list_seller_applications(current_user, status=status, skip=skip, limit=limit)
 
 
+@router.get("/seller-applications/{app_id}", response_model=SellerApplicationResponse, dependencies=[Depends(require_admin)])
+def get_seller_application_detail(
+    app_id: str,
+    current_user: User = Depends(get_current_active_user),
+    admin_service: AdminService = Depends(get_admin_service),
+):
+    """Admin detail view for a seller application."""
+    return admin_service.get_seller_application(current_user, app_id)
+
+
+@router.get("/seller-applications/{app_id}/document", dependencies=[Depends(require_admin)])
+def get_seller_application_document(
+    app_id: str,
+    current_user: User = Depends(get_current_active_user),
+    db: Session = Depends(get_db),
+):
+    """Admin retrieval of private KYC verification document."""
+    from fastapi.responses import FileResponse
+    from app.services.seller_application_service import SellerApplicationService
+    path, media_type = SellerApplicationService(UserRepository(db)).get_document_path(app_id, current_user)
+    return FileResponse(
+        path=path,
+        media_type=media_type,
+        headers={
+            "Cache-Control": "private, no-store",
+            "X-Content-Type-Options": "nosniff",
+        },
+    )
+
+
 @router.post("/seller-applications/{app_id}/review", response_model=SellerApplicationResponse, dependencies=[Depends(require_admin)])
 def review_seller_application(
     app_id: str,

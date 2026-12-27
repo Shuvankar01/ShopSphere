@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 from decimal import Decimal
-from typing import List
 
 from app.core.exceptions import (
     BadRequestException,
@@ -16,21 +15,22 @@ from app.repositories.product_repo import ProductRepository
 from app.schemas.cart import CartResponse
 
 
-def cart_coupon_lines(cart) -> List[CouponLine]:
+def cart_coupon_lines(cart) -> list[CouponLine]:
     """Project cart items into CouponLine objects for restriction checks."""
     lines = []
     for item in cart.items:
         product = item.product
         if not product:
             continue
-        # `product.price` is the selling price in INR. Legacy `discount_price`
-        # rows are migrated to price + mrp, so there is no second price to pick.
-        price = product.price
+        # Use variant price_override if present, else product.price
+        price = Decimal(str(product.price))
+        if item.variant and item.variant.price_override is not None:
+            price = Decimal(str(item.variant.price_override))
         lines.append(
             CouponLine(
                 id=product.id,
                 category_id=product.category_id,
-                price=Decimal(str(price)),
+                price=price,
                 discount_price=None,
                 quantity=item.quantity,
                 is_active=bool(product.is_active),
@@ -52,7 +52,7 @@ class CartService:
         self.inventory_repo = inventory_repo
         self.coupon_repo = coupon_repo
 
-    def _coupon_lines(self, cart) -> List[CouponLine]:
+    def _coupon_lines(self, cart) -> list[CouponLine]:
         return cart_coupon_lines(cart)
 
     def _build_response(self, cart) -> CartResponse:
@@ -90,7 +90,30 @@ class CartService:
         cart = self.cart_repo.get_cart_by_user(current_user.id)
         return self._build_response(cart)
 
-    def add_item(self, product_id: str, quantity: int, current_user: User) -> CartResponse:
+    def _validate_variant(self, product, variant_id: str | None):
+        """Validate variant if provided or required, and return (variant, unit_price, available_stock)."""
+        active_variants = [v for v in product.variants if v.is_active]
+        if active_variants and not variant_id:
+            raise BadRequestException("Please select an option before adding to cart")
+
+        if variant_id:
+            matching = [v for v in product.variants if v.id == variant_id]
+            if not matching:
+                raise BadRequestException(f"Variant '{variant_id}' does not belong to product '{product.id}'")
+            variant = matching[0]
+            if not variant.is_active:
+                raise BadRequestException(f"Variant '{variant.name}' is no longer active")
+            unit_price = Decimal(str(variant.price_override)) if variant.price_override is not None else Decimal(str(product.price))
+            available_stock = variant.stock
+            return variant, unit_price, available_stock
+
+        # Non-variant product stock
+        inv = self.inventory_repo.get_by_product(product.id)
+        available_stock = inv.available_stock if inv else product.stock
+        unit_price = Decimal(str(product.price))
+        return None, unit_price, available_stock
+
+    def add_item(self, product_id: str, quantity: int, current_user: User, variant_id: str | None = None) -> CartResponse:
         if quantity <= 0:
             raise BadRequestException("Quantity must be greater than 0")
 
@@ -100,11 +123,10 @@ class CartService:
         if not product.is_active:
             raise BadRequestException("Product is not available")
 
-        # Stock validation
-        inv = self.inventory_repo.get_by_product(product_id)
-        available = inv.available_stock if inv else product.stock
-        cart = self.cart_repo.get_cart_by_user(current_user.id)
-        existing = self.cart_repo.get_cart_item(cart.id, product_id)
+        variant, unit_price, available = self._validate_variant(product, variant_id)
+
+        cart = self.cart_repo.get_cart_by_user(current_user.id, for_update=True)
+        existing = self.cart_repo.get_cart_item(cart.id, product_id, variant_id)
         already_in_cart = existing.quantity if existing else 0
         if available < already_in_cart + quantity:
             raise BadRequestException(
@@ -114,12 +136,19 @@ class CartService:
         if existing:
             self.cart_repo.update_item_quantity(existing, existing.quantity + quantity)
         else:
-            self.cart_repo.add_item(cart.id, product, quantity)
+            self.cart_repo.add_item(
+                cart.id,
+                product,
+                quantity,
+                variant_id=variant.id if variant else None,
+                variant_name=variant.name if variant else None,
+                unit_price=unit_price,
+            )
 
         self._refresh_discount(cart)
         return self._build_response(cart)
 
-    def buy_now(self, product_id: str, quantity: int, current_user: User) -> CartResponse:
+    def buy_now(self, product_id: str, quantity: int, current_user: User, variant_id: str | None = None) -> CartResponse:
         """Set the selected product's cart line to exactly `quantity`.
 
         This is the Buy Now contract: it never creates a duplicate line and it
@@ -134,24 +163,31 @@ class CartService:
         if not product.is_active:
             raise BadRequestException("Product is not available")
 
-        inv = self.inventory_repo.get_by_product(product_id)
-        available = inv.available_stock if inv else product.stock
+        variant, unit_price, available = self._validate_variant(product, variant_id)
+
         if available < quantity:
             raise BadRequestException(f"Insufficient stock. Available: {max(0, available)}")
 
-        cart = self.cart_repo.get_cart_by_user(current_user.id)
-        existing = self.cart_repo.get_cart_item(cart.id, product_id)
+        cart = self.cart_repo.get_cart_by_user(current_user.id, for_update=True)
+        existing = self.cart_repo.get_cart_item(cart.id, product_id, variant_id)
         if existing:
             self.cart_repo.update_item_quantity(existing, quantity)
         else:
-            self.cart_repo.add_item(cart.id, product, quantity)
+            self.cart_repo.add_item(
+                cart.id,
+                product,
+                quantity,
+                variant_id=variant.id if variant else None,
+                variant_name=variant.name if variant else None,
+                unit_price=unit_price,
+            )
 
         self._refresh_discount(cart)
         return self._build_response(cart)
 
-    def update_item(self, product_id: str, quantity: int, current_user: User) -> CartResponse:
+    def update_item(self, product_id: str, quantity: int, current_user: User, variant_id: str | None = None) -> CartResponse:
         cart = self.cart_repo.get_cart_by_user(current_user.id)
-        item = self.cart_repo.get_cart_item(cart.id, product_id)
+        item = self.cart_repo.get_cart_item(cart.id, product_id, variant_id)
 
         if not item:
             raise NotFoundException("Product not in cart")
@@ -163,8 +199,7 @@ class CartService:
 
         # Stock validation
         product = self.product_repo.get_product(product_id)
-        inv = self.inventory_repo.get_by_product(product_id)
-        available = inv.available_stock if inv else (product.stock if product else 0)
+        _, _, available = self._validate_variant(product, variant_id)
         if available < quantity:
             raise BadRequestException(f"Insufficient stock. Available: {available}")
 
@@ -172,9 +207,9 @@ class CartService:
         self._refresh_discount(cart)
         return self._build_response(cart)
 
-    def remove_item(self, product_id: str, current_user: User) -> CartResponse:
+    def remove_item(self, product_id: str, current_user: User, variant_id: str | None = None) -> CartResponse:
         cart = self.cart_repo.get_cart_by_user(current_user.id)
-        item = self.cart_repo.get_cart_item(cart.id, product_id)
+        item = self.cart_repo.get_cart_item(cart.id, product_id, variant_id)
         if item:
             self.cart_repo.remove_item(item)
         self._refresh_discount(cart)

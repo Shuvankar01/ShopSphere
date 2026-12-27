@@ -519,8 +519,10 @@ class AnalyticsRepository:
             or 0
         )
 
+        item_subtotal = OrderItem.price * OrderItem.quantity
+
         revenue = as_decimal(
-            self.db.query(func.coalesce(func.sum(revenue), 0))
+            self.db.query(func.coalesce(func.sum(item_subtotal), 0))
             .select_from(OrderItem)
             .join(Order, Order.id == OrderItem.order_id)
             .join(Product, Product.id == OrderItem.product_id)
@@ -532,7 +534,7 @@ class AnalyticsRepository:
         )
 
         completed_revenue = as_decimal(
-            self.db.query(func.coalesce(func.sum(subtotal - Order.discount_amount), 0))
+            self.db.query(func.coalesce(func.sum(item_subtotal), 0))
             .select_from(OrderItem)
             .join(Order, Order.id == OrderItem.order_id)
             .join(Product, Product.id == OrderItem.product_id)
@@ -545,7 +547,9 @@ class AnalyticsRepository:
 
         refunds_on_completed = as_decimal(
             self.db.query(func.coalesce(func.sum(Refund.amount), 0))
+            .select_from(Refund)
             .join(Order, Order.id == Refund.order_id)
+            .join(OrderItem, OrderItem.order_id == Order.id)
             .join(Product, Product.id == OrderItem.product_id)
             .filter(Product.seller_id == seller_id)
             .filter(Refund.status == "completed")

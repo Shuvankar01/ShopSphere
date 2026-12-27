@@ -4,7 +4,7 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import List, Optional, Tuple
 
-from sqlalchemy import asc, case, desc, func, or_
+from sqlalchemy import and_, asc, case, desc, exists, func, or_
 from sqlalchemy.orm import Session, joinedload, selectinload
 
 from app.models.product import (
@@ -16,6 +16,10 @@ from app.models.product import (
     ProductVariant,
     Review,
     ReviewImage,
+    ReviewVote,
+    ReviewReport,
+    ProductQuestion,
+    ProductAnswer,
     SellerApplication,
 )
 from app.models.user import User
@@ -63,19 +67,49 @@ class ProductRepository:
             .first()
         )
 
-    def get_category_descendant_ids(self, category_id: str) -> List[str]:
+    def get_category_by_id_or_slug(self, ref: str) -> Optional[Category]:
+        """Resolve a category by primary key ID or case-insensitive slug."""
+        normalized = ref.strip()
+        if not normalized:
+            return None
+        return (
+            self.db.query(Category)
+            .filter(
+                or_(
+                    Category.id == normalized,
+                    func.lower(Category.slug) == normalized.lower(),
+                )
+            )
+            .first()
+        )
+
+    def get_category_descendant_ids(self, category_id_or_slug: str) -> List[str]:
         """All ids in the category's subtree (the category itself first), for
-        hierarchical filtering."""
-        ids: List[str] = [category_id]
-        frontier = [category_id]
+        hierarchical filtering. Accepts either category ID or slug.
+
+        Uses a visited set to stay cycle-safe and returns [] when no matching
+        category exists so callers never match unintended records.
+        """
+        root = self.get_category_by_id_or_slug(category_id_or_slug)
+        if not root:
+            return []
+        ids: List[str] = [root.id]
+        seen = {root.id}
+        frontier = [root.id]
         while frontier:
             nxt = (
                 self.db.query(Category.id)
                 .filter(Category.parent_id.in_(frontier))
                 .all()
             )
-            frontier = [row[0] for row in nxt]
-            ids.extend(frontier)
+            next_frontier: List[str] = []
+            for row in nxt:
+                cid = row[0]
+                if cid not in seen:
+                    seen.add(cid)
+                    ids.append(cid)
+                    next_frontier.append(cid)
+            frontier = next_frontier
         return ids
 
     def create_category(self, data: CategoryCreate) -> Category:
@@ -180,6 +214,7 @@ class ProductRepository:
             .options(
                 joinedload(Product.category),
                 joinedload(Product.brand),
+                joinedload(Product.seller),
                 joinedload(Product.images),
                 joinedload(Product.variants),
             )
@@ -189,6 +224,23 @@ class ProductRepository:
 
     def get_total_count(self) -> int:
         return self.db.query(Product).count()
+
+    @staticmethod
+    def _has_valid_image_clause():
+        """SQL predicate ensuring a product has at least one non-empty, non-whitespace image URL."""
+        ws_chars = " \t\r\n"
+        has_pi = exists().where(
+            and_(
+                ProductImage.product_id == Product.id,
+                ProductImage.url.isnot(None),
+                func.length(func.btrim(ProductImage.url, ws_chars)) > 0,
+            )
+        )
+        has_main = and_(
+            Product.image_url.isnot(None),
+            func.length(func.btrim(Product.image_url, ws_chars)) > 0,
+        )
+        return or_(has_main, has_pi)
 
     def list_products(
         self,
@@ -200,6 +252,7 @@ class ProductRepository:
         min_rating: Optional[float] = None,
         in_stock: Optional[bool] = None,
         has_discount: Optional[bool] = None,
+        has_image: Optional[bool] = None,
         sort: str = "newest",
         skip: int = 0,
         limit: int = 24,
@@ -211,6 +264,7 @@ class ProductRepository:
             .options(
                 joinedload(Product.category),
                 joinedload(Product.brand),
+                joinedload(Product.seller),
                 selectinload(Product.images),
                 selectinload(Product.variants),
             )
@@ -251,21 +305,28 @@ class ProductRepository:
             query = query.filter(
                 or_(Product.mrp != None, Product.discount_price != None)
             )
+        if has_image is True:
+            query = query.filter(self._has_valid_image_clause())
         if seller_id:
             query = query.filter(Product.seller_id == seller_id)
 
         total = query.count()
 
         if sort == "newest":
-            query = query.order_by(desc(Product.created_at))
+            query = query.order_by(desc(Product.created_at), desc(Product.id))
         elif sort == "price_asc":
-            query = query.order_by(asc(Product.price))
+            query = query.order_by(asc(Product.price), desc(Product.id))
         elif sort == "price_desc":
-            query = query.order_by(desc(Product.price))
+            query = query.order_by(desc(Product.price), desc(Product.id))
         elif sort == "rating":
-            query = query.order_by(desc(Product.rating).nullslast())
+            query = query.order_by(desc(Product.rating).nullslast(), desc(Product.id))
         elif sort == "popularity":
-            query = query.order_by(desc(Product.review_count), desc(Product.created_at))
+            query = query.order_by(desc(Product.review_count), desc(Product.created_at), desc(Product.id))
+        elif sort == "discount":
+            query = query.order_by(desc(Product.discount_percentage).nullslast(), desc(Product.id))
+        else:
+            # Deterministic default fallback for unknown/arbitrary sort keys
+            query = query.order_by(desc(Product.created_at), desc(Product.id))
 
         products = query.offset(skip).limit(limit).all()
         return products, total
@@ -301,17 +362,47 @@ class ProductRepository:
         )
         return [r[0] for r in results]
 
-    def get_related_products(self, product: Product, limit: int = 8) -> List[Product]:
-        """Active products in the same category, same-brand items first."""
-        return (
-            self.db.query(Product)
-            .options(joinedload(Product.category), joinedload(Product.brand))
-            .filter(
-                Product.is_active == True,
-                Product.id != product.id,
-                Product.category_id == product.category_id,
+    def get_related_products(
+        self, product: Product, limit: int = 8, has_image: Optional[bool] = None
+    ) -> List[Product]:
+        """Active products prioritizing same subcategory first, then sibling
+        categories in the same parent department, same brand first."""
+        cat_ids: List[str] = [product.category_id]
+        parent_id = getattr(product.category, "parent_id", None)
+        if parent_id:
+            siblings = (
+                self.db.query(Category.id)
+                .filter(Category.parent_id == parent_id, Category.is_active == True)  # noqa: E712
+                .all()
             )
-            .order_by(
+            for row in siblings:
+                if row[0] not in cat_ids:
+                    cat_ids.append(row[0])
+            if parent_id not in cat_ids:
+                cat_ids.append(parent_id)
+
+        query = (
+            self.db.query(Product)
+            .options(
+                joinedload(Product.category),
+                joinedload(Product.brand),
+                joinedload(Product.seller),
+                selectinload(Product.images),
+            )
+            .join(User, User.id == Product.seller_id)
+            .filter(
+                Product.is_active == True,  # noqa: E712
+                User.status == "active",
+                Product.id != product.id,
+                Product.category_id.in_(cat_ids),
+            )
+        )
+        if has_image is True:
+            query = query.filter(self._has_valid_image_clause())
+
+        return (
+            query.order_by(
+                case((Product.category_id == product.category_id, 0), else_=1),
                 case((Product.brand_id == product.brand_id, 0), else_=1),
                 desc(Product.review_count),
                 desc(Product.created_at),
@@ -530,3 +621,103 @@ class ProductRepository:
             product.review_count = 0
             product.rating = None
         self.db.commit()
+
+    # ------------------------------------------------------------------
+    # Helpful votes & reports on reviews
+    # ------------------------------------------------------------------
+
+    def get_review_vote(self, review_id: str, user_id: str) -> Optional[ReviewVote]:
+        return (
+            self.db.query(ReviewVote)
+            .filter(ReviewVote.review_id == review_id, ReviewVote.user_id == user_id)
+            .first()
+        )
+
+    def add_review_vote(self, review: Review, user_id: str) -> ReviewVote:
+        vote = ReviewVote(review_id=review.id, user_id=user_id)
+        self.db.add(vote)
+        review.helpful_count = (review.helpful_count or 0) + 1
+        self.db.commit()
+        return vote
+
+    def get_review_report(self, review_id: str, user_id: str) -> Optional[ReviewReport]:
+        return (
+            self.db.query(ReviewReport)
+            .filter(ReviewReport.review_id == review_id, ReviewReport.user_id == user_id)
+            .first()
+        )
+
+    def create_review_report(
+        self, review_id: str, user_id: str, reason: str, details: Optional[str] = None
+    ) -> ReviewReport:
+        report = ReviewReport(
+            review_id=review_id,
+            user_id=user_id,
+            reason=reason,
+            details=details,
+            status="pending",
+        )
+        self.db.add(report)
+        self.db.commit()
+        self.db.refresh(report)
+        return report
+
+    def add_seller_response(self, review: Review, response: str) -> Review:
+        review.seller_response = response
+        review.seller_response_at = func.now()
+        self.db.commit()
+        self.db.refresh(review)
+        return review
+
+    # ------------------------------------------------------------------
+    # Product Q&A
+    # ------------------------------------------------------------------
+
+    def get_product_questions(self, product_id: str) -> List[ProductQuestion]:
+        return (
+            self.db.query(ProductQuestion)
+            .options(selectinload(ProductQuestion.answers))
+            .filter(
+                ProductQuestion.product_id == product_id,
+                ProductQuestion.status == "approved",
+            )
+            .order_by(desc(ProductQuestion.created_at))
+            .all()
+        )
+
+    def get_question(self, question_id: str) -> Optional[ProductQuestion]:
+        return (
+            self.db.query(ProductQuestion)
+            .options(selectinload(ProductQuestion.answers))
+            .filter(ProductQuestion.id == question_id)
+            .first()
+        )
+
+    def create_question(self, product_id: str, user_id: str, user_name: str, question: str) -> ProductQuestion:
+        q = ProductQuestion(
+            product_id=product_id,
+            user_id=user_id,
+            user_name=user_name,
+            question=question,
+            status="approved",
+        )
+        self.db.add(q)
+        self.db.commit()
+        self.db.refresh(q)
+        return q
+
+    def create_answer(
+        self, question: ProductQuestion, user_id: str, user_name: str, user_role: str, answer: str
+    ) -> ProductAnswer:
+        ans = ProductAnswer(
+            question_id=question.id,
+            user_id=user_id,
+            user_name=user_name,
+            user_role=user_role,
+            answer=answer,
+            status="approved",
+        )
+        self.db.add(ans)
+        self.db.commit()
+        self.db.refresh(ans)
+        return ans

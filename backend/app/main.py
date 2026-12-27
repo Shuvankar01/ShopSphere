@@ -19,6 +19,7 @@ from app.middleware.security_headers import SecurityHeadersMiddleware
 # Import ALL models so SQLAlchemy registers them with Base.metadata
 from app.models import (  # noqa: F401
     Address,
+    SellerPickupAddress,
     AuditLog,
     Banner,
     Brand,
@@ -45,6 +46,12 @@ from app.models import (  # noqa: F401
     ReturnItem,
     Review,
     ReviewImage,
+    ReviewVote,
+    ReviewReport,
+    ProductQuestion,
+    ProductAnswer,
+    SupportTicket,
+    TicketMessage,
     Role,
     User,
     UserRole,
@@ -76,11 +83,16 @@ from app.routers import (
     wishlist,
     ai,
     recommendations,
+    tickets,
 )
+
+_is_production = settings.ENVIRONMENT.lower() == "production"
 
 app = FastAPI(
     title=settings.PROJECT_NAME,
-    openapi_url=f"{settings.API_V1_STR}/openapi.json",
+    docs_url=None if _is_production else "/docs",
+    redoc_url=None if _is_production else "/redoc",
+    openapi_url=None if _is_production else f"{settings.API_V1_STR}/openapi.json",
 )
 
 # NOTE: Tables are created by Alembic migrations.
@@ -130,6 +142,7 @@ app.include_router(admin.router, prefix=settings.API_V1_STR)
 app.include_router(inventory.router, prefix=settings.API_V1_STR)
 app.include_router(wishlist.router, prefix=settings.API_V1_STR)
 app.include_router(coupons.router, prefix=settings.API_V1_STR)
+app.include_router(tickets.router, prefix=settings.API_V1_STR)
 
 # Local (development) image storage: files uploaded for product images are
 # served from settings.UPLOAD_DIR. Metadata lives in PostgreSQL.
@@ -139,6 +152,8 @@ app.mount("/uploads", StaticFiles(directory=settings.UPLOAD_DIR), name="uploads"
 
 @app.get("/", tags=["Root"])
 def root():
+    if settings.ENVIRONMENT.lower() == "production":
+        return {"message": "Welcome to ShopSphere API"}
     return {
         "message": "Welcome to ShopSphere API",
         "docs": "/docs",
@@ -151,6 +166,8 @@ def root():
 def health(db: Session = Depends(get_db)):
     """Liveness/readiness probe — also verifies database connectivity."""
     db.execute(text("SELECT 1"))
+    if settings.ENVIRONMENT.lower() == "production":
+        return {"status": "ok", "database": "ok"}
     return {
         "status": "ok",
         "database": "ok",

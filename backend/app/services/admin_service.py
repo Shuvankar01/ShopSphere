@@ -317,10 +317,23 @@ class AdminService:
         apps, total = self.user_repo.list_seller_applications(
             status=status, skip=skip, limit=limit
         )
-        items = [SellerApplicationListItem.model_validate(a) for a in apps]
+        from app.services.seller_application_service import build_application_list_item
+        items = [build_application_list_item(a) for a in apps]
         return PaginatedSellerApplications(
             items=items, total=total, page=skip // limit + 1, limit=limit
         )
+
+    def get_seller_application(
+        self,
+        current_user: User,
+        app_id: str,
+    ) -> SellerApplicationResponse:
+        self._check_admin(current_user)
+        app = self.user_repo.get_seller_application_by_id(app_id)
+        if not app:
+            raise NotFoundException("Seller application not found")
+        from app.services.seller_application_service import build_application_response
+        return build_application_response(app, current_user)
 
     def review_seller_application(
         self,
@@ -350,11 +363,22 @@ class AdminService:
                 if user.status != "active":
                     self.user_repo.set_user_status(user, "active", None, current_user.id)
 
+        # Record audit log (never log PAN, GSTIN, or document contents).
+        from app.repositories.audit_repo import AuditLogRepository
+        from app.services.audit_service import AuditService
+        audit_repo = AuditLogRepository(self.user_repo.db)
+        AuditService(audit_repo).create(
+            actor=current_user,
+            action=f"seller_application.{new_status}",
+            entity="seller_application",
+            entity_id=app.id,
+            details=f"Seller application for '{app.store_name}' {new_status}."
+            + (f" Reason: {admin_reason}" if admin_reason else ""),
+        )
+
         # Notify the applicant.
         from app.repositories.notification_repo import NotificationRepository
-        from app.services.notification_service import NotificationService
         notif_repo = NotificationRepository(self.user_repo.db)
-        notif_svc = NotificationService(notif_repo)
         notif_repo.create(
             user_id=app.user_id,
             title=f"Seller application {new_status}",
@@ -364,7 +388,8 @@ class AdminService:
         )
         notif_repo.db.commit()
 
-        return SellerApplicationResponse.model_validate(updated)
+        from app.services.seller_application_service import build_application_response
+        return build_application_response(updated, current_user)
 
     # ------------------------------------------------------------------
     # Products

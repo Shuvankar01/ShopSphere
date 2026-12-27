@@ -348,7 +348,7 @@ class AnalyticsService:
             # Filter to this seller's products only
             if any(
                 p.id == pid
-                for p in self.db.query(Product.id)
+                for p in self.repo.db.query(Product.id)
                 .filter(Product.seller_id == seller_id)
                 .all()
             )

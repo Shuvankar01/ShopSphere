@@ -1,4 +1,6 @@
 from datetime import UTC, datetime
+from sqlalchemy.exc import IntegrityError
+
 from app.core.exceptions import (
     BadRequestException,
     ConflictException,
@@ -11,8 +13,20 @@ from app.core.security import (
     verify_password,
 )
 from app.repositories.user_repo import UserRepository
-from app.schemas.user import AuthResponse, Token, UserCreate
+from app.schemas.user import AuthResponse, Token, UserCreate, UserResponse
 from app.models.user import User
+
+
+def build_user_response(user: User, user_repo: UserRepository) -> UserResponse:
+    """Build UserResponse enriched with caller's seller application status (no KYC secrets)."""
+    resp = UserResponse.model_validate(user)
+    app = user_repo.get_seller_application(user.id)
+    if app is not None:
+        resp.seller_application_id = app.id
+        resp.seller_application_status = app.status
+        resp.seller_application_store_name = app.store_name
+        resp.seller_application_reason = app.admin_reason if app.status == "rejected" else None
+    return resp
 
 
 class AuthService:
@@ -56,11 +70,18 @@ class AuthService:
             raise UnauthorizedException(detail=detail)
 
     def register(self, user_in: UserCreate) -> AuthResponse:
-        existing = self.user_repo.get_by_email(user_in.email)
+        normalized_email = user_in.email.strip().lower()
+        existing = self.user_repo.get_by_email(normalized_email)
         if existing:
             raise ConflictException("User with this email already exists")
 
-        user = self.user_repo.create(user_in)
+        try:
+            # Always force customer role on public registration regardless of payload.
+            user = self.user_repo.create(user_in, force_role="customer")
+        except IntegrityError:
+            self.user_repo.db.rollback()
+            raise ConflictException("User with this email already exists") from None
+
         access_token = create_access_token(subject=user.id)
         refresh_token = create_refresh_token(subject=user.id)
 
@@ -68,11 +89,11 @@ class AuthService:
             access_token=access_token,
             refresh_token=refresh_token,
             token_type="bearer",
-            user=user
+            user=build_user_response(user, self.user_repo),
         )
 
     def login(self, email: str, password: str) -> AuthResponse:
-        user = self.user_repo.get_by_email(email)
+        user = self.user_repo.get_by_email(email.strip().lower())
         if not user or not verify_password(password, user.hashed_password):
             raise UnauthorizedException("Incorrect email or password")
         self._check_account_blocked(user)
@@ -84,7 +105,7 @@ class AuthService:
             access_token=access_token,
             refresh_token=refresh_token,
             token_type="bearer",
-            user=user
+            user=build_user_response(user, self.user_repo),
         )
 
     def refresh(self, user_id: str) -> Token:
