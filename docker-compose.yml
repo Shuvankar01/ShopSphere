@@ -52,11 +52,14 @@ services:
       - ACCESS_TOKEN_EXPIRE_MINUTES=${ACCESS_TOKEN_EXPIRE_MINUTES:-60}
       - BACKEND_CORS_ORIGINS=${BACKEND_CORS_ORIGINS:-http://localhost:3000,http://localhost:5173}
       - ENVIRONMENT=${ENVIRONMENT:-development}
+      - REQUIRE_MAIN_IMAGE_FOR_PUBLIC=${REQUIRE_MAIN_IMAGE_FOR_PUBLIC:-true}
+      - PUBLIC_IMAGES_DIR=/app/public_images
     ports:
       - "8000:8000"
     volumes:
       - uploads_data:/app/uploads
       - private_uploads_data:/app/private_uploads
+      - ./frontend/public/images:/app/public_images:ro
     networks:
       - shopsphere-network
     healthcheck:
@@ -86,6 +89,18 @@ services:
       - HOST=0.0.0.0
     ports:
       - "3000:3000"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3000/').then((r)=>process.exit(r.status<500?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
     networks:
       - shopsphere-network
 

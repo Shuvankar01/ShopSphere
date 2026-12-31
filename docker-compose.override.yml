@@ -15,10 +15,8 @@ services:
       context: ./frontend
       dockerfile: Dockerfile
       target: dev
-    # In development mode, Vite dev server provides instantaneous HMR on port 5173
-    command: ["npm", "run", "dev", "--", "--host", "0.0.0.0", "--port", "5173"]
-    ports:
-      - "5173:5173"
+    # Serve Vite dev server with HMR on container port 3000 (single browser port http://localhost:3000)
+    command: ["npm", "run", "dev", "--", "--host", "0.0.0.0", "--port", "3000", "--strictPort"]
     volumes:
       - ./frontend:/app
       # Anonymous volume so host bind-mount does not overwrite installed node_modules
