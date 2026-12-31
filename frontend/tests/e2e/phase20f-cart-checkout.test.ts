@@ -385,8 +385,16 @@ test.describe("Phase 20F — Premium Cart, Checkout & Order Confirmation Experie
 
     // 1. Saved address change triggers quote refresh
     const quoteReqs: Array<Record<string, unknown>> = [];
-    let capturedOrderPayload: Record<string, unknown> | null = null;
-    let capturedOrderResp: Record<string, unknown> | null = null;
+    interface CapturedOrderPayload extends Record<string, unknown> {
+      quote_id?: unknown;
+    }
+    const captured: {
+      orderPayload: CapturedOrderPayload | null;
+      orderResp: Record<string, unknown> | null;
+    } = {
+      orderPayload: null,
+      orderResp: null,
+    };
 
     page.on("request", (req) => {
       if (req.url().includes("/api/orders/quote") && req.method() === "POST") {
@@ -398,7 +406,7 @@ test.describe("Phase 20F — Premium Cart, Checkout & Order Confirmation Experie
       }
       if (req.url().includes("/api/orders/create") && req.method() === "POST") {
         try {
-          capturedOrderPayload = JSON.parse(req.postData() || "{}");
+          captured.orderPayload = JSON.parse(req.postData() || "{}") as CapturedOrderPayload;
         } catch {
           // ignore
         }
@@ -407,7 +415,7 @@ test.describe("Phase 20F — Premium Cart, Checkout & Order Confirmation Experie
     page.on("response", async (resp) => {
       if (resp.url().includes("/api/orders/create") && resp.status() === 201) {
         try {
-          capturedOrderResp = await resp.json();
+          captured.orderResp = (await resp.json()) as Record<string, unknown>;
         } catch {
           // ignore
         }
@@ -453,9 +461,12 @@ test.describe("Phase 20F — Premium Cart, Checkout & Order Confirmation Experie
     await expect(page.getByText(/45 Residency Road/)).toBeVisible();
     await expect(page.getByText(/Floor 3, Suite 302/)).toBeVisible();
 
+    const capturedOrderPayload = captured.orderPayload;
+    const capturedOrderResp = captured.orderResp;
     expect(capturedOrderPayload).not.toBeNull();
     expect(capturedOrderResp).not.toBeNull();
-    const usedQuoteId = capturedOrderPayload?.quote_id as string;
+    const usedQuoteId = capturedOrderPayload?.quote_id;
+    expect(typeof usedQuoteId).toBe("string");
     expect(usedQuoteId).toBeTruthy();
 
     // 4. Replaying the exact same quote_id after order creation MUST fail with 400 'Cart is empty' and create NO duplicate order

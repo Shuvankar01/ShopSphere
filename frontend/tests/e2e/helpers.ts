@@ -141,6 +141,9 @@ export async function createTestProduct(page: Page, accessToken: string): Promis
   const catsResp = await page.request.get(`${API_BASE}/api/categories`);
   const cats: Array<{ id: string; name: string }> = await catsResp.json();
   const category = cats.find((c) => c.name === "Electronics");
+  if (!category) {
+    throw new Error("Required 'Electronics' category not found for E2E test product creation.");
+  }
 
   const resp = await page.request.post(`${API_BASE}/api/products`, {
     data: {
