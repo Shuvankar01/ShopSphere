@@ -202,18 +202,56 @@ def test_has_image_excludes_blank_urls_and_keeps_pagination_totals_consistent(cl
     assert {p_empty_id, p_ws_id, p_ws_gallery_id}.issubset(uids)
 
 
-def test_oxford_shirt_asset_exists_and_matches_product_title():
-    """Phase 20J.2: guard against E2E Oxford shirt referencing mismatched polo asset."""
+def test_product_svg_illustrations_removed_and_manifest_valid():
+    """Simplified 46-product real-photo migration: verify product SVGs removed, non-product assets preserved, and 46-product manifest valid."""
+    import json
     from pathlib import Path
 
     repo_root = Path(__file__).resolve().parents[2]
-    main_svg = repo_root / "frontend" / "public" / "images" / "products" / "fashion" / "shirt-oxford.svg"
-    alt_svg = repo_root / "frontend" / "public" / "images" / "products" / "fashion" / "shirt-oxford-alt.svg"
-    assert main_svg.is_file(), f"Missing asset: {main_svg}"
-    assert alt_svg.is_file(), f"Missing asset: {alt_svg}"
-    main_content = main_svg.read_text(encoding="utf-8")
-    assert "oxford" in main_content.lower()
-    assert "polo" not in main_content.lower()
+    prod_img_root = repo_root / "frontend" / "public" / "images" / "products"
+    remaining_svgs = list(prod_img_root.rglob("*.svg")) if prod_img_root.exists() else []
+    assert remaining_svgs == [], f"Unexpected product SVGs remain: {remaining_svgs[:5]}"
+
+    # Non-product SVG & category JPEGs must remain preserved
+    assert (repo_root / "frontend" / "public" / "favicon.svg").is_file()
+    cat_jpgs = list((repo_root / "frontend" / "public" / "images" / "categories").glob("*.jpg"))
+    assert len(cat_jpgs) == 9
+
+    # Machine-readable manifest v3.0 must cover all 46 planned leaf categories & match published verified products
+    manifest_path = repo_root / "docs" / "product-image-catalogue" / "product-image-manifest.json"
+    assert manifest_path.is_file()
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    products = manifest["products"]
+    assert manifest["summary"]["total_departments"] == 9
+    assert manifest["summary"]["total_active_leaf_categories"] == 46
+    assert manifest["summary"]["published_verified_products"] == 10
+    assert manifest["summary"]["hidden_mismatched_products"] == 11
+    assert manifest["summary"]["missing_photo_products"] == 25
+    assert manifest["summary"]["require_main_image_for_public"] is True
+    assert len(products) == 46
+
+    seen_skus = set()
+    seen_folders = set()
+    seen_cats = set()
+    for prod in products:
+        assert prod["sku"] not in seen_skus
+        seen_skus.add(prod["sku"])
+        assert prod["product_folder"] not in seen_folders
+        seen_folders.add(prod["product_folder"])
+        assert prod["category_slug"] not in seen_cats
+        seen_cats.add(prod["category_slug"])
+        slots = prod["image_slots"]
+        assert len(slots) == 4
+        assert sum(1 for s in slots if s["required"]) == 3
+        assert sum(1 for s in slots if not s["required"]) == 1
+        assert [s["filename"] for s in slots] == [
+            "01-main.webp",
+            "02-alternate.webp",
+            "03-detail.webp",
+            "04-lifestyle.webp",
+        ]
+        assert prod["image_search"]["primary"]
+        assert prod["image_search"]["secondary"]
 
 
 def test_backend_test_suite_uses_isolated_postgres_db(db):
