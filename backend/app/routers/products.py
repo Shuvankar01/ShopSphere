@@ -200,9 +200,10 @@ def get_related_products(
     id: str,
     limit: int = Query(8, ge=1, le=24),
     has_image: Optional[bool] = None,
+    current_user: Optional[User] = Depends(get_current_user_optional),
     svc: ProductService = Depends(get_product_service),
 ):
-    return svc.get_related_products(id, limit=limit, has_image=has_image)
+    return svc.get_related_products(id, limit=limit, has_image=has_image, current_user=current_user)
 
 
 @router.post("/products", response_model=ProductResponse, status_code=201)

@@ -26,11 +26,10 @@ test.describe("Public storefront", () => {
     }
   });
 
-  test("product detail page loads deterministically with matching image asset", async ({
+  test("product detail page renders truthful missing-image state when no photo is uploaded", async ({
     page,
     request,
   }) => {
-    // Ensure a deterministic active, image-backed fixture exists in the isolated E2E DB
     const loginRes = await request.post(`${API_BASE}/api/auth/login`, {
       data: { email: "admin@shopsphere.com", password: "admin123" },
     });
@@ -43,27 +42,28 @@ test.describe("Public storefront", () => {
     const clothing = cats.find((c) => c.name === "Clothing") ?? cats[0];
 
     const listRes = await request.get(
-      `${API_BASE}/api/products?q=Storefront+Oxford+Fixture&has_image=true&limit=5`,
+      `${API_BASE}/api/products?q=Storefront+Photo+Pending+Fixture&limit=5`,
     );
     expect(listRes.ok()).toBeTruthy();
     const existing = (
       (await listRes.json()) as {
-        items: Array<{ id: string; name: string; image_url?: string | null }>;
+        items: Array<{ id: string; name: string }>;
       }
-    ).items.find((i) => i.name === "Storefront Oxford Fixture");
+    ).items.find((i) => i.name === "Storefront Photo Pending Fixture");
 
     let fixtureId = existing?.id;
     if (!fixtureId) {
       const createRes = await request.post(`${API_BASE}/api/products`, {
         headers: { Authorization: `Bearer ${token}` },
         data: {
-          name: "Storefront Oxford Fixture",
-          description: "Deterministic active product fixture for storefront PDP verification.",
+          name: "Storefront Photo Pending Fixture",
+          description:
+            "Deterministic active product fixture verifying truthful missing-image PDP state.",
           price: "1499.00",
           mrp: "2499.00",
           stock: 15,
           category_id: clothing.id,
-          image_url: "/images/products/fashion/shirt-oxford.svg",
+          image_url: null,
         },
       });
       expect(createRes.ok()).toBeTruthy();
@@ -73,19 +73,12 @@ test.describe("Public storefront", () => {
 
     await page.goto(`/products/${fixtureId}`, { waitUntil: "networkidle" });
     await expect(
-      page.getByRole("heading", { level: 1, name: "Storefront Oxford Fixture" }),
+      page.getByRole("heading", { level: 1, name: "Storefront Photo Pending Fixture" }),
     ).toBeVisible({ timeout: 10000 });
     await expect(page.getByText(/₹1,499\.00/).first()).toBeVisible();
     await expect(page.getByRole("button", { name: /Add to cart/i }).first()).toBeVisible();
-
-    // Regression assertion: Oxford shirt fixture gallery must never reference polo-everyday.svg
-    const imgSrcs = await page.evaluate(() =>
-      Array.from(document.querySelectorAll('main img[alt*="Storefront Oxford Fixture"]')).map(
-        (img) => img.getAttribute("src") ?? "",
-      ),
-    );
-    expect(imgSrcs.some((s) => s.includes("shirt-oxford.svg"))).toBe(true);
-    expect(imgSrcs.some((s) => s.includes("polo-everyday.svg"))).toBe(false);
+    await expect(page.getByText("Image currently unavailable").first()).toBeVisible();
+    await expect(page.getByLabel("Planned gallery slots")).toBeVisible();
   });
 
   test("search filters products", async ({ page }: { page: Page }) => {

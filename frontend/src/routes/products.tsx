@@ -110,7 +110,7 @@ function ProductsPage() {
   const brands = useQuery({ queryKey: ["brands"], queryFn: () => brandsApi.list() });
   const products = useQuery({
     queryKey: ["products", search],
-    queryFn: () => productsApi.list({ ...search, has_image: true, limit: 24 }),
+    queryFn: () => productsApi.list({ ...search, limit: 24 }),
   });
 
   const update = (patch: Partial<Search>) =>
@@ -472,6 +472,14 @@ function ProductsPage() {
                   </div>
                 )}
               </>
+            ) : search.category && activeFilters.length === 1 ? (
+              <PremiumEmptyState
+                title={`No published products in ${selectedCategoryObj?.name ?? "this category"} yet`}
+                description="Products are published here once their authentic photographs are uploaded and verified. Explore our available catalog in the meantime."
+                actionLabel="Browse available products"
+                actionHref="/products"
+                icon={Filter}
+              />
             ) : (
               <PremiumEmptyState
                 title="No products found"

@@ -24,9 +24,15 @@ from sqlalchemy.orm import sessionmaker
 # NOTE: this must come BEFORE importing the FastAPI instance, otherwise the
 # `app` package shadows the `app` object from app.main.
 import app.models  # noqa: F401
+from app.core.config import settings
 from app.database.session import get_db
 from app.main import app
 from app.models.base import Base
+
+# Legacy unit tests create imageless draft fixtures directly; keep the production
+# default REQUIRE_MAIN_IMAGE_FOR_PUBLIC=True while testing photo-gating explicitly
+# in tests/test_uploaded_photo_visibility.py.
+settings.REQUIRE_MAIN_IMAGE_FOR_PUBLIC = False
 
 TEST_DATABASE_URL = os.getenv(
     "TEST_DATABASE_URL",

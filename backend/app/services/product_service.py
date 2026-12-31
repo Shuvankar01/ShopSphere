@@ -6,6 +6,7 @@ from typing import List, Optional
 
 from sqlalchemy.exc import IntegrityError
 
+from app.core.config import settings
 from app.core.exceptions import (
     BadRequestException,
     ConflictException,
@@ -45,6 +46,7 @@ from app.schemas.product import (
 )
 from app.services.image_service import ImageStorage
 from app.services.notification_service import NotificationService
+from app.utils.product_visibility import is_valid_main_image_url
 
 MAX_PRODUCT_IMAGES = 5
 MAX_REVIEW_IMAGES = 5
@@ -345,18 +347,31 @@ class ProductService:
             total_pages=(total + limit - 1) // limit if total > 0 else 0,
         )
 
+    @staticmethod
+    def _is_privileged_viewer(product, current_user: Optional[User]) -> bool:
+        return current_user is not None and (
+            product.seller_id == current_user.id or current_user.role == "admin"
+        )
+
+    @classmethod
+    def _ensure_publicly_visible(cls, product, current_user: Optional[User]) -> None:
+        if cls._is_privileged_viewer(product, current_user):
+            return
+        if not product.is_active:
+            raise NotFoundException("Product not found")
+        seller = getattr(product, "seller", None)
+        if seller is not None and getattr(seller, "status", "active") != "active":
+            raise NotFoundException("Product not found")
+        if settings.REQUIRE_MAIN_IMAGE_FOR_PUBLIC and not is_valid_main_image_url(
+            product.image_url, verify_file_on_disk=True
+        ):
+            raise NotFoundException("Product not found")
+
     def get_product(self, product_id: str, current_user: Optional[User] = None) -> ProductResponse:
         product = self.product_repo.get_product(product_id)
         if not product:
             raise NotFoundException("Product not found")
-        # Inactive products are hidden from the public catalog — only the
-        # owning seller (or an admin) may still fetch them.
-        if not product.is_active:
-            if current_user is None or (
-                product.seller_id != current_user.id
-                and current_user.role != "admin"
-            ):
-                raise NotFoundException("Product not found")
+        self._ensure_publicly_visible(product, current_user)
         return self._to_product_response(product)
 
     def create_product(self, data: ProductCreate, current_user: User) -> ProductResponse:
@@ -535,11 +550,7 @@ class ProductService:
         product = self.product_repo.get_product(product_id)
         if not product:
             raise NotFoundException("Product not found")
-        if not product.is_active:
-            if current_user is None or (
-                product.seller_id != current_user.id and current_user.role != "admin"
-            ):
-                raise NotFoundException("Product not found")
+        self._ensure_publicly_visible(product, current_user)
         return [
             ProductImageResponse.model_validate(image)
             for image in self.product_repo.get_images(product_id)
@@ -755,11 +766,16 @@ class ProductService:
     # ------------------------------------------------------------------
 
     def get_related_products(
-        self, product_id: str, limit: int = 8, has_image: Optional[bool] = None
+        self,
+        product_id: str,
+        limit: int = 8,
+        has_image: Optional[bool] = None,
+        current_user: Optional[User] = None,
     ) -> List[ProductResponse]:
         product = self.product_repo.get_product(product_id)
         if not product:
             raise NotFoundException("Product not found")
+        self._ensure_publicly_visible(product, current_user)
         related = self.product_repo.get_related_products(
             product, limit=limit, has_image=has_image
         )
@@ -774,6 +790,7 @@ class ProductService:
         product = self.product_repo.get_product(product_id)
         if not product:
             raise NotFoundException("Product not found")
+        self._ensure_publicly_visible(product, current_user)
         viewer_id = current_user.id if current_user else None
         reviews = self.product_repo.get_reviews(product_id, viewer_id=viewer_id)
         return [ReviewResponse.model_validate(r) for r in reviews]

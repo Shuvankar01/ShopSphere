@@ -41,6 +41,11 @@ class Settings(BaseSettings):
     # NEVER mount this directory with StaticFiles.
     PRIVATE_UPLOAD_DIR: Path = BACKEND_DIR / "private_uploads"
     MAX_IMAGE_SIZE_MB: int = 5
+    # Public storefront rule: only products with a valid uploaded main image
+    # are visible to anonymous/customer endpoints (admins & owning sellers keep full access).
+    REQUIRE_MAIN_IMAGE_FOR_PUBLIC: bool = True
+    # Optional override for frontend/public/images path (used inside Docker container)
+    PUBLIC_IMAGES_DIR: Optional[str] = None
 
     # Checkout pricing: simple, configurable demo tax (no external tax API) and
     # the currency stamped on every demo payment transaction.

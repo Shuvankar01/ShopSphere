@@ -178,11 +178,14 @@ export function ProductCard({ product, className, priority = false }: ProductCar
             />
           ) : (
             <div
-              className="flex h-full w-full flex-col items-center justify-center gap-2 p-4 text-center text-xs text-muted-foreground"
+              className="flex h-full w-full flex-col items-center justify-center gap-1.5 p-4 text-center text-xs text-muted-foreground"
               aria-label="Image currently unavailable"
             >
-              <Package className="h-7 w-7 opacity-40" aria-hidden="true" />
-              <span>Image currently unavailable</span>
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-dashed border-border/80 bg-background/70">
+                <Package className="h-5 w-5 opacity-45" aria-hidden="true" />
+              </div>
+              <span className="font-medium text-foreground/75">Image currently unavailable</span>
+              <span className="text-[10px] text-muted-foreground/80">Photo pending upload</span>
             </div>
           )}
 

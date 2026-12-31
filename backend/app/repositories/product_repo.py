@@ -7,6 +7,7 @@ from typing import List, Optional, Tuple
 from sqlalchemy import and_, asc, case, desc, exists, func, or_
 from sqlalchemy.orm import Session, joinedload, selectinload
 
+from app.core.config import settings
 from app.models.product import (
     Brand,
     CatalogRequest,
@@ -242,6 +243,26 @@ class ProductRepository:
         )
         return or_(has_main, has_pi)
 
+    @staticmethod
+    def _has_valid_main_image_sql():
+        """SQL predicate requiring a non-empty raster main image URL (`products.image_url`)."""
+        ws_chars = " \t\r\n"
+        lower_url = func.lower(func.btrim(Product.image_url, ws_chars))
+        return and_(
+            Product.image_url.isnot(None),
+            func.length(func.btrim(Product.image_url, ws_chars)) > 0,
+            or_(
+                lower_url.like("%.webp"),
+                lower_url.like("%.webp?%"),
+                lower_url.like("%.jpg"),
+                lower_url.like("%.jpg?%"),
+                lower_url.like("%.jpeg"),
+                lower_url.like("%.jpeg?%"),
+                lower_url.like("%.png"),
+                lower_url.like("%.png?%"),
+            ),
+        )
+
     def list_products(
         self,
         q: Optional[str] = None,
@@ -277,6 +298,8 @@ class ProductRepository:
             query = query.join(User, User.id == Product.seller_id).filter(
                 User.status == "active"
             )
+            if settings.REQUIRE_MAIN_IMAGE_FOR_PUBLIC:
+                query = query.filter(self._has_valid_main_image_sql())
         if q:
             query = query.filter(
                 or_(
@@ -328,6 +351,19 @@ class ProductRepository:
             # Deterministic default fallback for unknown/arbitrary sort keys
             query = query.order_by(desc(Product.created_at), desc(Product.id))
 
+        if not include_inactive and settings.REQUIRE_MAIN_IMAGE_FOR_PUBLIC:
+            from app.utils.product_visibility import is_valid_main_image_url
+
+            candidates = query.all()
+            valid_products = [
+                p
+                for p in candidates
+                if is_valid_main_image_url(p.image_url, verify_file_on_disk=True)
+            ]
+            total = len(valid_products)
+            products = valid_products[skip : skip + limit]
+            return products, total
+
         products = query.offset(skip).limit(limit).all()
         return products, total
 
@@ -354,13 +390,26 @@ class ProductRepository:
         self.db.refresh(product)
 
     def search_suggestions(self, q: str, limit: int = 10) -> List[str]:
-        results = (
-            self.db.query(Product.name)
-            .filter(Product.name.ilike(f"%{q}%"), Product.is_active == True)
-            .limit(limit)
-            .all()
+        query = (
+            self.db.query(Product.name, Product.image_url)
+            .join(User, User.id == Product.seller_id)
+            .filter(
+                Product.name.ilike(f"%{q}%"),
+                Product.is_active == True,  # noqa: E712
+                User.status == "active",
+            )
         )
-        return [r[0] for r in results]
+        if settings.REQUIRE_MAIN_IMAGE_FOR_PUBLIC:
+            from app.utils.product_visibility import is_valid_main_image_url
+
+            query = query.filter(self._has_valid_main_image_sql())
+            results = [
+                name
+                for name, img_url in query.all()
+                if is_valid_main_image_url(img_url, verify_file_on_disk=True)
+            ]
+            return results[:limit]
+        return [r[0] for r in query.limit(limit).all()]
 
     def get_related_products(
         self, product: Product, limit: int = 8, has_image: Optional[bool] = None
@@ -399,6 +448,19 @@ class ProductRepository:
         )
         if has_image is True:
             query = query.filter(self._has_valid_image_clause())
+        if settings.REQUIRE_MAIN_IMAGE_FOR_PUBLIC:
+            from app.utils.product_visibility import is_valid_main_image_url
+
+            query = query.filter(self._has_valid_main_image_sql())
+            ordered = query.order_by(
+                case((Product.category_id == product.category_id, 0), else_=1),
+                case((Product.brand_id == product.brand_id, 0), else_=1),
+                desc(Product.review_count),
+                desc(Product.created_at),
+            ).all()
+            return [
+                p for p in ordered if is_valid_main_image_url(p.image_url, verify_file_on_disk=True)
+            ][:limit]
 
         return (
             query.order_by(

@@ -59,29 +59,28 @@ function Home() {
     queryFn: () => brandsApi.list(),
   });
 
-  // 4. Genuine Discounted Deals (where has_discount is true, image-eligible only)
+  // 4. Genuine Discounted Deals (where has_discount is true)
   const deals = useQuery({
     queryKey: ["products", "deals"],
-    queryFn: () =>
-      productsApi.list({ has_discount: true, has_image: true, sort: "discount", limit: 4 }),
+    queryFn: () => productsApi.list({ has_discount: true, sort: "discount", limit: 4 }),
   });
 
-  // 5. Popular Selections (image-eligible only)
+  // 5. Popular Selections
   const popular = useQuery({
     queryKey: ["products", "popular"],
-    queryFn: () => productsApi.list({ has_image: true, sort: "popularity", limit: 4 }),
+    queryFn: () => productsApi.list({ sort: "popularity", limit: 4 }),
   });
 
-  // 6. Top Rated (genuine 4+ rating, image-eligible only)
+  // 6. Top Rated (genuine 4+ rating)
   const topRated = useQuery({
     queryKey: ["products", "top-rated"],
-    queryFn: () => productsApi.list({ has_image: true, sort: "rating", min_rating: 4, limit: 4 }),
+    queryFn: () => productsApi.list({ sort: "rating", min_rating: 4, limit: 4 }),
   });
 
-  // 7. New Arrivals (chronological newest products, image-eligible only)
+  // 7. New Arrivals (chronological newest products)
   const newArrivals = useQuery({
     queryKey: ["products", "new-arrivals"],
-    queryFn: () => productsApi.list({ has_image: true, sort: "newest", limit: 4 }),
+    queryFn: () => productsApi.list({ sort: "newest", limit: 4 }),
   });
 
   return (
