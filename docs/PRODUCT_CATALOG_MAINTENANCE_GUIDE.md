@@ -10,10 +10,10 @@ ShopSphere separates images into four distinct locations:
 
 | Directory | Purpose | Tracked in Git? |
 |---|---|---|
-| `frontend/public/images/products/` | Bundled static demo SVG catalog assets (e.g. `/images/products/electronics/smartphone-novax.svg`) | Yes |
-| `backend/uploads/` (`UPLOAD_DIR`) | Runtime media uploaded via `/api/products/{id}/images/upload`, `/api/products/{id}/reviews/images`, and `/api/support/attachments`, served at `/uploads/<uuid>.<ext>` | No (ignored in `.gitignore`) |
+| `frontend/public/images/products/` | Verified real WebP product photographs organized by `{department}/{category}/{product}/` (68 files total: 34 active across 10 published products, 34 unassociated in 11 mismatched folders held off-storefront) | Yes |
+| `backend/uploads/` (`UPLOAD_DIR`) | Runtime media uploaded via `/api/products/{id}/images/upload`, `/api/products/{id}/reviews/images`, and `/api/support/attachments`, served at `/uploads/<uuid>.<ext>` (strictly separate from static product folders) | No (ignored in `.gitignore`) |
 | `frontend/tests/e2e/` | Test-generated temporary PNG buffers used during automated Playwright runs | No |
-| `docs/reports/screenshots/` | Curated verification screenshots for documentation & release reports | Yes |
+| `docs/reports/screenshots/final-release/` | 12 verified final release screenshots captured against the live Docker stack | Yes |
 
 > **Important:** Do **not** manually drop files into `backend/uploads/` expecting them to appear on products. Always upload via the Seller/Admin UI or API so `product_images` rows in PostgreSQL are created and ordered properly.
 
@@ -24,7 +24,7 @@ ShopSphere separates images into four distinct locations:
 Enforced by `backend/app/services/image_service.py`:
 
 - **Supported Formats (Upload Endpoints):** `JPEG` (`.jpg`, `.jpeg`), `PNG` (`.png`), `WebP` (`.webp`), `AVIF` (`.avif`).
-- **Strictly Prohibited:** `SVG`, `HTML`, `XML`, and executable binaries are rejected by magic-byte inspection on upload endpoints. *(Note: existing seeded demo catalog items use static `.svg` files under `frontend/public/images/products/`, which are demo illustrations, not commercial photography.)*
+- **Strictly Prohibited:** `SVG`, `HTML`, `XML`, and executable binaries are rejected by magic-byte inspection on upload endpoints. Product SVGs have been removed from the catalogue, and `REQUIRE_MAIN_IMAGE_FOR_PUBLIC=true` hides any product without a valid raster main image on disk.
 - **Maximum File Size:** `5 MB` (`MAX_IMAGE_SIZE_MB = 5`).
 - **Decompression Bomb Limits:** Max `8192` px width or height; max `32,000,000` total pixels (32 MP).
 - **Gallery Limit:** Up to `5` images per product (`PUT /api/products/{id}/images/reorder`).
