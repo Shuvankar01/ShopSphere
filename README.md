@@ -16,27 +16,27 @@ All screenshots below show synthetic test data captured from the running local a
 
 | Homepage & Unified Account Menu | Nine-Department Discovery Grid |
 | :---: | :---: |
-| ![ShopSphere homepage with unified account dropdown](docs/screenshots/homepage.png) | ![ShopSphere Explore Categories 3x3 grid](docs/screenshots/explore-categories.png) |
+| ![ShopSphere homepage desktop](docs/reports/screenshots/final-release/01_homepage_desktop.png) | ![ShopSphere Explore Categories 3x3 grid](docs/reports/screenshots/final-release/03_explore_categories.png) |
 
-| Product Catalog & Filters | Product Detail Page |
+| Product Catalog (10 Verified Products) | Product Detail Gallery (`Levi's 501`) |
 | :---: | :---: |
-| ![ShopSphere product catalog](docs/screenshots/catalogue.png) | ![ShopSphere product detail page](docs/screenshots/product-detail.png) |
+| ![ShopSphere product catalog desktop](docs/reports/screenshots/final-release/04_product_listing_desktop.png) | ![ShopSphere product detail gallery](docs/reports/screenshots/final-release/07_product_detail_gallery.png) |
 
-### Comparison, Orders & Receipts
+### Discovery, Search & Empty Category Handling
 
-| Side-by-Side Product Comparison | Order Confirmation |
+| Search Results (`Ray-Ban`) | Empty Category State |
 | :---: | :---: |
-| ![ShopSphere product comparison matrix](docs/screenshots/compare-products.png) | ![ShopSphere order confirmation page](docs/screenshots/order-confirmation.png) |
+| ![ShopSphere search results](docs/reports/screenshots/final-release/08_product_search_results.png) | ![ShopSphere empty category state](docs/reports/screenshots/final-release/09_empty_category_state.png) |
 
-| Printable / Downloadable Receipt Preview | Mobile Storefront (`390×844`) |
+| Mobile Storefront (`390×844`) | Tablet Catalog (`768×1024`) |
 | :---: | :---: |
-| ![ShopSphere order receipt preview](docs/screenshots/receipt-preview.png) | ![ShopSphere mobile homepage](docs/screenshots/mobile-homepage.png) |
+| ![ShopSphere mobile homepage](docs/reports/screenshots/final-release/02_homepage_mobile.png) | ![ShopSphere tablet product catalog](docs/reports/screenshots/final-release/12_final_responsive_tablet.png) |
 
 ### Seller & Administrator Workspaces
 
-| Seller Operations Hub | Admin Control Center |
+| Seller Product Management | Admin Control Center |
 | :---: | :---: |
-| ![ShopSphere seller dashboard](docs/screenshots/seller-dashboard.png) | ![ShopSphere admin executive overview](docs/screenshots/admin-dashboard.png) |
+| ![ShopSphere seller product management](docs/reports/screenshots/final-release/11_seller_product_management.png) | ![ShopSphere admin product management](docs/reports/screenshots/final-release/10_admin_product_management.png) |
 
 ---
 
@@ -94,7 +94,7 @@ flowchart LR
     Browser["Browser (Customer / Seller / Admin)"]
     Frontend["Frontend<br/>React 19 + TanStack Start<br/>(Vite Dev :5173 / SSR :3000)"]
     Backend["Backend API<br/>FastAPI (:8000)<br/>Routers -> Services -> Repositories"]
-    DB[("PostgreSQL<br/>39 Tables · Alembic head b2c3d4e5f6a7")]
+    DB[("PostgreSQL<br/>40 Tables · Alembic head b2c3d4e5f6a7")]
     PubUploads[("Public Uploads Volume<br/>/app/uploads")]
     PrivKYC[("Private KYC Volume<br/>/app/private_uploads<br/>(non-static, auth-only)")]
     PDF["fpdf2<br/>Binary PDF Receipt Generator"]
@@ -151,7 +151,7 @@ ShopSphere/
 │   ├── .dockerignore                      # Excludes node_modules, secrets, test reports
 │   ├── .env.example                       # Safe frontend environment template
 │   ├── package.json & package-lock.json   # npm manifest & lockfile
-│   ├── public/images/                     # 9 category JPEGs + product SVGs + canonical placeholder
+│   ├── public/images/                     # 9 category JPEGs + 68 WebP product photos (10 active = 34 synced) + placeholder
 │   ├── src/
 │   │   ├── routes/                        # TanStack Router file-based pages
 │   │   ├── components/                    # Layout, account, products, home, admin, UI primitives
@@ -161,8 +161,8 @@ ShopSphere/
 ├── docs/
 │   ├── README.md                          # Documentation index
 │   ├── PRODUCT_CATALOG_MAINTENANCE_GUIDE.md
-│   ├── screenshots/                       # 11 curated screenshots linked from this README
-│   └── reports/                           # Canonical completion, audit & cleanup reports
+│   ├── screenshots/                       # 11 historical baseline screenshots
+│   └── reports/                           # Completion reports + final-release/ (12 verified screenshots)
 └── scripts/
     └── init-test-db.sh                    # Docker PostgreSQL test DB initializer
 ```
@@ -186,7 +186,7 @@ Copy the safe example templates and fill in local values. **Never commit `.env` 
 - **Backend (`backend/.env.example` → `backend/.env`):**
   - **Required:** `DATABASE_URL` (format: `postgresql+psycopg://<user>:<password>@<host>:<port>/<dbname>`).
   - **Security:** `SECRET_KEY` (generate with `python -c "import secrets; print(secrets.token_hex(32))"` — production mode refuses weak/short defaults under 32 chars), optional `QUOTE_SIGNING_KEY`, `QUOTE_KEY_ID`, `ALGORITHM` (`HS256`), `ACCESS_TOKEN_EXPIRE_MINUTES`, `REFRESH_TOKEN_EXPIRE_DAYS`.
-  - **App & Storage:** `ENVIRONMENT` (`development` | `production`), `BACKEND_CORS_ORIGINS` (comma-separated origins), optional `UPLOAD_DIR`, `PRIVATE_UPLOAD_DIR`, `MAX_IMAGE_SIZE_MB` (`5`).
+  - **App & Storage:** `ENVIRONMENT` (`development` | `production`), `BACKEND_CORS_ORIGINS` (comma-separated origins), `REQUIRE_MAIN_IMAGE_FOR_PUBLIC` (`true` by default), optional `PUBLIC_IMAGES_DIR` (set to `/app/public_images` inside Docker), optional `UPLOAD_DIR`, `PRIVATE_UPLOAD_DIR`, `MAX_IMAGE_SIZE_MB` (`5`).
   - **Demo Pricing:** `TAX_RATE` (default `0.10`, flat demo calculation), `CURRENCY` (`INR`).
 - **Frontend (`frontend/.env.example` → `frontend/.env`):**
   - `VITE_API_BASE_URL` (default fallback in client: `http://localhost:8000`).
@@ -244,7 +244,7 @@ Replace `.\.venv\Scripts\Activate.ps1` with `source .venv/bin/activate` and `Cop
 **Services & Persistent Volumes:**
 - `db` (`shopsphere-db`): PostgreSQL 16-alpine with `pg_isready` health check and persistent `pgdata` volume.
 - `migration` (`shopsphere-migration`): One-shot container running `alembic upgrade head` before backend startup.
-- `backend` (`shopsphere-backend`): FastAPI with `/health` health check, public `uploads_data` (`/app/uploads`, external volume `shopsphere_uploads_data`), and separate private `private_uploads_data` (`/app/private_uploads`).
+- `backend` (`shopsphere-backend`): FastAPI with `/health` health check, `REQUIRE_MAIN_IMAGE_FOR_PUBLIC=true`, read-only `./frontend/public/images:/app/public_images:ro` mount (`PUBLIC_IMAGES_DIR=/app/public_images`), public `uploads_data` (`/app/uploads`, external volume `shopsphere_uploads_data`), and separate private `private_uploads_data` (`/app/private_uploads`).
 - `frontend` (`shopsphere-frontend`): Builds and serves the TanStack Start SSR app.
 
 ```powershell
@@ -263,8 +263,9 @@ docker compose down
 ## Database & Migrations
 
 - **Engine:** PostgreSQL only (SQLite URLs are explicitly rejected).
-- **Models:** `backend/app/models/` (`39` tables, registered in `app/models/__init__.py`, `app/main.py`, and `alembic/env.py`).
-- **Migrations:** `backend/alembic/versions/` (`19` revisions; current head: `b2c3d4e5f6a7`).
+- **Models:** `backend/app/models/` (`40` tables, registered in `app/models/__init__.py`, `app/main.py`, and `alembic/env.py`).
+- **Migrations:** `backend/alembic/versions/` (`19` revisions; current head: `b2c3d4e5f6a7`). No new migration is required for image-verified publication.
+- **Catalogue State (Image-Verified Release):** Only **10 verified image-backed products** (`34` synced WebP gallery images across 4 active departments: Clothing & Fashion `5`, Bags & Accessories `2`, Beauty & Personal Care `2`, Books & Education `1`) are published publicly. Historical records with order/cart/inventory-movement references are preserved archived (`is_active=false` — `57` on host `shopsphere`, `53` on Docker `shopsphere-db`). `170` unreferenced image-less rows were safely removed on host DB after verified `pg_dump` backups.
 - **Scripts:** `backend/scripts/seed.py` (demo catalog & initial admin) and `backend/scripts/create_admin.py` (interactive/env admin creation). Check those scripts locally for dev-only seed behavior — never use default seed passwords in any shared or deployed environment.
 
 ```powershell
@@ -311,7 +312,7 @@ Set-Location frontend
 npx playwright test --project=chromium
 ```
 
-*Exact verified test counts, durations, exit codes, and ESLint/audit outputs from the latest cleanup pass are recorded in [docs/reports/SHOPSPHERE_FINAL_CLEANUP_REPORT.md](docs/reports/SHOPSPHERE_FINAL_CLEANUP_REPORT.md).*
+*Latest verified run (final image-verified release):* Backend pytest **`387 passed, 0 failed`** (`5` pre-existing warnings, `shopsphere_backend_test`) · Frontend Vitest **`16/16` files, `119 passed`** · TypeScript **`0` errors** · ESLint **`0` errors** (`8` pre-existing warnings) · Vite client + SSR production build **succeeded** · Playwright E2E **`36 passed, 0 failed`** (`14` suites, `shopsphere_e2e_test`) · Docker Compose (`db`, `migration`, `backend`, `frontend`) **healthy**, `/api/products` returns `10` verified products and `34/34` HTTP `200` WebP URLs.
 
 ---
 
@@ -333,10 +334,11 @@ Main API route groups under `/api/*`:
 
 ## File Storage & Media
 
-- **Department Category Photos (`frontend/public/images/categories/*.jpg`):** 9 local editorial JPEG images (`1152×864`, 4:3) powering the Explore Categories grid.
-- **Product Graphics (`frontend/public/images/products/*.svg`):** Currently, the seeded catalog uses local **SVG product illustrations** (including `-alt.svg` and `-detail.svg` gallery views referenced by `product_images`), not real studio photographs for all 45 image-backed products.
-- **Fallback Placeholder:** Single canonical `frontend/public/images/products/placeholder.svg` (plus `placeholders/product.jpg`).
-- **Public Runtime Uploads (`backend/uploads/`):** Product images uploaded through the API; ignored by Git and mounted on Docker volume `shopsphere_uploads_data`.
+- **Department Category Photos (`frontend/public/images/categories/*.jpg`):** 9 local editorial JPEG images (`1152×864`, 4:3) powering the Explore Categories grid across all 9 departments.
+- **Verified Product Photography (`frontend/public/images/products/`):** **68** uploaded `.webp` files on disk — **34** actively synced and publicly displayed across the **10** verified published products (`BAG-BPK-001`, `BAG-SNG-001`, `BKS-EDU-001`, `BTY-PRC-001`, `BTY-SKN-001`, `CLO-FSH-001`, `CLO-GEN-001`, `CLO-JNS-001`, `CLO-SHR-001`, `CLO-WMN-001`), and **34** unassociated files in 11 mismatched-photo folders kept safely on disk and **never** displayed publicly.
+- **Server-Side Visibility Rule:** `REQUIRE_MAIN_IMAGE_FOR_PUBLIC=true` (enforced in `backend/app/utils/product_visibility.py`, `product_repo.py`, `product_service.py`, and `recommendation_service.py`) ensures only active products with a valid matching raster main image on disk appear in public listings, search, suggestions, detail, images, related, reviews, or recommendations. One valid main image is sufficient; optional gallery slots are not required.
+- **Fallback Placeholder:** Single canonical `frontend/public/images/placeholders/product.jpg`.
+- **Public Runtime Uploads (`backend/uploads/`):** Seller Portal uploads through the API (separate from `frontend/public/images/products/`); ignored by Git and mounted on Docker volume `shopsphere_uploads_data`.
 - **Private KYC Uploads (`backend/private_uploads/`):** Sensitive seller verification documents; **never** mounted with `StaticFiles`, ignored by Git & Docker builds, served only via authenticated admin endpoints, and mounted separately on `shopsphere_private_uploads_data`.
 - **PDF Receipts:** Generated on demand in memory via `fpdf2` from persisted order snapshots.
 
@@ -374,7 +376,7 @@ For daily product and image workflows, see [docs/PRODUCT_CATALOG_MAINTENANCE_GUI
 ## Known Limitations
 
 - **Demo-only commerce integrations:** No live payment gateway, legal tax/GST engine, courier booking, email/SMS delivery, or external LLM calls.
-- **Catalog photography:** Seeded products currently use vector SVG illustrations rather than real studio photography (the 9 department cards use raster JPEGs).
+- **Partial department photography coverage:** All 9 parent departments remain in navigation and Explore Categories, with verified real product photographs currently live for 10 products across 4 departments (Electronics & Computers, Footwear, Grocery, Home & Kitchen, and Sports & Fitness show clean empty states until authentic photographs are uploaded).
 - **In-memory rate limiting:** Not distributed across multiple backend worker processes.
 - **Token storage:** Browser auth tokens currently use `localStorage` rather than `HttpOnly` secure cookies.
 - **No CI/CD pipeline:** Automated tests are run locally; no GitHub Actions workflows are configured.
@@ -391,7 +393,7 @@ For daily product and image workflows, see [docs/PRODUCT_CATALOG_MAINTENANCE_GUI
 | Frontend cannot reach API / CORS error | Confirm backend is running on `:8000`, `VITE_API_BASE_URL` matches, and the frontend origin (`http://localhost:5173` or `:3000`) is listed in `BACKEND_CORS_ORIGINS`. |
 | Production startup `ValueError: SECRET_KEY` | Generate a 32+ character random secret (`python -c "import secrets; print(secrets.token_hex(32))"`) and set it in the environment. |
 | Docker `uploads_data` external volume missing | Create once with `docker volume create shopsphere_uploads_data` before running `docker compose up`. |
-| Missing product images | Verify `frontend/public/images/products/*.svg` files exist and match `products.image_url` / `product_images.url` rows. See [docs/PRODUCT_CATALOG_MAINTENANCE_GUIDE.md](docs/PRODUCT_CATALOG_MAINTENANCE_GUIDE.md). |
+| Missing product images | Verify `frontend/public/images/products/` files exist (and Docker bind-mounts `./frontend/public/images:/app/public_images:ro` with `PUBLIC_IMAGES_DIR=/app/public_images`), then run `python backend/scripts/sync_product_images.py --check`. See [docs/PRODUCT_CATALOG_MAINTENANCE_GUIDE.md](docs/PRODUCT_CATALOG_MAINTENANCE_GUIDE.md). |
 | Playwright fails or hits wrong DB | Start a separate uvicorn process pointed at `shopsphere_e2e_test` (`alembic upgrade head` first) and ensure Vite is listening on `:5173`. |
 | Upload permission errors (Linux/Docker) | Ensure the container user owns `/app/uploads` and `/app/private_uploads`. |
 
