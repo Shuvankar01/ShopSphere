@@ -216,7 +216,7 @@ export function ProductDetail() {
   const related = useQuery({ queryKey: ["related", id], queryFn: () => productsApi.related(id) });
   const moreProducts = useQuery({
     queryKey: ["products", "more-discovery", id],
-    queryFn: () => productsApi.list({ has_image: true, sort: "newest", limit: 12 }),
+    queryFn: () => productsApi.list({ sort: "newest", limit: 12 }),
   });
   const recentlyViewedQuery = useQuery({
     queryKey: ["products", "recently-viewed", recentIds],
@@ -226,12 +226,7 @@ export function ProductDetail() {
       return results
         .filter((r): r is PromiseFulfilledResult<Product> => r.status === "fulfilled")
         .map((r) => r.value)
-        .filter(
-          (item) =>
-            item.is_active &&
-            item.id !== id &&
-            Boolean(item.image_url?.trim() || item.images?.some((img) => img.url?.trim())),
-        );
+        .filter((item) => item.is_active && item.id !== id);
     },
   });
   const wishlist = useQuery({
@@ -776,14 +771,32 @@ export function ProductDetail() {
                 </button>
               ) : (
                 <div
-                  className="flex aspect-[4/5] flex-col items-center justify-center gap-2 p-6 text-center text-sm text-muted-foreground"
+                  className="flex aspect-[4/5] flex-col items-center justify-center gap-3 p-6 text-center text-sm text-muted-foreground"
                   aria-label="Image currently unavailable"
                 >
-                  <PackageIcon className="h-10 w-10 opacity-40" />
-                  <p className="font-medium text-foreground/80">Image currently unavailable</p>
-                  <p className="text-xs text-muted-foreground">
-                    Product photo has not been uploaded by the seller yet.
-                  </p>
+                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-dashed border-border bg-background/80">
+                    <PackageIcon className="h-7 w-7 opacity-50" />
+                  </div>
+                  <div className="space-y-1 max-w-xs">
+                    <p className="font-semibold text-foreground/85">Image currently unavailable</p>
+                    <p className="text-xs text-muted-foreground leading-relaxed">
+                      Authentic product photographs have not been uploaded yet. Three required
+                      gallery slots and one optional lifestyle slot are ready.
+                    </p>
+                  </div>
+                  <div
+                    className="mt-2 grid w-full max-w-sm grid-cols-4 gap-1.5"
+                    aria-label="Planned gallery slots"
+                  >
+                    {["01 Main", "02 Alt", "03 Detail", "04 Life (opt)"].map((slot) => (
+                      <div
+                        key={slot}
+                        className="rounded-lg border border-dashed border-border/80 bg-background/60 px-1 py-2 text-[10px] font-medium text-muted-foreground"
+                      >
+                        {slot}
+                      </div>
+                    ))}
+                  </div>
                 </div>
               )}
 
@@ -855,8 +868,8 @@ export function ProductDetail() {
           </div>
 
           {/* Product info & purchase panel */}
-          <div className="flex flex-col">
-            <div className="flex items-center justify-between gap-2">
+          <div className="flex flex-col min-w-0">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 {p.category && (
                   <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
