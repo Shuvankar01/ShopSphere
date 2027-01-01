@@ -18,12 +18,16 @@ def register(client, email, password="Password123!", role=None, name="Sec User")
 
 class TestRegistrationConstraints:
     def test_cannot_self_register_as_admin(self, client):
+        # Role tampering is strictly ignored; account is ALWAYS created as active customer.
         r = register(client, "escalate@example.com", role="admin")
-        assert r.status_code == 422
+        assert r.status_code == 200
+        assert r.json()["user"]["role"] == "customer"
+        assert r.json()["user"]["status"] == "active"
 
     def test_cannot_register_with_arbitrary_role(self, client):
         r = register(client, "hacker@example.com", role="superuser")
-        assert r.status_code == 422
+        assert r.status_code == 200
+        assert r.json()["user"]["role"] == "customer"
 
     def test_role_defaults_to_customer_and_user_role_is_recorded(self, client, db):
         from app.models.role import Role, UserRole
@@ -38,10 +42,11 @@ class TestRegistrationConstraints:
         role = db.query(Role).filter(Role.id == link.role_id).one()
         assert role.name == "customer"
 
-    def test_seller_registration_allowed(self, client):
+    def test_seller_registration_tampering_creates_customer_only(self, client):
         r = register(client, "sellrole@example.com", role="seller")
         assert r.status_code == 200
-        assert r.json()["user"]["role"] == "seller"
+        assert r.json()["user"]["role"] == "customer"
+        assert r.json()["user"]["status"] == "active"
 
     def test_short_password_rejected(self, client):
         r = register(client, "shortpw@example.com", password="short")
@@ -196,3 +201,48 @@ class TestLoginRateLimiting:
         )
         r = client.post("/api/auth/login", json={"email": email, "password": "nope"})
         assert r.status_code == 401  # not 429 — window was reset
+
+
+def test_production_config_rejects_compose_default_secret_and_wildcard_cors():
+    """Production mode must reject dev-secret-key-change-in-prod and wildcard CORS."""
+    import pytest
+    from pydantic import ValidationError
+    from app.core.config import Settings
+
+    strong = "a" * 40
+    with pytest.raises(ValidationError):
+        Settings(
+            ENVIRONMENT="production",
+            DATABASE_URL="postgresql+psycopg://u:p@localhost:5432/db",
+            SECRET_KEY="dev-secret-key-change-in-prod",
+        )
+    with pytest.raises(ValidationError):
+        Settings(
+            ENVIRONMENT="production",
+            DATABASE_URL="postgresql+psycopg://u:p@localhost:5432/db",
+            SECRET_KEY=strong,
+            BACKEND_CORS_ORIGINS=["*"],
+        )
+    ok = Settings(
+        ENVIRONMENT="production",
+        DATABASE_URL="postgresql+psycopg://u:p@localhost:5432/db",
+        SECRET_KEY=strong,
+        BACKEND_CORS_ORIGINS=["https://shop.example.com"],
+    )
+    assert ok.ENVIRONMENT == "production"
+
+
+def test_health_and_root_omit_environment_in_production(client, monkeypatch):
+    """Production /health and / must not expose runtime environment or docs links."""
+    from app.core.config import settings
+
+    monkeypatch.setattr(settings, "ENVIRONMENT", "production")
+    h = client.get("/health")
+    assert h.status_code == 200
+    assert h.json() == {"status": "ok", "database": "ok"}
+    r = client.get("/")
+    assert r.status_code == 200
+    body = r.json()
+    assert "docs" not in body
+    assert "openapi" not in body
+    assert "environment" not in body

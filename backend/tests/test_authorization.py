@@ -6,10 +6,14 @@ AUTH = lambda token: {"Authorization": f"Bearer {token}"}  # noqa: E731
 
 
 def register(client, email, password="Password123!", role="customer", name="Auth User"):
+    from tests.conftest import promote_user_for_client
+
     r = client.post("/api/auth/register", json={
-        "full_name": name, "email": email, "password": password, "role": role,
+        "full_name": name, "email": email, "password": password,
     })
     assert r.status_code == 200, r.text
+    if role != "customer":
+        promote_user_for_client(email, role)
     return r.json()
 
 
@@ -20,9 +24,19 @@ def create_order(client, token, product, payment_method="card"):
         headers=AUTH(token),
     )
     assert r.status_code in (200, 201), r.text
+    q_r = client.post(
+        "/api/orders/quote",
+        json={"shipping_method": "standard", "shipping_address": "1 Test Street, Testville"},
+        headers=AUTH(token),
+    )
+    assert q_r.status_code == 200, q_r.text
     r2 = client.post(
         "/api/orders/create",
-        json={"shipping_address": "1 Test Street, Testville", "payment_method": payment_method},
+        json={
+            "shipping_address": "1 Test Street, Testville",
+            "payment_method": payment_method,
+            "quote_id": q_r.json()["quote_id"],
+        },
         headers=AUTH(token),
     )
     assert r2.status_code == 201, r2.text

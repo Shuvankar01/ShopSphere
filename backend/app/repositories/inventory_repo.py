@@ -15,7 +15,7 @@ class InventoryRepository:
         """Get inventory row; use for_update=True to acquire a row-level lock."""
         stmt = select(Inventory).where(Inventory.product_id == product_id)
         if for_update:
-            stmt = stmt.with_for_update()
+            stmt = stmt.with_for_update().execution_options(populate_existing=True)
         return self.db.execute(stmt).scalar_one_or_none()
 
     def create_for_product(self, product_id: str, initial_stock: int = 0) -> Inventory:
@@ -54,10 +54,15 @@ class InventoryRepository:
         actor_id: Optional[str] = None,
         note: Optional[str] = None,
     ) -> Inventory:
-        """Admin delta adjustment (positive = add, negative = remove)."""
-        inventory.physical_stock += quantity
-        if inventory.physical_stock < 0:
+        """Admin or seller delta adjustment (positive = add, negative = remove)."""
+        new_physical = inventory.physical_stock + quantity
+        if new_physical < 0:
             raise ValueError("Adjustment would result in negative physical stock")
+        if new_physical < inventory.reserved_stock:
+            raise ValueError(
+                f"Adjustment would leave physical stock ({new_physical}) below reserved stock ({inventory.reserved_stock})"
+            )
+        inventory.physical_stock = new_physical
         self.db.flush()
         movement_type = "add" if quantity >= 0 else "remove"
         self._log(inventory, "adjust", quantity, created_by=actor_id, note=note)

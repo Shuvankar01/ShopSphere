@@ -24,8 +24,7 @@ def list_banners(active_only: bool = Query(False), svc: BannerService = Depends(
 @router.post("", response_model=BannerResponse, dependencies=[Depends(require_admin)])
 def create_banner(data: BannerCreate, current_user: User = Depends(get_current_active_user),
                   svc: BannerService = Depends(get_banner_service)):
-    # admin audit would be logged by caller if needed; basic
-    return svc.create(data)
+    return svc.create(data, current_user=current_user)
 
 
 @router.get("/{banner_id}", response_model=BannerResponse)
@@ -37,10 +36,10 @@ def get_banner(banner_id: str, svc: BannerService = Depends(get_banner_service))
 def update_banner(banner_id: str, data: BannerUpdate,
                   current_user: User = Depends(get_current_active_user),
                   svc: BannerService = Depends(get_banner_service)):
-    return svc.update(banner_id, data)
+    return svc.update(banner_id, data, current_user=current_user)
 
 
 @router.delete("/{banner_id}", dependencies=[Depends(require_admin)])
 def delete_banner(banner_id: str, current_user: User = Depends(get_current_active_user),
                   svc: BannerService = Depends(get_banner_service)):
-    return svc.delete(banner_id)
+    return svc.delete(banner_id, current_user=current_user)

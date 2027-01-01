@@ -15,11 +15,9 @@ from app.models.base import Base
 
 # Import all models to ensure they are registered with Base
 from app.models import (  # noqa: F401
-    user, role, address, product, inventory, cart, order, wishlist,
-    payment, coupon, return_request, notification, banner, audit,
+    user, role, address, seller_pickup_address, product, inventory, cart, order, wishlist,
+    payment, coupon, return_request, notification, banner, audit, ticket,
 )
-
-# this is the Alembic Config object
 config = context.config
 
 # Set the SQLAlchemy URL from settings

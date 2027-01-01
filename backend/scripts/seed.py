@@ -87,7 +87,9 @@ def seed_db():
             product1 = Product(
                 name="Smartphone X",
                 description="Latest smartphone with advanced features.",
-                price=999.99,
+                price=64999,
+                mrp=79999,
+                discount_percentage=18.75,
                 stock=50,
                 image_url="/images/products/electronics/smartphone-x.svg",
                 category_id=electronics.id,
@@ -98,7 +100,9 @@ def seed_db():
             product2 = Product(
                 name="Cotton T-Shirt",
                 description="Comfortable cotton t-shirt for everyday wear.",
-                price=19.99,
+                price=799,
+                mrp=999,
+                discount_percentage=20.02,
                 stock=200,
                 image_url="/images/products/fashion/cotton-tshirt.svg",
                 category_id=clothing.id,

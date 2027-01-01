@@ -52,7 +52,7 @@ def adjust_stock(
     current_user: User = Depends(get_current_active_user),
     svc: InventoryService = Depends(get_inventory_service),
 ):
-    """Admin-only: delta adjustment."""
+    """Seller (own products) or admin: delta adjustment."""
     return svc.adjust_stock(product_id, data, current_user)
 
 

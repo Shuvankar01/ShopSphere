@@ -21,12 +21,17 @@ class AddressRepository:
             .all()
         )
 
-    def get_user_address(self, user_id: str, address_id: str) -> Optional[Address]:
-        return (
-            self.db.query(Address)
-            .filter(Address.id == address_id, Address.user_id == user_id)
-            .first()
+    def get_user_address(
+        self, user_id: str, address_id: str, for_update: bool = False
+    ) -> Optional[Address]:
+        q = self.db.query(Address).filter(
+            Address.id == address_id,
+            Address.user_id == user_id,
+            Address.is_active == True,  # noqa: E712
         )
+        if for_update:
+            q = q.populate_existing().with_for_update()
+        return q.first()
 
     def get_default(self, user_id: str) -> Optional[Address]:
         return (

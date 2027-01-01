@@ -1,0 +1,2746 @@
+{
+  "schema_version": "3.0",
+  "generated_at": "2026-12-30T15:39:05.034958+00:00",
+  "catalogue_policy": "Publish only products with a visually verified matching main raster photograph (REQUIRE_MAIN_IMAGE_FOR_PUBLIC=true); optional gallery slots do not block publication.",
+  "image_root": "frontend/public/images/products",
+  "supported_formats": [
+    ".webp",
+    ".jpg",
+    ".jpeg",
+    ".png"
+  ],
+  "recommended_resolution": "1200x1200",
+  "summary": {
+    "total_departments": 9,
+    "total_active_leaf_categories": 46,
+    "published_verified_products": 10,
+    "published_required_images": 30,
+    "published_optional_images": 4,
+    "published_total_synced_images": 34,
+    "published_optional_slots_pending": 6,
+    "hidden_mismatched_products": 11,
+    "unassociated_mismatched_webp_files": 34,
+    "missing_photo_products": 25,
+    "total_webp_files_on_disk": 68,
+    "host_db_total_products": 67,
+    "host_db_active_products": 10,
+    "host_db_archived_with_refs": 57,
+    "require_main_image_for_public": true
+  },
+  "products": [
+    {
+      "product_id": "41f80343-73ce-473b-884e-7c84a001e541",
+      "sku": "BAG-ACC-001",
+      "product_name": "Bellroy Key Cover Plus (Second Edition)",
+      "brand": "Bellroy",
+      "model_number": "EKPA",
+      "department": "Bags & Accessories",
+      "department_slug": "bags-and-accessories",
+      "category": "Accessories",
+      "category_slug": "accessories",
+      "product_slug": "bellroy-key-cover-plus-second-edition",
+      "product_folder": "frontend/public/images/products/bags-and-accessories/accessories/bellroy-key-cover-plus-second-edition",
+      "uploaded_required": 0,
+      "uploaded_optional": 0,
+      "image_slots": [
+        {
+          "filename": "01-main.webp",
+          "role": "main",
+          "description": "Primary front or three-quarter product photograph",
+          "required": true,
+          "upload_status": "mismatched_unassociated",
+          "expected_url": "/images/products/bags-and-accessories/accessories/bellroy-key-cover-plus-second-edition/01-main.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "02-alternate.webp",
+          "role": "alternate",
+          "description": "Different angle, rear, or side view of the same model",
+          "required": true,
+          "upload_status": "mismatched_unassociated",
+          "expected_url": "/images/products/bags-and-accessories/accessories/bellroy-key-cover-plus-second-edition/02-alternate.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "03-detail.webp",
+          "role": "detail",
+          "description": "Close-up of material, ports, buttons, label, or design detail",
+          "required": true,
+          "upload_status": "mismatched_unassociated",
+          "expected_url": "/images/products/bags-and-accessories/accessories/bellroy-key-cover-plus-second-edition/03-detail.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "04-lifestyle.webp",
+          "role": "lifestyle",
+          "description": "Optional real-world, worn, or in-use photograph",
+          "required": false,
+          "upload_status": "mismatched_unassociated",
+          "expected_url": "/images/products/bags-and-accessories/accessories/bellroy-key-cover-plus-second-edition/04-lifestyle.webp",
+          "existing_url": null
+        }
+      ],
+      "image_search": {
+        "primary": "Bellroy Key Cover Plus Second Edition official product images",
+        "secondary": "Bellroy Key Cover Plus open interior keys product photo"
+      },
+      "publication_status": "hidden_mismatched_photo",
+      "db_state": "archived_historical_refs"
+    },
+    {
+      "product_id": "eb39f72e-79bc-496f-aecd-7afc478f5bdf",
+      "sku": "BAG-BPK-001",
+      "product_name": "American Tourister Valex 28L Laptop Backpack",
+      "brand": "American Tourister",
+      "model_number": null,
+      "department": "Bags & Accessories",
+      "department_slug": "bags-and-accessories",
+      "category": "Backpacks",
+      "category_slug": "backpacks",
+      "product_slug": "american-tourister-valex-28l-laptop-backpack",
+      "product_folder": "frontend/public/images/products/bags-and-accessories/backpacks/american-tourister-valex-28l-laptop-backpack",
+      "uploaded_required": 3,
+      "uploaded_optional": 1,
+      "image_slots": [
+        {
+          "filename": "01-main.webp",
+          "role": "main",
+          "description": "Primary front or three-quarter product photograph",
+          "required": true,
+          "upload_status": "uploaded",
+          "expected_url": "/images/products/bags-and-accessories/backpacks/american-tourister-valex-28l-laptop-backpack/01-main.webp",
+          "existing_url": "/images/products/bags-and-accessories/backpacks/american-tourister-valex-28l-laptop-backpack/01-main.webp"
+        },
+        {
+          "filename": "02-alternate.webp",
+          "role": "alternate",
+          "description": "Different angle, rear, or side view of the same model",
+          "required": true,
+          "upload_status": "uploaded",
+          "expected_url": "/images/products/bags-and-accessories/backpacks/american-tourister-valex-28l-laptop-backpack/02-alternate.webp",
+          "existing_url": "/images/products/bags-and-accessories/backpacks/american-tourister-valex-28l-laptop-backpack/02-alternate.webp"
+        },
+        {
+          "filename": "03-detail.webp",
+          "role": "detail",
+          "description": "Close-up of material, ports, buttons, label, or design detail",
+          "required": true,
+          "upload_status": "uploaded",
+          "expected_url": "/images/products/bags-and-accessories/backpacks/american-tourister-valex-28l-laptop-backpack/03-detail.webp",
+          "existing_url": "/images/products/bags-and-accessories/backpacks/american-tourister-valex-28l-laptop-backpack/03-detail.webp"
+        },
+        {
+          "filename": "04-lifestyle.webp",
+          "role": "lifestyle",
+          "description": "Optional real-world, worn, or in-use photograph",
+          "required": false,
+          "upload_status": "uploaded",
+          "expected_url": "/images/products/bags-and-accessories/backpacks/american-tourister-valex-28l-laptop-backpack/04-lifestyle.webp",
+          "existing_url": "/images/products/bags-and-accessories/backpacks/american-tourister-valex-28l-laptop-backpack/04-lifestyle.webp"
+        }
+      ],
+      "image_search": {
+        "primary": "American Tourister Valex 28L laptop backpack official product images",
+        "secondary": "American Tourister Valex backpack back strap and interior detail"
+      },
+      "publication_status": "published",
+      "db_state": "active_published"
+    },
+    {
+      "product_id": "6053c8ff-ae63-4316-8f60-bab0452a91c5",
+      "sku": "BAG-SNG-001",
+      "product_name": "Ray-Ban Aviator Classic Sunglasses (RB3025)",
+      "brand": "Ray-Ban",
+      "model_number": "RB3025",
+      "department": "Bags & Accessories",
+      "department_slug": "bags-and-accessories",
+      "category": "Sunglasses",
+      "category_slug": "sunglasses",
+      "product_slug": "ray-ban-aviator-classic-sunglasses-rb3025",
+      "product_folder": "frontend/public/images/products/bags-and-accessories/sunglasses/ray-ban-aviator-classic-sunglasses-rb3025",
+      "uploaded_required": 3,
+      "uploaded_optional": 0,
+      "image_slots": [
+        {
+          "filename": "01-main.webp",
+          "role": "main",
+          "description": "Primary front or three-quarter product photograph",
+          "required": true,
+          "upload_status": "uploaded",
+          "expected_url": "/images/products/bags-and-accessories/sunglasses/ray-ban-aviator-classic-sunglasses-rb3025/01-main.webp",
+          "existing_url": "/images/products/bags-and-accessories/sunglasses/ray-ban-aviator-classic-sunglasses-rb3025/01-main.webp"
+        },
+        {
+          "filename": "02-alternate.webp",
+          "role": "alternate",
+          "description": "Different angle, rear, or side view of the same model",
+          "required": true,
+          "upload_status": "uploaded",
+          "expected_url": "/images/products/bags-and-accessories/sunglasses/ray-ban-aviator-classic-sunglasses-rb3025/02-alternate.webp",
+          "existing_url": "/images/products/bags-and-accessories/sunglasses/ray-ban-aviator-classic-sunglasses-rb3025/02-alternate.webp"
+        },
+        {
+          "filename": "03-detail.webp",
+          "role": "detail",
+          "description": "Close-up of material, ports, buttons, label, or design detail",
+          "required": true,
+          "upload_status": "uploaded",
+          "expected_url": "/images/products/bags-and-accessories/sunglasses/ray-ban-aviator-classic-sunglasses-rb3025/03-detail.webp",
+          "existing_url": "/images/products/bags-and-accessories/sunglasses/ray-ban-aviator-classic-sunglasses-rb3025/03-detail.webp"
+        },
+        {
+          "filename": "04-lifestyle.webp",
+          "role": "lifestyle",
+          "description": "Optional real-world, worn, or in-use photograph",
+          "required": false,
+          "upload_status": "pending",
+          "expected_url": "/images/products/bags-and-accessories/sunglasses/ray-ban-aviator-classic-sunglasses-rb3025/04-lifestyle.webp",
+          "existing_url": null
+        }
+      ],
+      "image_search": {
+        "primary": "Ray-Ban RB3025 Aviator Classic official product images",
+        "secondary": "Ray-Ban RB3025 side hinge nose pads detail photo"
+      },
+      "publication_status": "published",
+      "db_state": "active_published"
+    },
+    {
+      "product_id": "937683da-e16d-4cb5-b1ff-f8e28fd6a9b7",
+      "sku": "BAG-TRV-001",
+      "product_name": "Peak Design Tech Pouch",
+      "brand": "Peak Design",
+      "model_number": "BTP-BK-2",
+      "department": "Bags & Accessories",
+      "department_slug": "bags-and-accessories",
+      "category": "Travel Accessories",
+      "category_slug": "travel-accessories",
+      "product_slug": "peak-design-tech-pouch",
+      "product_folder": "frontend/public/images/products/bags-and-accessories/travel-accessories/peak-design-tech-pouch",
+      "uploaded_required": 0,
+      "uploaded_optional": 0,
+      "image_slots": [
+        {
+          "filename": "01-main.webp",
+          "role": "main",
+          "description": "Primary front or three-quarter product photograph",
+          "required": true,
+          "upload_status": "mismatched_unassociated",
+          "expected_url": "/images/products/bags-and-accessories/travel-accessories/peak-design-tech-pouch/01-main.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "02-alternate.webp",
+          "role": "alternate",
+          "description": "Different angle, rear, or side view of the same model",
+          "required": true,
+          "upload_status": "mismatched_unassociated",
+          "expected_url": "/images/products/bags-and-accessories/travel-accessories/peak-design-tech-pouch/02-alternate.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "03-detail.webp",
+          "role": "detail",
+          "description": "Close-up of material, ports, buttons, label, or design detail",
+          "required": true,
+          "upload_status": "mismatched_unassociated",
+          "expected_url": "/images/products/bags-and-accessories/travel-accessories/peak-design-tech-pouch/03-detail.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "04-lifestyle.webp",
+          "role": "lifestyle",
+          "description": "Optional real-world, worn, or in-use photograph",
+          "required": false,
+          "upload_status": "pending",
+          "expected_url": "/images/products/bags-and-accessories/travel-accessories/peak-design-tech-pouch/04-lifestyle.webp",
+          "existing_url": null
+        }
+      ],
+      "image_search": {
+        "primary": "Peak Design Tech Pouch BTP-BK-2 official product images",
+        "secondary": "Peak Design Tech Pouch open origami interior detail"
+      },
+      "publication_status": "hidden_mismatched_photo",
+      "db_state": "hard_deleted_no_refs"
+    },
+    {
+      "product_id": "66ff44e5-aa68-445b-834d-bfa35dd0ae71",
+      "sku": "BAG-WLT-001",
+      "product_name": "Bellroy Hide & Seek Leather Bifold Wallet",
+      "brand": "Bellroy",
+      "model_number": "WHSA",
+      "department": "Bags & Accessories",
+      "department_slug": "bags-and-accessories",
+      "category": "Wallets",
+      "category_slug": "wallets",
+      "product_slug": "bellroy-hide-seek-leather-bifold-wallet",
+      "product_folder": "frontend/public/images/products/bags-and-accessories/wallets/bellroy-hide-seek-leather-bifold-wallet",
+      "uploaded_required": 0,
+      "uploaded_optional": 0,
+      "image_slots": [
+        {
+          "filename": "01-main.webp",
+          "role": "main",
+          "description": "Primary front or three-quarter product photograph",
+          "required": true,
+          "upload_status": "mismatched_unassociated",
+          "expected_url": "/images/products/bags-and-accessories/wallets/bellroy-hide-seek-leather-bifold-wallet/01-main.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "02-alternate.webp",
+          "role": "alternate",
+          "description": "Different angle, rear, or side view of the same model",
+          "required": true,
+          "upload_status": "mismatched_unassociated",
+          "expected_url": "/images/products/bags-and-accessories/wallets/bellroy-hide-seek-leather-bifold-wallet/02-alternate.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "03-detail.webp",
+          "role": "detail",
+          "description": "Close-up of material, ports, buttons, label, or design detail",
+          "required": true,
+          "upload_status": "mismatched_unassociated",
+          "expected_url": "/images/products/bags-and-accessories/wallets/bellroy-hide-seek-leather-bifold-wallet/03-detail.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "04-lifestyle.webp",
+          "role": "lifestyle",
+          "description": "Optional real-world, worn, or in-use photograph",
+          "required": false,
+          "upload_status": "pending",
+          "expected_url": "/images/products/bags-and-accessories/wallets/bellroy-hide-seek-leather-bifold-wallet/04-lifestyle.webp",
+          "existing_url": null
+        }
+      ],
+      "image_search": {
+        "primary": "Bellroy Hide and Seek wallet WHSA official product images",
+        "secondary": "Bellroy Hide and Seek open interior card slots detail"
+      },
+      "publication_status": "hidden_mismatched_photo",
+      "db_state": "hard_deleted_no_refs"
+    },
+    {
+      "product_id": "a219044a-b8e0-41ac-80d7-a59499240107",
+      "sku": "BTY-HAR-001",
+      "product_name": "L'Or\u00e9al Paris Hyaluron Moisture Shampoo (340ml)",
+      "brand": "L'Or\u00e9al Paris",
+      "model_number": null,
+      "department": "Beauty & Personal Care",
+      "department_slug": "beauty-and-personal-care",
+      "category": "Hair Care",
+      "category_slug": "hair-care",
+      "product_slug": "l-or-al-paris-hyaluron-moisture-shampoo-340ml",
+      "product_folder": "frontend/public/images/products/beauty-and-personal-care/hair-care/l-or-al-paris-hyaluron-moisture-shampoo-340ml",
+      "uploaded_required": 0,
+      "uploaded_optional": 0,
+      "image_slots": [
+        {
+          "filename": "01-main.webp",
+          "role": "main",
+          "description": "Primary front or three-quarter product photograph",
+          "required": true,
+          "upload_status": "mismatched_unassociated",
+          "expected_url": "/images/products/beauty-and-personal-care/hair-care/l-or-al-paris-hyaluron-moisture-shampoo-340ml/01-main.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "02-alternate.webp",
+          "role": "alternate",
+          "description": "Different angle, rear, or side view of the same model",
+          "required": true,
+          "upload_status": "mismatched_unassociated",
+          "expected_url": "/images/products/beauty-and-personal-care/hair-care/l-or-al-paris-hyaluron-moisture-shampoo-340ml/02-alternate.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "03-detail.webp",
+          "role": "detail",
+          "description": "Close-up of material, ports, buttons, label, or design detail",
+          "required": true,
+          "upload_status": "mismatched_unassociated",
+          "expected_url": "/images/products/beauty-and-personal-care/hair-care/l-or-al-paris-hyaluron-moisture-shampoo-340ml/03-detail.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "04-lifestyle.webp",
+          "role": "lifestyle",
+          "description": "Optional real-world, worn, or in-use photograph",
+          "required": false,
+          "upload_status": "pending",
+          "expected_url": "/images/products/beauty-and-personal-care/hair-care/l-or-al-paris-hyaluron-moisture-shampoo-340ml/04-lifestyle.webp",
+          "existing_url": null
+        }
+      ],
+      "image_search": {
+        "primary": "L'Oreal Paris Hyaluron Moisture Shampoo 340ml official product images",
+        "secondary": "L'Oreal Hyaluron Moisture Shampoo back label bottle photo"
+      },
+      "publication_status": "hidden_mismatched_photo",
+      "db_state": "hard_deleted_no_refs"
+    },
+    {
+      "product_id": "267c6ddb-8488-4085-9d2f-501f21e4038b",
+      "sku": "BTY-PRC-001",
+      "product_name": "Nivea Soft Light Moisturizing Cream (200ml)",
+      "brand": "Nivea",
+      "model_number": null,
+      "department": "Beauty & Personal Care",
+      "department_slug": "beauty-and-personal-care",
+      "category": "Personal Care",
+      "category_slug": "personal-care",
+      "product_slug": "nivea-soft-light-moisturizing-cream-200ml",
+      "product_folder": "frontend/public/images/products/beauty-and-personal-care/personal-care/nivea-soft-light-moisturizing-cream-200ml",
+      "uploaded_required": 3,
+      "uploaded_optional": 0,
+      "image_slots": [
+        {
+          "filename": "01-main.webp",
+          "role": "main",
+          "description": "Primary front or three-quarter product photograph",
+          "required": true,
+          "upload_status": "uploaded",
+          "expected_url": "/images/products/beauty-and-personal-care/personal-care/nivea-soft-light-moisturizing-cream-200ml/01-main.webp",
+          "existing_url": "/images/products/beauty-and-personal-care/personal-care/nivea-soft-light-moisturizing-cream-200ml/01-main.webp"
+        },
+        {
+          "filename": "02-alternate.webp",
+          "role": "alternate",
+          "description": "Different angle, rear, or side view of the same model",
+          "required": true,
+          "upload_status": "uploaded",
+          "expected_url": "/images/products/beauty-and-personal-care/personal-care/nivea-soft-light-moisturizing-cream-200ml/02-alternate.webp",
+          "existing_url": "/images/products/beauty-and-personal-care/personal-care/nivea-soft-light-moisturizing-cream-200ml/02-alternate.webp"
+        },
+        {
+          "filename": "03-detail.webp",
+          "role": "detail",
+          "description": "Close-up of material, ports, buttons, label, or design detail",
+          "required": true,
+          "upload_status": "uploaded",
+          "expected_url": "/images/products/beauty-and-personal-care/personal-care/nivea-soft-light-moisturizing-cream-200ml/03-detail.webp",
+          "existing_url": "/images/products/beauty-and-personal-care/personal-care/nivea-soft-light-moisturizing-cream-200ml/03-detail.webp"
+        },
+        {
+          "filename": "04-lifestyle.webp",
+          "role": "lifestyle",
+          "description": "Optional real-world, worn, or in-use photograph",
+          "required": false,
+          "upload_status": "pending",
+          "expected_url": "/images/products/beauty-and-personal-care/personal-care/nivea-soft-light-moisturizing-cream-200ml/04-lifestyle.webp",
+          "existing_url": null
+        }
+      ],
+      "image_search": {
+        "primary": "Nivea Soft Light Moisturizing Cream 200ml tub official product images",
+        "secondary": "Nivea Soft 200ml open jar cream texture photo"
+      },
+      "publication_status": "published",
+      "db_state": "active_published"
+    },
+    {
+      "product_id": "b6983edd-d969-4c8a-8c4a-d45623ac4877",
+      "sku": "BTY-SKN-001",
+      "product_name": "CeraVe Moisturising Lotion (236ml)",
+      "brand": "CeraVe",
+      "model_number": null,
+      "department": "Beauty & Personal Care",
+      "department_slug": "beauty-and-personal-care",
+      "category": "Skincare",
+      "category_slug": "skincare",
+      "product_slug": "cerave-moisturising-lotion-236ml",
+      "product_folder": "frontend/public/images/products/beauty-and-personal-care/skincare/cerave-moisturising-lotion-236ml",
+      "uploaded_required": 3,
+      "uploaded_optional": 0,
+      "image_slots": [
+        {
+          "filename": "01-main.webp",
+          "role": "main",
+          "description": "Primary front or three-quarter product photograph",
+          "required": true,
+          "upload_status": "uploaded",
+          "expected_url": "/images/products/beauty-and-personal-care/skincare/cerave-moisturising-lotion-236ml/01-main.webp",
+          "existing_url": "/images/products/beauty-and-personal-care/skincare/cerave-moisturising-lotion-236ml/01-main.webp"
+        },
+        {
+          "filename": "02-alternate.webp",
+          "role": "alternate",
+          "description": "Different angle, rear, or side view of the same model",
+          "required": true,
+          "upload_status": "uploaded",
+          "expected_url": "/images/products/beauty-and-personal-care/skincare/cerave-moisturising-lotion-236ml/02-alternate.webp",
+          "existing_url": "/images/products/beauty-and-personal-care/skincare/cerave-moisturising-lotion-236ml/02-alternate.webp"
+        },
+        {
+          "filename": "03-detail.webp",
+          "role": "detail",
+          "description": "Close-up of material, ports, buttons, label, or design detail",
+          "required": true,
+          "upload_status": "uploaded",
+          "expected_url": "/images/products/beauty-and-personal-care/skincare/cerave-moisturising-lotion-236ml/03-detail.webp",
+          "existing_url": "/images/products/beauty-and-personal-care/skincare/cerave-moisturising-lotion-236ml/03-detail.webp"
+        },
+        {
+          "filename": "04-lifestyle.webp",
+          "role": "lifestyle",
+          "description": "Optional real-world, worn, or in-use photograph",
+          "required": false,
+          "upload_status": "pending",
+          "expected_url": "/images/products/beauty-and-personal-care/skincare/cerave-moisturising-lotion-236ml/04-lifestyle.webp",
+          "existing_url": null
+        }
+      ],
+      "image_search": {
+        "primary": "CeraVe Moisturising Lotion 236ml pump official product images",
+        "secondary": "CeraVe Moisturising Lotion 236ml back label pump detail"
+      },
+      "publication_status": "published",
+      "db_state": "active_published"
+    },
+    {
+      "product_id": "4bd2585d-1878-489b-8103-d4b6b6f4d8b0",
+      "sku": "BKS-GEN-001",
+      "product_name": "Atomic Habits by James Clear (Paperback)",
+      "brand": "Avery",
+      "model_number": "ISBN 978-1847941831",
+      "department": "Books & Education",
+      "department_slug": "books-and-education",
+      "category": "Books",
+      "category_slug": "books",
+      "product_slug": "atomic-habits-by-james-clear-paperback",
+      "product_folder": "frontend/public/images/products/books-and-education/books/atomic-habits-by-james-clear-paperback",
+      "uploaded_required": 0,
+      "uploaded_optional": 0,
+      "image_slots": [
+        {
+          "filename": "01-main.webp",
+          "role": "main",
+          "description": "Primary front or three-quarter product photograph",
+          "required": true,
+          "upload_status": "mismatched_unassociated",
+          "expected_url": "/images/products/books-and-education/books/atomic-habits-by-james-clear-paperback/01-main.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "02-alternate.webp",
+          "role": "alternate",
+          "description": "Different angle, rear, or side view of the same model",
+          "required": true,
+          "upload_status": "mismatched_unassociated",
+          "expected_url": "/images/products/books-and-education/books/atomic-habits-by-james-clear-paperback/02-alternate.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "03-detail.webp",
+          "role": "detail",
+          "description": "Close-up of material, ports, buttons, label, or design detail",
+          "required": true,
+          "upload_status": "mismatched_unassociated",
+          "expected_url": "/images/products/books-and-education/books/atomic-habits-by-james-clear-paperback/03-detail.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "04-lifestyle.webp",
+          "role": "lifestyle",
+          "description": "Optional real-world, worn, or in-use photograph",
+          "required": false,
+          "upload_status": "pending",
+          "expected_url": "/images/products/books-and-education/books/atomic-habits-by-james-clear-paperback/04-lifestyle.webp",
+          "existing_url": null
+        }
+      ],
+      "image_search": {
+        "primary": "Atomic Habits James Clear paperback book cover product images",
+        "secondary": "Atomic Habits paperback back cover spine detail photo"
+      },
+      "publication_status": "hidden_mismatched_photo",
+      "db_state": "hard_deleted_no_refs"
+    },
+    {
+      "product_id": "36781725-4186-4382-9a67-56c747848bc4",
+      "sku": "BKS-EDU-001",
+      "product_name": "Oxford Advanced Learner's Dictionary (10th Edition)",
+      "brand": "Oxford University Press",
+      "model_number": "10th Edition",
+      "department": "Books & Education",
+      "department_slug": "books-and-education",
+      "category": "Education",
+      "category_slug": "education",
+      "product_slug": "oxford-advanced-learner-s-dictionary-10th-edition",
+      "product_folder": "frontend/public/images/products/books-and-education/education/oxford-advanced-learner-s-dictionary-10th-edition",
+      "uploaded_required": 3,
+      "uploaded_optional": 0,
+      "image_slots": [
+        {
+          "filename": "01-main.webp",
+          "role": "main",
+          "description": "Primary front or three-quarter product photograph",
+          "required": true,
+          "upload_status": "uploaded",
+          "expected_url": "/images/products/books-and-education/education/oxford-advanced-learner-s-dictionary-10th-edition/01-main.webp",
+          "existing_url": "/images/products/books-and-education/education/oxford-advanced-learner-s-dictionary-10th-edition/01-main.webp"
+        },
+        {
+          "filename": "02-alternate.webp",
+          "role": "alternate",
+          "description": "Different angle, rear, or side view of the same model",
+          "required": true,
+          "upload_status": "uploaded",
+          "expected_url": "/images/products/books-and-education/education/oxford-advanced-learner-s-dictionary-10th-edition/02-alternate.webp",
+          "existing_url": "/images/products/books-and-education/education/oxford-advanced-learner-s-dictionary-10th-edition/02-alternate.webp"
+        },
+        {
+          "filename": "03-detail.webp",
+          "role": "detail",
+          "description": "Close-up of material, ports, buttons, label, or design detail",
+          "required": true,
+          "upload_status": "uploaded",
+          "expected_url": "/images/products/books-and-education/education/oxford-advanced-learner-s-dictionary-10th-edition/03-detail.webp",
+          "existing_url": "/images/products/books-and-education/education/oxford-advanced-learner-s-dictionary-10th-edition/03-detail.webp"
+        },
+        {
+          "filename": "04-lifestyle.webp",
+          "role": "lifestyle",
+          "description": "Optional real-world, worn, or in-use photograph",
+          "required": false,
+          "upload_status": "pending",
+          "expected_url": "/images/products/books-and-education/education/oxford-advanced-learner-s-dictionary-10th-edition/04-lifestyle.webp",
+          "existing_url": null
+        }
+      ],
+      "image_search": {
+        "primary": "Oxford Advanced Learners Dictionary 10th Edition official product images",
+        "secondary": "Oxford Advanced Learners Dictionary back cover pages detail"
+      },
+      "publication_status": "published",
+      "db_state": "active_published"
+    },
+    {
+      "product_id": "51fba1fa-b196-453c-807a-1c00adbd6723",
+      "sku": "BKS-FIC-001",
+      "product_name": "The Alchemist by Paulo Coelho (Paperback)",
+      "brand": "HarperCollins",
+      "model_number": "ISBN 978-0062315007",
+      "department": "Books & Education",
+      "department_slug": "books-and-education",
+      "category": "Fiction",
+      "category_slug": "fiction",
+      "product_slug": "the-alchemist-by-paulo-coelho-paperback",
+      "product_folder": "frontend/public/images/products/books-and-education/fiction/the-alchemist-by-paulo-coelho-paperback",
+      "uploaded_required": 0,
+      "uploaded_optional": 0,
+      "image_slots": [
+        {
+          "filename": "01-main.webp",
+          "role": "main",
+          "description": "Primary front or three-quarter product photograph",
+          "required": true,
+          "upload_status": "mismatched_unassociated",
+          "expected_url": "/images/products/books-and-education/fiction/the-alchemist-by-paulo-coelho-paperback/01-main.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "02-alternate.webp",
+          "role": "alternate",
+          "description": "Different angle, rear, or side view of the same model",
+          "required": true,
+          "upload_status": "mismatched_unassociated",
+          "expected_url": "/images/products/books-and-education/fiction/the-alchemist-by-paulo-coelho-paperback/02-alternate.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "03-detail.webp",
+          "role": "detail",
+          "description": "Close-up of material, ports, buttons, label, or design detail",
+          "required": true,
+          "upload_status": "mismatched_unassociated",
+          "expected_url": "/images/products/books-and-education/fiction/the-alchemist-by-paulo-coelho-paperback/03-detail.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "04-lifestyle.webp",
+          "role": "lifestyle",
+          "description": "Optional real-world, worn, or in-use photograph",
+          "required": false,
+          "upload_status": "pending",
+          "expected_url": "/images/products/books-and-education/fiction/the-alchemist-by-paulo-coelho-paperback/04-lifestyle.webp",
+          "existing_url": null
+        }
+      ],
+      "image_search": {
+        "primary": "The Alchemist Paulo Coelho paperback book official cover images",
+        "secondary": "The Alchemist paperback back cover spine detail"
+      },
+      "publication_status": "hidden_mismatched_photo",
+      "db_state": "hard_deleted_no_refs"
+    },
+    {
+      "product_id": "288daad6-9179-465c-97ef-a450fa27ac2c",
+      "sku": "BKS-PRG-001",
+      "product_name": "Clean Code by Robert C. Martin (Paperback)",
+      "brand": "Pearson",
+      "model_number": "ISBN 978-0132350884",
+      "department": "Books & Education",
+      "department_slug": "books-and-education",
+      "category": "Programming",
+      "category_slug": "programming",
+      "product_slug": "clean-code-by-robert-c-martin-paperback",
+      "product_folder": "frontend/public/images/products/books-and-education/programming/clean-code-by-robert-c-martin-paperback",
+      "uploaded_required": 0,
+      "uploaded_optional": 0,
+      "image_slots": [
+        {
+          "filename": "01-main.webp",
+          "role": "main",
+          "description": "Primary front or three-quarter product photograph",
+          "required": true,
+          "upload_status": "mismatched_unassociated",
+          "expected_url": "/images/products/books-and-education/programming/clean-code-by-robert-c-martin-paperback/01-main.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "02-alternate.webp",
+          "role": "alternate",
+          "description": "Different angle, rear, or side view of the same model",
+          "required": true,
+          "upload_status": "pending",
+          "expected_url": "/images/products/books-and-education/programming/clean-code-by-robert-c-martin-paperback/02-alternate.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "03-detail.webp",
+          "role": "detail",
+          "description": "Close-up of material, ports, buttons, label, or design detail",
+          "required": true,
+          "upload_status": "pending",
+          "expected_url": "/images/products/books-and-education/programming/clean-code-by-robert-c-martin-paperback/03-detail.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "04-lifestyle.webp",
+          "role": "lifestyle",
+          "description": "Optional real-world, worn, or in-use photograph",
+          "required": false,
+          "upload_status": "pending",
+          "expected_url": "/images/products/books-and-education/programming/clean-code-by-robert-c-martin-paperback/04-lifestyle.webp",
+          "existing_url": null
+        }
+      ],
+      "image_search": {
+        "primary": "Clean Code Robert C Martin paperback book cover images",
+        "secondary": "Clean Code book back cover spine and sample page photo"
+      },
+      "publication_status": "hidden_mismatched_photo",
+      "db_state": "hard_deleted_no_refs"
+    },
+    {
+      "product_id": "d773955c-3966-4492-9ca0-5beef2a53af0",
+      "sku": "CLO-GEN-001",
+      "product_name": "Tommy Hilfiger Men's Slim Fit Cotton Chino Trousers",
+      "brand": "Tommy Hilfiger",
+      "model_number": null,
+      "department": "Clothing & Fashion",
+      "department_slug": "clothing-and-fashion",
+      "category": "Clothing",
+      "category_slug": "clothing",
+      "product_slug": "tommy-hilfiger-men-s-slim-fit-cotton-chino-trousers",
+      "product_folder": "frontend/public/images/products/clothing-and-fashion/clothing/tommy-hilfiger-men-s-slim-fit-cotton-chino-trousers",
+      "uploaded_required": 3,
+      "uploaded_optional": 1,
+      "image_slots": [
+        {
+          "filename": "01-main.webp",
+          "role": "main",
+          "description": "Front view",
+          "required": true,
+          "upload_status": "uploaded",
+          "expected_url": "/images/products/clothing-and-fashion/clothing/tommy-hilfiger-men-s-slim-fit-cotton-chino-trousers/01-main.webp",
+          "existing_url": "/images/products/clothing-and-fashion/clothing/tommy-hilfiger-men-s-slim-fit-cotton-chino-trousers/01-main.webp"
+        },
+        {
+          "filename": "02-alternate.webp",
+          "role": "alternate",
+          "description": "Rear view",
+          "required": true,
+          "upload_status": "uploaded",
+          "expected_url": "/images/products/clothing-and-fashion/clothing/tommy-hilfiger-men-s-slim-fit-cotton-chino-trousers/02-alternate.webp",
+          "existing_url": "/images/products/clothing-and-fashion/clothing/tommy-hilfiger-men-s-slim-fit-cotton-chino-trousers/02-alternate.webp"
+        },
+        {
+          "filename": "03-detail.webp",
+          "role": "detail",
+          "description": "Fabric/stitching close-up",
+          "required": true,
+          "upload_status": "uploaded",
+          "expected_url": "/images/products/clothing-and-fashion/clothing/tommy-hilfiger-men-s-slim-fit-cotton-chino-trousers/03-detail.webp",
+          "existing_url": "/images/products/clothing-and-fashion/clothing/tommy-hilfiger-men-s-slim-fit-cotton-chino-trousers/03-detail.webp"
+        },
+        {
+          "filename": "04-lifestyle.webp",
+          "role": "lifestyle",
+          "description": "Worn/styled lifestyle view",
+          "required": false,
+          "upload_status": "uploaded",
+          "expected_url": "/images/products/clothing-and-fashion/clothing/tommy-hilfiger-men-s-slim-fit-cotton-chino-trousers/04-lifestyle.webp",
+          "existing_url": "/images/products/clothing-and-fashion/clothing/tommy-hilfiger-men-s-slim-fit-cotton-chino-trousers/04-lifestyle.webp"
+        }
+      ],
+      "image_search": {
+        "primary": "Tommy Hilfiger mens slim fit cotton chino trousers official product images",
+        "secondary": "Tommy Hilfiger chino trousers back pockets fabric close up"
+      },
+      "publication_status": "published",
+      "db_state": "active_published"
+    },
+    {
+      "product_id": "13febddb-7db2-4fa3-aab3-95886bdcc8f5",
+      "sku": "CLO-FSH-001",
+      "product_name": "Levi's Original Trucker Denim Jacket",
+      "brand": "Levi's",
+      "model_number": null,
+      "department": "Clothing & Fashion",
+      "department_slug": "clothing-and-fashion",
+      "category": "Fashion",
+      "category_slug": "fashion",
+      "product_slug": "levi-s-original-trucker-denim-jacket",
+      "product_folder": "frontend/public/images/products/clothing-and-fashion/fashion/levi-s-original-trucker-denim-jacket",
+      "uploaded_required": 3,
+      "uploaded_optional": 0,
+      "image_slots": [
+        {
+          "filename": "01-main.webp",
+          "role": "main",
+          "description": "Front view",
+          "required": true,
+          "upload_status": "uploaded",
+          "expected_url": "/images/products/clothing-and-fashion/fashion/levi-s-original-trucker-denim-jacket/01-main.webp",
+          "existing_url": "/images/products/clothing-and-fashion/fashion/levi-s-original-trucker-denim-jacket/01-main.webp"
+        },
+        {
+          "filename": "02-alternate.webp",
+          "role": "alternate",
+          "description": "Rear view",
+          "required": true,
+          "upload_status": "uploaded",
+          "expected_url": "/images/products/clothing-and-fashion/fashion/levi-s-original-trucker-denim-jacket/02-alternate.webp",
+          "existing_url": "/images/products/clothing-and-fashion/fashion/levi-s-original-trucker-denim-jacket/02-alternate.webp"
+        },
+        {
+          "filename": "03-detail.webp",
+          "role": "detail",
+          "description": "Denim/hardware detail",
+          "required": true,
+          "upload_status": "uploaded",
+          "expected_url": "/images/products/clothing-and-fashion/fashion/levi-s-original-trucker-denim-jacket/03-detail.webp",
+          "existing_url": "/images/products/clothing-and-fashion/fashion/levi-s-original-trucker-denim-jacket/03-detail.webp"
+        },
+        {
+          "filename": "04-lifestyle.webp",
+          "role": "lifestyle",
+          "description": "Worn/styled lifestyle view",
+          "required": false,
+          "upload_status": "pending",
+          "expected_url": "/images/products/clothing-and-fashion/fashion/levi-s-original-trucker-denim-jacket/04-lifestyle.webp",
+          "existing_url": null
+        }
+      ],
+      "image_search": {
+        "primary": "Levis Original Trucker Jacket mens denim official product images",
+        "secondary": "Levis Trucker Jacket back view stitching button detail"
+      },
+      "publication_status": "published",
+      "db_state": "active_published"
+    },
+    {
+      "product_id": "2f0fe321-be6c-47d8-9234-115a9cbb8cc3",
+      "sku": "CLO-HOD-001",
+      "product_name": "Nike Sportswear Club Fleece Pullover Hoodie (BV2654)",
+      "brand": "Nike",
+      "model_number": "BV2654",
+      "department": "Clothing & Fashion",
+      "department_slug": "clothing-and-fashion",
+      "category": "Hoodies",
+      "category_slug": "hoodies",
+      "product_slug": "nike-sportswear-club-fleece-pullover-hoodie-bv2654",
+      "product_folder": "frontend/public/images/products/clothing-and-fashion/hoodies/nike-sportswear-club-fleece-pullover-hoodie-bv2654",
+      "uploaded_required": 0,
+      "uploaded_optional": 0,
+      "image_slots": [
+        {
+          "filename": "01-main.webp",
+          "role": "main",
+          "description": "Front view",
+          "required": true,
+          "upload_status": "mismatched_unassociated",
+          "expected_url": "/images/products/clothing-and-fashion/hoodies/nike-sportswear-club-fleece-pullover-hoodie-bv2654/01-main.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "02-alternate.webp",
+          "role": "alternate",
+          "description": "Rear view",
+          "required": true,
+          "upload_status": "mismatched_unassociated",
+          "expected_url": "/images/products/clothing-and-fashion/hoodies/nike-sportswear-club-fleece-pullover-hoodie-bv2654/02-alternate.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "03-detail.webp",
+          "role": "detail",
+          "description": "Fleece/hood/logo detail",
+          "required": true,
+          "upload_status": "mismatched_unassociated",
+          "expected_url": "/images/products/clothing-and-fashion/hoodies/nike-sportswear-club-fleece-pullover-hoodie-bv2654/03-detail.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "04-lifestyle.webp",
+          "role": "lifestyle",
+          "description": "Worn/styled lifestyle view",
+          "required": false,
+          "upload_status": "pending",
+          "expected_url": "/images/products/clothing-and-fashion/hoodies/nike-sportswear-club-fleece-pullover-hoodie-bv2654/04-lifestyle.webp",
+          "existing_url": null
+        }
+      ],
+      "image_search": {
+        "primary": "Nike Sportswear Club Fleece Pullover Hoodie BV2654 official product images",
+        "secondary": "Nike Club Fleece Hoodie BV2654 back view fabric detail"
+      },
+      "publication_status": "hidden_mismatched_photo",
+      "db_state": "hard_deleted_no_refs"
+    },
+    {
+      "product_id": "f96de8c1-5c9c-4817-9404-02e720d21bd2",
+      "sku": "CLO-JNS-001",
+      "product_name": "Levi's 501 Original Fit Men's Jeans",
+      "brand": "Levi's",
+      "model_number": "501",
+      "department": "Clothing & Fashion",
+      "department_slug": "clothing-and-fashion",
+      "category": "Jeans",
+      "category_slug": "jeans",
+      "product_slug": "levi-s-501-original-fit-men-s-jeans",
+      "product_folder": "frontend/public/images/products/clothing-and-fashion/jeans/levi-s-501-original-fit-men-s-jeans",
+      "uploaded_required": 3,
+      "uploaded_optional": 1,
+      "image_slots": [
+        {
+          "filename": "01-main.webp",
+          "role": "main",
+          "description": "Front view",
+          "required": true,
+          "upload_status": "uploaded",
+          "expected_url": "/images/products/clothing-and-fashion/jeans/levi-s-501-original-fit-men-s-jeans/01-main.webp",
+          "existing_url": "/images/products/clothing-and-fashion/jeans/levi-s-501-original-fit-men-s-jeans/01-main.webp"
+        },
+        {
+          "filename": "02-alternate.webp",
+          "role": "alternate",
+          "description": "Rear pockets view",
+          "required": true,
+          "upload_status": "uploaded",
+          "expected_url": "/images/products/clothing-and-fashion/jeans/levi-s-501-original-fit-men-s-jeans/02-alternate.webp",
+          "existing_url": "/images/products/clothing-and-fashion/jeans/levi-s-501-original-fit-men-s-jeans/02-alternate.webp"
+        },
+        {
+          "filename": "03-detail.webp",
+          "role": "detail",
+          "description": "Button fly & denim weave detail",
+          "required": true,
+          "upload_status": "uploaded",
+          "expected_url": "/images/products/clothing-and-fashion/jeans/levi-s-501-original-fit-men-s-jeans/03-detail.webp",
+          "existing_url": "/images/products/clothing-and-fashion/jeans/levi-s-501-original-fit-men-s-jeans/03-detail.webp"
+        },
+        {
+          "filename": "04-lifestyle.webp",
+          "role": "lifestyle",
+          "description": "Worn/styled lifestyle view",
+          "required": false,
+          "upload_status": "uploaded",
+          "expected_url": "/images/products/clothing-and-fashion/jeans/levi-s-501-original-fit-men-s-jeans/04-lifestyle.webp",
+          "existing_url": "/images/products/clothing-and-fashion/jeans/levi-s-501-original-fit-men-s-jeans/04-lifestyle.webp"
+        }
+      ],
+      "image_search": {
+        "primary": "Levis 501 Original Fit mens jeans official product images",
+        "secondary": "Levis 501 jeans rear pockets button fly detail photo"
+      },
+      "publication_status": "published",
+      "db_state": "active_published"
+    },
+    {
+      "product_id": "21a8546f-2dfe-49d1-8bc7-913a0fe66629",
+      "sku": "CLO-KID-001",
+      "product_name": "Adidas Essentials 3-Stripes Cotton Tracksuit (Kids)",
+      "brand": "Adidas",
+      "model_number": null,
+      "department": "Clothing & Fashion",
+      "department_slug": "clothing-and-fashion",
+      "category": "Kids' Clothing",
+      "category_slug": "kids-clothing",
+      "product_slug": "adidas-essentials-3-stripes-cotton-tracksuit-kids",
+      "product_folder": "frontend/public/images/products/clothing-and-fashion/kids-clothing/adidas-essentials-3-stripes-cotton-tracksuit-kids",
+      "uploaded_required": 0,
+      "uploaded_optional": 0,
+      "image_slots": [
+        {
+          "filename": "01-main.webp",
+          "role": "main",
+          "description": "Front set view",
+          "required": true,
+          "upload_status": "mismatched_unassociated",
+          "expected_url": "/images/products/clothing-and-fashion/kids-clothing/adidas-essentials-3-stripes-cotton-tracksuit-kids/01-main.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "02-alternate.webp",
+          "role": "alternate",
+          "description": "Back set view",
+          "required": true,
+          "upload_status": "mismatched_unassociated",
+          "expected_url": "/images/products/clothing-and-fashion/kids-clothing/adidas-essentials-3-stripes-cotton-tracksuit-kids/02-alternate.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "03-detail.webp",
+          "role": "detail",
+          "description": "Stripes/fabric detail",
+          "required": true,
+          "upload_status": "mismatched_unassociated",
+          "expected_url": "/images/products/clothing-and-fashion/kids-clothing/adidas-essentials-3-stripes-cotton-tracksuit-kids/03-detail.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "04-lifestyle.webp",
+          "role": "lifestyle",
+          "description": "Styled lifestyle view",
+          "required": false,
+          "upload_status": "mismatched_unassociated",
+          "expected_url": "/images/products/clothing-and-fashion/kids-clothing/adidas-essentials-3-stripes-cotton-tracksuit-kids/04-lifestyle.webp",
+          "existing_url": null
+        }
+      ],
+      "image_search": {
+        "primary": "Adidas Essentials 3-Stripes kids tracksuit official product images",
+        "secondary": "Adidas kids 3-stripes tracksuit back and fabric detail"
+      },
+      "publication_status": "hidden_mismatched_photo",
+      "db_state": "hard_deleted_no_refs"
+    },
+    {
+      "product_id": "35b8b121-45ca-4708-810d-65aff60c0df4",
+      "sku": "CLO-MEN-001",
+      "product_name": "Lacoste L.12.12 Classic Fit Cotton Polo Shirt",
+      "brand": "Lacoste",
+      "model_number": "L1212",
+      "department": "Clothing & Fashion",
+      "department_slug": "clothing-and-fashion",
+      "category": "Men's Clothing",
+      "category_slug": "mens-clothing",
+      "product_slug": "lacoste-l-12-12-classic-fit-cotton-polo-shirt",
+      "product_folder": "frontend/public/images/products/clothing-and-fashion/mens-clothing/lacoste-l-12-12-classic-fit-cotton-polo-shirt",
+      "uploaded_required": 0,
+      "uploaded_optional": 0,
+      "image_slots": [
+        {
+          "filename": "01-main.webp",
+          "role": "main",
+          "description": "Front view",
+          "required": true,
+          "upload_status": "mismatched_unassociated",
+          "expected_url": "/images/products/clothing-and-fashion/mens-clothing/lacoste-l-12-12-classic-fit-cotton-polo-shirt/01-main.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "02-alternate.webp",
+          "role": "alternate",
+          "description": "Back view",
+          "required": true,
+          "upload_status": "mismatched_unassociated",
+          "expected_url": "/images/products/clothing-and-fashion/mens-clothing/lacoste-l-12-12-classic-fit-cotton-polo-shirt/02-alternate.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "03-detail.webp",
+          "role": "detail",
+          "description": "Collar/piqu\u00e9 fabric detail",
+          "required": true,
+          "upload_status": "mismatched_unassociated",
+          "expected_url": "/images/products/clothing-and-fashion/mens-clothing/lacoste-l-12-12-classic-fit-cotton-polo-shirt/03-detail.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "04-lifestyle.webp",
+          "role": "lifestyle",
+          "description": "Worn/styled lifestyle view",
+          "required": false,
+          "upload_status": "mismatched_unassociated",
+          "expected_url": "/images/products/clothing-and-fashion/mens-clothing/lacoste-l-12-12-classic-fit-cotton-polo-shirt/04-lifestyle.webp",
+          "existing_url": null
+        }
+      ],
+      "image_search": {
+        "primary": "Lacoste L.12.12 classic fit polo shirt official product images",
+        "secondary": "Lacoste L.12.12 polo back collar pique fabric close up"
+      },
+      "publication_status": "hidden_mismatched_photo",
+      "db_state": "hard_deleted_no_refs"
+    },
+    {
+      "product_id": "94332c71-d15e-4b9c-aa91-31065b96d96b",
+      "sku": "CLO-SHR-001",
+      "product_name": "Van Heusen Men's Classic Fit Cotton Formal Shirt",
+      "brand": "Van Heusen",
+      "model_number": null,
+      "department": "Clothing & Fashion",
+      "department_slug": "clothing-and-fashion",
+      "category": "Shirts",
+      "category_slug": "shirts",
+      "product_slug": "van-heusen-men-s-classic-fit-cotton-formal-shirt",
+      "product_folder": "frontend/public/images/products/clothing-and-fashion/shirts/van-heusen-men-s-classic-fit-cotton-formal-shirt",
+      "uploaded_required": 3,
+      "uploaded_optional": 0,
+      "image_slots": [
+        {
+          "filename": "01-main.webp",
+          "role": "main",
+          "description": "Front view",
+          "required": true,
+          "upload_status": "uploaded",
+          "expected_url": "/images/products/clothing-and-fashion/shirts/van-heusen-men-s-classic-fit-cotton-formal-shirt/01-main.webp",
+          "existing_url": "/images/products/clothing-and-fashion/shirts/van-heusen-men-s-classic-fit-cotton-formal-shirt/01-main.webp"
+        },
+        {
+          "filename": "02-alternate.webp",
+          "role": "alternate",
+          "description": "Back view",
+          "required": true,
+          "upload_status": "uploaded",
+          "expected_url": "/images/products/clothing-and-fashion/shirts/van-heusen-men-s-classic-fit-cotton-formal-shirt/02-alternate.webp",
+          "existing_url": "/images/products/clothing-and-fashion/shirts/van-heusen-men-s-classic-fit-cotton-formal-shirt/02-alternate.webp"
+        },
+        {
+          "filename": "03-detail.webp",
+          "role": "detail",
+          "description": "Collar/cuff/weave detail",
+          "required": true,
+          "upload_status": "uploaded",
+          "expected_url": "/images/products/clothing-and-fashion/shirts/van-heusen-men-s-classic-fit-cotton-formal-shirt/03-detail.webp",
+          "existing_url": "/images/products/clothing-and-fashion/shirts/van-heusen-men-s-classic-fit-cotton-formal-shirt/03-detail.webp"
+        },
+        {
+          "filename": "04-lifestyle.webp",
+          "role": "lifestyle",
+          "description": "Worn/styled lifestyle view",
+          "required": false,
+          "upload_status": "pending",
+          "expected_url": "/images/products/clothing-and-fashion/shirts/van-heusen-men-s-classic-fit-cotton-formal-shirt/04-lifestyle.webp",
+          "existing_url": null
+        }
+      ],
+      "image_search": {
+        "primary": "Van Heusen mens solid white formal shirt official product images",
+        "secondary": "Van Heusen formal shirt collar cuff fabric close up"
+      },
+      "publication_status": "published",
+      "db_state": "active_published"
+    },
+    {
+      "product_id": "c5d57f4f-896b-45ac-a68f-0d09291ac2aa",
+      "sku": "CLO-TSH-001",
+      "product_name": "Uniqlo Crew Neck Short Sleeve T-Shirt (U)",
+      "brand": "Uniqlo",
+      "model_number": null,
+      "department": "Clothing & Fashion",
+      "department_slug": "clothing-and-fashion",
+      "category": "T-Shirts",
+      "category_slug": "t-shirts",
+      "product_slug": "uniqlo-crew-neck-short-sleeve-t-shirt-u",
+      "product_folder": "frontend/public/images/products/clothing-and-fashion/t-shirts/uniqlo-crew-neck-short-sleeve-t-shirt-u",
+      "uploaded_required": 0,
+      "uploaded_optional": 0,
+      "image_slots": [
+        {
+          "filename": "01-main.webp",
+          "role": "main",
+          "description": "Front view",
+          "required": true,
+          "upload_status": "mismatched_unassociated",
+          "expected_url": "/images/products/clothing-and-fashion/t-shirts/uniqlo-crew-neck-short-sleeve-t-shirt-u/01-main.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "02-alternate.webp",
+          "role": "alternate",
+          "description": "Back view",
+          "required": true,
+          "upload_status": "mismatched_unassociated",
+          "expected_url": "/images/products/clothing-and-fashion/t-shirts/uniqlo-crew-neck-short-sleeve-t-shirt-u/02-alternate.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "03-detail.webp",
+          "role": "detail",
+          "description": "Neckline & jersey weave detail",
+          "required": true,
+          "upload_status": "mismatched_unassociated",
+          "expected_url": "/images/products/clothing-and-fashion/t-shirts/uniqlo-crew-neck-short-sleeve-t-shirt-u/03-detail.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "04-lifestyle.webp",
+          "role": "lifestyle",
+          "description": "Worn/styled lifestyle view",
+          "required": false,
+          "upload_status": "pending",
+          "expected_url": "/images/products/clothing-and-fashion/t-shirts/uniqlo-crew-neck-short-sleeve-t-shirt-u/04-lifestyle.webp",
+          "existing_url": null
+        }
+      ],
+      "image_search": {
+        "primary": "Uniqlo U Crew Neck Short Sleeve T-Shirt official product images",
+        "secondary": "Uniqlo U crew neck t-shirt back collar fabric close up"
+      },
+      "publication_status": "hidden_mismatched_photo",
+      "db_state": "hard_deleted_no_refs"
+    },
+    {
+      "product_id": "39447f36-fe00-4e4f-b89f-d1ba1b0c5bd4",
+      "sku": "CLO-WMN-001",
+      "product_name": "Marks & Spencer Pure Cotton Everyday Midi Dress",
+      "brand": "Marks & Spencer",
+      "model_number": null,
+      "department": "Clothing & Fashion",
+      "department_slug": "clothing-and-fashion",
+      "category": "Women's Clothing",
+      "category_slug": "womens-clothing",
+      "product_slug": "marks-spencer-pure-cotton-everyday-midi-dress",
+      "product_folder": "frontend/public/images/products/clothing-and-fashion/womens-clothing/marks-spencer-pure-cotton-everyday-midi-dress",
+      "uploaded_required": 3,
+      "uploaded_optional": 1,
+      "image_slots": [
+        {
+          "filename": "01-main.webp",
+          "role": "main",
+          "description": "Front view",
+          "required": true,
+          "upload_status": "uploaded",
+          "expected_url": "/images/products/clothing-and-fashion/womens-clothing/marks-spencer-pure-cotton-everyday-midi-dress/01-main.webp",
+          "existing_url": "/images/products/clothing-and-fashion/womens-clothing/marks-spencer-pure-cotton-everyday-midi-dress/01-main.webp"
+        },
+        {
+          "filename": "02-alternate.webp",
+          "role": "alternate",
+          "description": "Back view",
+          "required": true,
+          "upload_status": "uploaded",
+          "expected_url": "/images/products/clothing-and-fashion/womens-clothing/marks-spencer-pure-cotton-everyday-midi-dress/02-alternate.webp",
+          "existing_url": "/images/products/clothing-and-fashion/womens-clothing/marks-spencer-pure-cotton-everyday-midi-dress/02-alternate.webp"
+        },
+        {
+          "filename": "03-detail.webp",
+          "role": "detail",
+          "description": "Fabric/hem detail",
+          "required": true,
+          "upload_status": "uploaded",
+          "expected_url": "/images/products/clothing-and-fashion/womens-clothing/marks-spencer-pure-cotton-everyday-midi-dress/03-detail.webp",
+          "existing_url": "/images/products/clothing-and-fashion/womens-clothing/marks-spencer-pure-cotton-everyday-midi-dress/03-detail.webp"
+        },
+        {
+          "filename": "04-lifestyle.webp",
+          "role": "lifestyle",
+          "description": "Worn/styled lifestyle view",
+          "required": false,
+          "upload_status": "uploaded",
+          "expected_url": "/images/products/clothing-and-fashion/womens-clothing/marks-spencer-pure-cotton-everyday-midi-dress/04-lifestyle.webp",
+          "existing_url": "/images/products/clothing-and-fashion/womens-clothing/marks-spencer-pure-cotton-everyday-midi-dress/04-lifestyle.webp"
+        }
+      ],
+      "image_search": {
+        "primary": "Marks and Spencer pure cotton midi dress official product images",
+        "secondary": "Marks and Spencer cotton midi dress back view fabric detail"
+      },
+      "publication_status": "published",
+      "db_state": "active_published"
+    },
+    {
+      "product_id": "b38e6a4a-eb65-4564-8222-e7c26610fa4e",
+      "sku": "ELC-AUD-001",
+      "product_name": "Samsung Galaxy Buds FE Wireless Earbuds (SM-R400N)",
+      "brand": "Samsung",
+      "model_number": "SM-R400N",
+      "department": "Electronics & Computers",
+      "department_slug": "electronics-and-computers",
+      "category": "Audio",
+      "category_slug": "audio",
+      "product_slug": "samsung-galaxy-buds-fe-wireless-earbuds-sm-r400n",
+      "product_folder": "frontend/public/images/products/electronics-and-computers/audio/samsung-galaxy-buds-fe-wireless-earbuds-sm-r400n",
+      "uploaded_required": 0,
+      "uploaded_optional": 0,
+      "image_slots": [
+        {
+          "filename": "01-main.webp",
+          "role": "main",
+          "description": "Primary front or three-quarter product photograph",
+          "required": true,
+          "upload_status": "pending",
+          "expected_url": "/images/products/electronics-and-computers/audio/samsung-galaxy-buds-fe-wireless-earbuds-sm-r400n/01-main.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "02-alternate.webp",
+          "role": "alternate",
+          "description": "Different angle, rear, or side view of the same model",
+          "required": true,
+          "upload_status": "pending",
+          "expected_url": "/images/products/electronics-and-computers/audio/samsung-galaxy-buds-fe-wireless-earbuds-sm-r400n/02-alternate.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "03-detail.webp",
+          "role": "detail",
+          "description": "Close-up of material, ports, buttons, label, or design detail",
+          "required": true,
+          "upload_status": "pending",
+          "expected_url": "/images/products/electronics-and-computers/audio/samsung-galaxy-buds-fe-wireless-earbuds-sm-r400n/03-detail.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "04-lifestyle.webp",
+          "role": "lifestyle",
+          "description": "Optional real-world, worn, or in-use photograph",
+          "required": false,
+          "upload_status": "pending",
+          "expected_url": "/images/products/electronics-and-computers/audio/samsung-galaxy-buds-fe-wireless-earbuds-sm-r400n/04-lifestyle.webp",
+          "existing_url": null
+        }
+      ],
+      "image_search": {
+        "primary": "Samsung Galaxy Buds FE SM-R400N official product images",
+        "secondary": "Samsung Galaxy Buds FE charging case earbuds detail photo"
+      },
+      "publication_status": "missing_photo",
+      "db_state": "hard_deleted_no_refs"
+    },
+    {
+      "product_id": "f4694485-83c1-44a9-94ec-ba58415745f6",
+      "sku": "ELC-ACC-001",
+      "product_name": "Logitech M185 Wireless Mouse",
+      "brand": "Logitech",
+      "model_number": "M185",
+      "department": "Electronics & Computers",
+      "department_slug": "electronics-and-computers",
+      "category": "Computer Accessories",
+      "category_slug": "computer-accessories",
+      "product_slug": "logitech-m185-wireless-mouse",
+      "product_folder": "frontend/public/images/products/electronics-and-computers/computer-accessories/logitech-m185-wireless-mouse",
+      "uploaded_required": 0,
+      "uploaded_optional": 0,
+      "image_slots": [
+        {
+          "filename": "01-main.webp",
+          "role": "main",
+          "description": "Primary front or three-quarter product photograph",
+          "required": true,
+          "upload_status": "pending",
+          "expected_url": "/images/products/electronics-and-computers/computer-accessories/logitech-m185-wireless-mouse/01-main.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "02-alternate.webp",
+          "role": "alternate",
+          "description": "Different angle, rear, or side view of the same model",
+          "required": true,
+          "upload_status": "pending",
+          "expected_url": "/images/products/electronics-and-computers/computer-accessories/logitech-m185-wireless-mouse/02-alternate.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "03-detail.webp",
+          "role": "detail",
+          "description": "Close-up of material, ports, buttons, label, or design detail",
+          "required": true,
+          "upload_status": "pending",
+          "expected_url": "/images/products/electronics-and-computers/computer-accessories/logitech-m185-wireless-mouse/03-detail.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "04-lifestyle.webp",
+          "role": "lifestyle",
+          "description": "Optional real-world, worn, or in-use photograph",
+          "required": false,
+          "upload_status": "pending",
+          "expected_url": "/images/products/electronics-and-computers/computer-accessories/logitech-m185-wireless-mouse/04-lifestyle.webp",
+          "existing_url": null
+        }
+      ],
+      "image_search": {
+        "primary": "Logitech M185 wireless mouse official product images",
+        "secondary": "Logitech M185 bottom sensor USB receiver detail photo"
+      },
+      "publication_status": "missing_photo",
+      "db_state": "hard_deleted_no_refs"
+    },
+    {
+      "product_id": "9910bed9-390a-4d4f-b4c4-5c91f5aa3914",
+      "sku": "ELC-CMP-001",
+      "product_name": "Apple Mac mini (M2 Chip, 8GB RAM, 256GB SSD)",
+      "brand": "Apple",
+      "model_number": "MMFJ3",
+      "department": "Electronics & Computers",
+      "department_slug": "electronics-and-computers",
+      "category": "Computers",
+      "category_slug": "computers",
+      "product_slug": "apple-mac-mini-m2-chip-8gb-ram-256gb-ssd",
+      "product_folder": "frontend/public/images/products/electronics-and-computers/computers/apple-mac-mini-m2-chip-8gb-ram-256gb-ssd",
+      "uploaded_required": 0,
+      "uploaded_optional": 0,
+      "image_slots": [
+        {
+          "filename": "01-main.webp",
+          "role": "main",
+          "description": "Primary front or three-quarter product photograph",
+          "required": true,
+          "upload_status": "pending",
+          "expected_url": "/images/products/electronics-and-computers/computers/apple-mac-mini-m2-chip-8gb-ram-256gb-ssd/01-main.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "02-alternate.webp",
+          "role": "alternate",
+          "description": "Different angle, rear, or side view of the same model",
+          "required": true,
+          "upload_status": "pending",
+          "expected_url": "/images/products/electronics-and-computers/computers/apple-mac-mini-m2-chip-8gb-ram-256gb-ssd/02-alternate.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "03-detail.webp",
+          "role": "detail",
+          "description": "Close-up of material, ports, buttons, label, or design detail",
+          "required": true,
+          "upload_status": "pending",
+          "expected_url": "/images/products/electronics-and-computers/computers/apple-mac-mini-m2-chip-8gb-ram-256gb-ssd/03-detail.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "04-lifestyle.webp",
+          "role": "lifestyle",
+          "description": "Optional real-world, worn, or in-use photograph",
+          "required": false,
+          "upload_status": "pending",
+          "expected_url": "/images/products/electronics-and-computers/computers/apple-mac-mini-m2-chip-8gb-ram-256gb-ssd/04-lifestyle.webp",
+          "existing_url": null
+        }
+      ],
+      "image_search": {
+        "primary": "Apple Mac mini M2 official product images",
+        "secondary": "Apple Mac mini M2 rear ports aluminum enclosure detail"
+      },
+      "publication_status": "missing_photo",
+      "db_state": "hard_deleted_no_refs"
+    },
+    {
+      "product_id": "31ac27de-9b82-4d1d-a1e9-37ec85627157",
+      "sku": "ELC-GEN-001",
+      "product_name": "Anker 511 Nano 3 USB-C 30W Charger (A2147)",
+      "brand": "Anker",
+      "model_number": "A2147",
+      "department": "Electronics & Computers",
+      "department_slug": "electronics-and-computers",
+      "category": "Electronics",
+      "category_slug": "electronics",
+      "product_slug": "anker-511-nano-3-usb-c-30w-charger-a2147",
+      "product_folder": "frontend/public/images/products/electronics-and-computers/electronics/anker-511-nano-3-usb-c-30w-charger-a2147",
+      "uploaded_required": 0,
+      "uploaded_optional": 0,
+      "image_slots": [
+        {
+          "filename": "01-main.webp",
+          "role": "main",
+          "description": "Primary front or three-quarter product photograph",
+          "required": true,
+          "upload_status": "pending",
+          "expected_url": "/images/products/electronics-and-computers/electronics/anker-511-nano-3-usb-c-30w-charger-a2147/01-main.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "02-alternate.webp",
+          "role": "alternate",
+          "description": "Different angle, rear, or side view of the same model",
+          "required": true,
+          "upload_status": "pending",
+          "expected_url": "/images/products/electronics-and-computers/electronics/anker-511-nano-3-usb-c-30w-charger-a2147/02-alternate.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "03-detail.webp",
+          "role": "detail",
+          "description": "Close-up of material, ports, buttons, label, or design detail",
+          "required": true,
+          "upload_status": "pending",
+          "expected_url": "/images/products/electronics-and-computers/electronics/anker-511-nano-3-usb-c-30w-charger-a2147/03-detail.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "04-lifestyle.webp",
+          "role": "lifestyle",
+          "description": "Optional real-world, worn, or in-use photograph",
+          "required": false,
+          "upload_status": "pending",
+          "expected_url": "/images/products/electronics-and-computers/electronics/anker-511-nano-3-usb-c-30w-charger-a2147/04-lifestyle.webp",
+          "existing_url": null
+        }
+      ],
+      "image_search": {
+        "primary": "Anker 511 Nano 3 30W USB-C charger A2147 official product images",
+        "secondary": "Anker Nano 3 A2147 port prongs size comparison detail"
+      },
+      "publication_status": "missing_photo",
+      "db_state": "hard_deleted_no_refs"
+    },
+    {
+      "product_id": "b4f35669-f7da-40da-9927-f2b90feb3f9a",
+      "sku": "ELC-LAP-001",
+      "product_name": "Apple MacBook Air 13-inch (M2 Chip, 8GB, 256GB)",
+      "brand": "Apple",
+      "model_number": "MLY33 / MLY13",
+      "department": "Electronics & Computers",
+      "department_slug": "electronics-and-computers",
+      "category": "Laptops",
+      "category_slug": "laptops",
+      "product_slug": "apple-macbook-air-13-inch-m2-chip-8gb-256gb",
+      "product_folder": "frontend/public/images/products/electronics-and-computers/laptops/apple-macbook-air-13-inch-m2-chip-8gb-256gb",
+      "uploaded_required": 0,
+      "uploaded_optional": 0,
+      "image_slots": [
+        {
+          "filename": "01-main.webp",
+          "role": "main",
+          "description": "Primary front or three-quarter product photograph",
+          "required": true,
+          "upload_status": "pending",
+          "expected_url": "/images/products/electronics-and-computers/laptops/apple-macbook-air-13-inch-m2-chip-8gb-256gb/01-main.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "02-alternate.webp",
+          "role": "alternate",
+          "description": "Different angle, rear, or side view of the same model",
+          "required": true,
+          "upload_status": "pending",
+          "expected_url": "/images/products/electronics-and-computers/laptops/apple-macbook-air-13-inch-m2-chip-8gb-256gb/02-alternate.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "03-detail.webp",
+          "role": "detail",
+          "description": "Close-up of material, ports, buttons, label, or design detail",
+          "required": true,
+          "upload_status": "pending",
+          "expected_url": "/images/products/electronics-and-computers/laptops/apple-macbook-air-13-inch-m2-chip-8gb-256gb/03-detail.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "04-lifestyle.webp",
+          "role": "lifestyle",
+          "description": "Optional real-world, worn, or in-use photograph",
+          "required": false,
+          "upload_status": "pending",
+          "expected_url": "/images/products/electronics-and-computers/laptops/apple-macbook-air-13-inch-m2-chip-8gb-256gb/04-lifestyle.webp",
+          "existing_url": null
+        }
+      ],
+      "image_search": {
+        "primary": "Apple MacBook Air 13-inch M2 official product images",
+        "secondary": "Apple MacBook Air M2 side ports keyboard detail photo"
+      },
+      "publication_status": "missing_photo",
+      "db_state": "hard_deleted_no_refs"
+    },
+    {
+      "product_id": "7da4d3a6-a215-448c-a0fa-b92b1b0449ea",
+      "sku": "ELC-MON-001",
+      "product_name": "Dell UltraSharp 27 4K USB-C Hub Monitor (U2723QE)",
+      "brand": "Dell",
+      "model_number": "U2723QE",
+      "department": "Electronics & Computers",
+      "department_slug": "electronics-and-computers",
+      "category": "Monitors",
+      "category_slug": "monitors",
+      "product_slug": "dell-ultrasharp-27-4k-usb-c-hub-monitor-u2723qe",
+      "product_folder": "frontend/public/images/products/electronics-and-computers/monitors/dell-ultrasharp-27-4k-usb-c-hub-monitor-u2723qe",
+      "uploaded_required": 0,
+      "uploaded_optional": 0,
+      "image_slots": [
+        {
+          "filename": "01-main.webp",
+          "role": "main",
+          "description": "Primary front or three-quarter product photograph",
+          "required": true,
+          "upload_status": "pending",
+          "expected_url": "/images/products/electronics-and-computers/monitors/dell-ultrasharp-27-4k-usb-c-hub-monitor-u2723qe/01-main.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "02-alternate.webp",
+          "role": "alternate",
+          "description": "Different angle, rear, or side view of the same model",
+          "required": true,
+          "upload_status": "pending",
+          "expected_url": "/images/products/electronics-and-computers/monitors/dell-ultrasharp-27-4k-usb-c-hub-monitor-u2723qe/02-alternate.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "03-detail.webp",
+          "role": "detail",
+          "description": "Close-up of material, ports, buttons, label, or design detail",
+          "required": true,
+          "upload_status": "pending",
+          "expected_url": "/images/products/electronics-and-computers/monitors/dell-ultrasharp-27-4k-usb-c-hub-monitor-u2723qe/03-detail.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "04-lifestyle.webp",
+          "role": "lifestyle",
+          "description": "Optional real-world, worn, or in-use photograph",
+          "required": false,
+          "upload_status": "pending",
+          "expected_url": "/images/products/electronics-and-computers/monitors/dell-ultrasharp-27-4k-usb-c-hub-monitor-u2723qe/04-lifestyle.webp",
+          "existing_url": null
+        }
+      ],
+      "image_search": {
+        "primary": "Dell UltraSharp U2723QE 27 4K monitor official product images",
+        "secondary": "Dell U2723QE rear ports stand profile detail photo"
+      },
+      "publication_status": "missing_photo",
+      "db_state": "hard_deleted_no_refs"
+    },
+    {
+      "product_id": "55ec9af0-a09e-4194-b243-2d9067f39342",
+      "sku": "ELC-NET-001",
+      "product_name": "TP-Link Archer AX55 AX3000 Dual-Band Wi-Fi 6 Router",
+      "brand": "TP-Link",
+      "model_number": "Archer AX55",
+      "department": "Electronics & Computers",
+      "department_slug": "electronics-and-computers",
+      "category": "Networking",
+      "category_slug": "networking",
+      "product_slug": "tp-link-archer-ax55-ax3000-dual-band-wi-fi-6-router",
+      "product_folder": "frontend/public/images/products/electronics-and-computers/networking/tp-link-archer-ax55-ax3000-dual-band-wi-fi-6-router",
+      "uploaded_required": 0,
+      "uploaded_optional": 0,
+      "image_slots": [
+        {
+          "filename": "01-main.webp",
+          "role": "main",
+          "description": "Primary front or three-quarter product photograph",
+          "required": true,
+          "upload_status": "pending",
+          "expected_url": "/images/products/electronics-and-computers/networking/tp-link-archer-ax55-ax3000-dual-band-wi-fi-6-router/01-main.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "02-alternate.webp",
+          "role": "alternate",
+          "description": "Different angle, rear, or side view of the same model",
+          "required": true,
+          "upload_status": "pending",
+          "expected_url": "/images/products/electronics-and-computers/networking/tp-link-archer-ax55-ax3000-dual-band-wi-fi-6-router/02-alternate.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "03-detail.webp",
+          "role": "detail",
+          "description": "Close-up of material, ports, buttons, label, or design detail",
+          "required": true,
+          "upload_status": "pending",
+          "expected_url": "/images/products/electronics-and-computers/networking/tp-link-archer-ax55-ax3000-dual-band-wi-fi-6-router/03-detail.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "04-lifestyle.webp",
+          "role": "lifestyle",
+          "description": "Optional real-world, worn, or in-use photograph",
+          "required": false,
+          "upload_status": "pending",
+          "expected_url": "/images/products/electronics-and-computers/networking/tp-link-archer-ax55-ax3000-dual-band-wi-fi-6-router/04-lifestyle.webp",
+          "existing_url": null
+        }
+      ],
+      "image_search": {
+        "primary": "TP-Link Archer AX55 Wi-Fi 6 router official product images",
+        "secondary": "TP-Link Archer AX55 rear ports antennas detail photo"
+      },
+      "publication_status": "missing_photo",
+      "db_state": "hard_deleted_no_refs"
+    },
+    {
+      "product_id": "735ed4ad-7ffc-4325-8a4a-14b417465152",
+      "sku": "ELC-PHN-001",
+      "product_name": "Samsung Galaxy S24 5G Smartphone (8GB, 256GB)",
+      "brand": "Samsung",
+      "model_number": "SM-S921B",
+      "department": "Electronics & Computers",
+      "department_slug": "electronics-and-computers",
+      "category": "Smartphones",
+      "category_slug": "smartphones",
+      "product_slug": "samsung-galaxy-s24-5g-smartphone-8gb-256gb",
+      "product_folder": "frontend/public/images/products/electronics-and-computers/smartphones/samsung-galaxy-s24-5g-smartphone-8gb-256gb",
+      "uploaded_required": 0,
+      "uploaded_optional": 0,
+      "image_slots": [
+        {
+          "filename": "01-main.webp",
+          "role": "main",
+          "description": "Primary front or three-quarter product photograph",
+          "required": true,
+          "upload_status": "pending",
+          "expected_url": "/images/products/electronics-and-computers/smartphones/samsung-galaxy-s24-5g-smartphone-8gb-256gb/01-main.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "02-alternate.webp",
+          "role": "alternate",
+          "description": "Different angle, rear, or side view of the same model",
+          "required": true,
+          "upload_status": "pending",
+          "expected_url": "/images/products/electronics-and-computers/smartphones/samsung-galaxy-s24-5g-smartphone-8gb-256gb/02-alternate.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "03-detail.webp",
+          "role": "detail",
+          "description": "Close-up of material, ports, buttons, label, or design detail",
+          "required": true,
+          "upload_status": "pending",
+          "expected_url": "/images/products/electronics-and-computers/smartphones/samsung-galaxy-s24-5g-smartphone-8gb-256gb/03-detail.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "04-lifestyle.webp",
+          "role": "lifestyle",
+          "description": "Optional real-world, worn, or in-use photograph",
+          "required": false,
+          "upload_status": "pending",
+          "expected_url": "/images/products/electronics-and-computers/smartphones/samsung-galaxy-s24-5g-smartphone-8gb-256gb/04-lifestyle.webp",
+          "existing_url": null
+        }
+      ],
+      "image_search": {
+        "primary": "Samsung Galaxy S24 5G official product images",
+        "secondary": "Samsung Galaxy S24 rear cameras aluminum frame detail photo"
+      },
+      "publication_status": "missing_photo",
+      "db_state": "hard_deleted_no_refs"
+    },
+    {
+      "product_id": "c8c8858e-92fb-46c3-8e90-b3fa00d81306",
+      "sku": "ELC-WTC-001",
+      "product_name": "Apple Watch SE (2nd Generation, GPS, 40mm)",
+      "brand": "Apple",
+      "model_number": "SE 2nd Gen 40mm GPS",
+      "department": "Electronics & Computers",
+      "department_slug": "electronics-and-computers",
+      "category": "Smartwatches",
+      "category_slug": "smartwatches",
+      "product_slug": "apple-watch-se-2nd-generation-gps-40mm",
+      "product_folder": "frontend/public/images/products/electronics-and-computers/smartwatches/apple-watch-se-2nd-generation-gps-40mm",
+      "uploaded_required": 0,
+      "uploaded_optional": 0,
+      "image_slots": [
+        {
+          "filename": "01-main.webp",
+          "role": "main",
+          "description": "Primary front or three-quarter product photograph",
+          "required": true,
+          "upload_status": "pending",
+          "expected_url": "/images/products/electronics-and-computers/smartwatches/apple-watch-se-2nd-generation-gps-40mm/01-main.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "02-alternate.webp",
+          "role": "alternate",
+          "description": "Different angle, rear, or side view of the same model",
+          "required": true,
+          "upload_status": "pending",
+          "expected_url": "/images/products/electronics-and-computers/smartwatches/apple-watch-se-2nd-generation-gps-40mm/02-alternate.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "03-detail.webp",
+          "role": "detail",
+          "description": "Close-up of material, ports, buttons, label, or design detail",
+          "required": true,
+          "upload_status": "pending",
+          "expected_url": "/images/products/electronics-and-computers/smartwatches/apple-watch-se-2nd-generation-gps-40mm/03-detail.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "04-lifestyle.webp",
+          "role": "lifestyle",
+          "description": "Optional real-world, worn, or in-use photograph",
+          "required": false,
+          "upload_status": "pending",
+          "expected_url": "/images/products/electronics-and-computers/smartwatches/apple-watch-se-2nd-generation-gps-40mm/04-lifestyle.webp",
+          "existing_url": null
+        }
+      ],
+      "image_search": {
+        "primary": "Apple Watch SE 2nd Gen 40mm GPS official product images",
+        "secondary": "Apple Watch SE back sensor crown band detail photo"
+      },
+      "publication_status": "missing_photo",
+      "db_state": "hard_deleted_no_refs"
+    },
+    {
+      "product_id": "ecbdbf7e-cd1d-4846-a921-4f65ec118e26",
+      "sku": "ELC-STR-001",
+      "product_name": "Samsung T7 Shield Portable SSD (1TB)",
+      "brand": "Samsung",
+      "model_number": "MU-PE1T0S",
+      "department": "Electronics & Computers",
+      "department_slug": "electronics-and-computers",
+      "category": "Storage",
+      "category_slug": "storage",
+      "product_slug": "samsung-t7-shield-portable-ssd-1tb",
+      "product_folder": "frontend/public/images/products/electronics-and-computers/storage/samsung-t7-shield-portable-ssd-1tb",
+      "uploaded_required": 0,
+      "uploaded_optional": 0,
+      "image_slots": [
+        {
+          "filename": "01-main.webp",
+          "role": "main",
+          "description": "Primary front or three-quarter product photograph",
+          "required": true,
+          "upload_status": "pending",
+          "expected_url": "/images/products/electronics-and-computers/storage/samsung-t7-shield-portable-ssd-1tb/01-main.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "02-alternate.webp",
+          "role": "alternate",
+          "description": "Different angle, rear, or side view of the same model",
+          "required": true,
+          "upload_status": "pending",
+          "expected_url": "/images/products/electronics-and-computers/storage/samsung-t7-shield-portable-ssd-1tb/02-alternate.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "03-detail.webp",
+          "role": "detail",
+          "description": "Close-up of material, ports, buttons, label, or design detail",
+          "required": true,
+          "upload_status": "pending",
+          "expected_url": "/images/products/electronics-and-computers/storage/samsung-t7-shield-portable-ssd-1tb/03-detail.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "04-lifestyle.webp",
+          "role": "lifestyle",
+          "description": "Optional real-world, worn, or in-use photograph",
+          "required": false,
+          "upload_status": "pending",
+          "expected_url": "/images/products/electronics-and-computers/storage/samsung-t7-shield-portable-ssd-1tb/04-lifestyle.webp",
+          "existing_url": null
+        }
+      ],
+      "image_search": {
+        "primary": "Samsung T7 Shield 1TB portable SSD MU-PE1T0S official product images",
+        "secondary": "Samsung T7 Shield SSD USB-C port rubber grip detail photo"
+      },
+      "publication_status": "missing_photo",
+      "db_state": "hard_deleted_no_refs"
+    },
+    {
+      "product_id": "db543dac-cb55-45b3-abf7-7e6baa54a66e",
+      "sku": "ELC-TCH-001",
+      "product_name": "Amazon Kindle Paperwhite (11th Generation, 8GB)",
+      "brand": "Amazon",
+      "model_number": "11th Gen",
+      "department": "Electronics & Computers",
+      "department_slug": "electronics-and-computers",
+      "category": "Technology",
+      "category_slug": "technology",
+      "product_slug": "amazon-kindle-paperwhite-11th-generation-8gb",
+      "product_folder": "frontend/public/images/products/electronics-and-computers/technology/amazon-kindle-paperwhite-11th-generation-8gb",
+      "uploaded_required": 0,
+      "uploaded_optional": 0,
+      "image_slots": [
+        {
+          "filename": "01-main.webp",
+          "role": "main",
+          "description": "Primary front or three-quarter product photograph",
+          "required": true,
+          "upload_status": "pending",
+          "expected_url": "/images/products/electronics-and-computers/technology/amazon-kindle-paperwhite-11th-generation-8gb/01-main.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "02-alternate.webp",
+          "role": "alternate",
+          "description": "Different angle, rear, or side view of the same model",
+          "required": true,
+          "upload_status": "pending",
+          "expected_url": "/images/products/electronics-and-computers/technology/amazon-kindle-paperwhite-11th-generation-8gb/02-alternate.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "03-detail.webp",
+          "role": "detail",
+          "description": "Close-up of material, ports, buttons, label, or design detail",
+          "required": true,
+          "upload_status": "pending",
+          "expected_url": "/images/products/electronics-and-computers/technology/amazon-kindle-paperwhite-11th-generation-8gb/03-detail.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "04-lifestyle.webp",
+          "role": "lifestyle",
+          "description": "Optional real-world, worn, or in-use photograph",
+          "required": false,
+          "upload_status": "pending",
+          "expected_url": "/images/products/electronics-and-computers/technology/amazon-kindle-paperwhite-11th-generation-8gb/04-lifestyle.webp",
+          "existing_url": null
+        }
+      ],
+      "image_search": {
+        "primary": "Amazon Kindle Paperwhite 11th Generation official product images",
+        "secondary": "Kindle Paperwhite 11th Gen back USB-C port display detail"
+      },
+      "publication_status": "missing_photo",
+      "db_state": "hard_deleted_no_refs"
+    },
+    {
+      "product_id": "d2423fdb-55d9-469f-af8e-2e535e848ab9",
+      "sku": "FTW-CSL-001",
+      "product_name": "Clarks Desert Boot Suede Casual Shoes",
+      "brand": "Clarks",
+      "model_number": null,
+      "department": "Footwear",
+      "department_slug": "footwear",
+      "category": "Casual Shoes",
+      "category_slug": "casual-shoes",
+      "product_slug": "clarks-desert-boot-suede-casual-shoes",
+      "product_folder": "frontend/public/images/products/footwear/casual-shoes/clarks-desert-boot-suede-casual-shoes",
+      "uploaded_required": 0,
+      "uploaded_optional": 0,
+      "image_slots": [
+        {
+          "filename": "01-main.webp",
+          "role": "main",
+          "description": "Side profile",
+          "required": true,
+          "upload_status": "pending",
+          "expected_url": "/images/products/footwear/casual-shoes/clarks-desert-boot-suede-casual-shoes/01-main.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "02-alternate.webp",
+          "role": "alternate",
+          "description": "Top-down view",
+          "required": true,
+          "upload_status": "pending",
+          "expected_url": "/images/products/footwear/casual-shoes/clarks-desert-boot-suede-casual-shoes/02-alternate.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "03-detail.webp",
+          "role": "detail",
+          "description": "Sole & suede close-up",
+          "required": true,
+          "upload_status": "pending",
+          "expected_url": "/images/products/footwear/casual-shoes/clarks-desert-boot-suede-casual-shoes/03-detail.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "04-lifestyle.webp",
+          "role": "lifestyle",
+          "description": "On-foot lifestyle view",
+          "required": false,
+          "upload_status": "pending",
+          "expected_url": "/images/products/footwear/casual-shoes/clarks-desert-boot-suede-casual-shoes/04-lifestyle.webp",
+          "existing_url": null
+        }
+      ],
+      "image_search": {
+        "primary": "Clarks Desert Boot suede official product images",
+        "secondary": "Clarks Desert Boot top view crepe sole detail photo"
+      },
+      "publication_status": "missing_photo",
+      "db_state": "hard_deleted_no_refs"
+    },
+    {
+      "product_id": "0a47ce36-8eb3-4b1c-b020-9e58eb2fde75",
+      "sku": "FTW-RUN-001",
+      "product_name": "ASICS Gel-Kayano 30 Running Shoes",
+      "brand": "ASICS",
+      "model_number": "Gel-Kayano 30",
+      "department": "Footwear",
+      "department_slug": "footwear",
+      "category": "Running Shoes",
+      "category_slug": "running-shoes",
+      "product_slug": "asics-gel-kayano-30-running-shoes",
+      "product_folder": "frontend/public/images/products/footwear/running-shoes/asics-gel-kayano-30-running-shoes",
+      "uploaded_required": 0,
+      "uploaded_optional": 0,
+      "image_slots": [
+        {
+          "filename": "01-main.webp",
+          "role": "main",
+          "description": "Side profile",
+          "required": true,
+          "upload_status": "pending",
+          "expected_url": "/images/products/footwear/running-shoes/asics-gel-kayano-30-running-shoes/01-main.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "02-alternate.webp",
+          "role": "alternate",
+          "description": "Top-down view",
+          "required": true,
+          "upload_status": "pending",
+          "expected_url": "/images/products/footwear/running-shoes/asics-gel-kayano-30-running-shoes/02-alternate.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "03-detail.webp",
+          "role": "detail",
+          "description": "Outsole & knit mesh close-up",
+          "required": true,
+          "upload_status": "pending",
+          "expected_url": "/images/products/footwear/running-shoes/asics-gel-kayano-30-running-shoes/03-detail.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "04-lifestyle.webp",
+          "role": "lifestyle",
+          "description": "On-foot/running view",
+          "required": false,
+          "upload_status": "pending",
+          "expected_url": "/images/products/footwear/running-shoes/asics-gel-kayano-30-running-shoes/04-lifestyle.webp",
+          "existing_url": null
+        }
+      ],
+      "image_search": {
+        "primary": "ASICS Gel-Kayano 30 running shoes official product images",
+        "secondary": "ASICS Gel-Kayano 30 top outsole heel detail photo"
+      },
+      "publication_status": "missing_photo",
+      "db_state": "hard_deleted_no_refs"
+    },
+    {
+      "product_id": "fb3f7c8d-d83f-41e0-85e0-b16f62bd5445",
+      "sku": "FTW-SND-001",
+      "product_name": "Crocs Classic Clog Sandals",
+      "brand": "Crocs",
+      "model_number": "10001",
+      "department": "Footwear",
+      "department_slug": "footwear",
+      "category": "Sandals",
+      "category_slug": "sandals",
+      "product_slug": "crocs-classic-clog-sandals",
+      "product_folder": "frontend/public/images/products/footwear/sandals/crocs-classic-clog-sandals",
+      "uploaded_required": 0,
+      "uploaded_optional": 0,
+      "image_slots": [
+        {
+          "filename": "01-main.webp",
+          "role": "main",
+          "description": "Side profile",
+          "required": true,
+          "upload_status": "pending",
+          "expected_url": "/images/products/footwear/sandals/crocs-classic-clog-sandals/01-main.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "02-alternate.webp",
+          "role": "alternate",
+          "description": "Top-down view",
+          "required": true,
+          "upload_status": "pending",
+          "expected_url": "/images/products/footwear/sandals/crocs-classic-clog-sandals/02-alternate.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "03-detail.webp",
+          "role": "detail",
+          "description": "Strap/sole detail",
+          "required": true,
+          "upload_status": "pending",
+          "expected_url": "/images/products/footwear/sandals/crocs-classic-clog-sandals/03-detail.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "04-lifestyle.webp",
+          "role": "lifestyle",
+          "description": "Casual worn view",
+          "required": false,
+          "upload_status": "pending",
+          "expected_url": "/images/products/footwear/sandals/crocs-classic-clog-sandals/04-lifestyle.webp",
+          "existing_url": null
+        }
+      ],
+      "image_search": {
+        "primary": "Crocs Classic Clog 10001 official product images",
+        "secondary": "Crocs Classic Clog top view outsole strap detail photo"
+      },
+      "publication_status": "missing_photo",
+      "db_state": "hard_deleted_no_refs"
+    },
+    {
+      "product_id": "c0e82cc3-c69e-4542-91ca-54bd91de39e4",
+      "sku": "FTW-SNK-001",
+      "product_name": "Adidas Stan Smith Classic White Sneakers",
+      "brand": "Adidas",
+      "model_number": "Stan Smith",
+      "department": "Footwear",
+      "department_slug": "footwear",
+      "category": "Sneakers",
+      "category_slug": "sneakers",
+      "product_slug": "adidas-stan-smith-classic-white-sneakers",
+      "product_folder": "frontend/public/images/products/footwear/sneakers/adidas-stan-smith-classic-white-sneakers",
+      "uploaded_required": 0,
+      "uploaded_optional": 0,
+      "image_slots": [
+        {
+          "filename": "01-main.webp",
+          "role": "main",
+          "description": "Side profile",
+          "required": true,
+          "upload_status": "pending",
+          "expected_url": "/images/products/footwear/sneakers/adidas-stan-smith-classic-white-sneakers/01-main.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "02-alternate.webp",
+          "role": "alternate",
+          "description": "Top-down view",
+          "required": true,
+          "upload_status": "pending",
+          "expected_url": "/images/products/footwear/sneakers/adidas-stan-smith-classic-white-sneakers/02-alternate.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "03-detail.webp",
+          "role": "detail",
+          "description": "Heel tab/cupsole detail",
+          "required": true,
+          "upload_status": "pending",
+          "expected_url": "/images/products/footwear/sneakers/adidas-stan-smith-classic-white-sneakers/03-detail.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "04-lifestyle.webp",
+          "role": "lifestyle",
+          "description": "On-foot lifestyle view",
+          "required": false,
+          "upload_status": "pending",
+          "expected_url": "/images/products/footwear/sneakers/adidas-stan-smith-classic-white-sneakers/04-lifestyle.webp",
+          "existing_url": null
+        }
+      ],
+      "image_search": {
+        "primary": "Adidas Stan Smith white green official product images",
+        "secondary": "Adidas Stan Smith heel tab sole perforated side detail"
+      },
+      "publication_status": "missing_photo",
+      "db_state": "hard_deleted_no_refs"
+    },
+    {
+      "product_id": "43cb72ae-b0c7-4d42-b505-67eac2ea5eb2",
+      "sku": "GRC-BEV-001",
+      "product_name": "Tata Tea Gold Leaf Black Tea (500g)",
+      "brand": "Tata Tea",
+      "model_number": null,
+      "department": "Grocery",
+      "department_slug": "grocery",
+      "category": "Beverages",
+      "category_slug": "beverages",
+      "product_slug": "tata-tea-gold-leaf-black-tea-500g",
+      "product_folder": "frontend/public/images/products/grocery/beverages/tata-tea-gold-leaf-black-tea-500g",
+      "uploaded_required": 0,
+      "uploaded_optional": 0,
+      "image_slots": [
+        {
+          "filename": "01-main.webp",
+          "role": "main",
+          "description": "Primary front or three-quarter product photograph",
+          "required": true,
+          "upload_status": "pending",
+          "expected_url": "/images/products/grocery/beverages/tata-tea-gold-leaf-black-tea-500g/01-main.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "02-alternate.webp",
+          "role": "alternate",
+          "description": "Different angle, rear, or side view of the same model",
+          "required": true,
+          "upload_status": "pending",
+          "expected_url": "/images/products/grocery/beverages/tata-tea-gold-leaf-black-tea-500g/02-alternate.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "03-detail.webp",
+          "role": "detail",
+          "description": "Close-up of material, ports, buttons, label, or design detail",
+          "required": true,
+          "upload_status": "pending",
+          "expected_url": "/images/products/grocery/beverages/tata-tea-gold-leaf-black-tea-500g/03-detail.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "04-lifestyle.webp",
+          "role": "lifestyle",
+          "description": "Optional real-world, worn, or in-use photograph",
+          "required": false,
+          "upload_status": "pending",
+          "expected_url": "/images/products/grocery/beverages/tata-tea-gold-leaf-black-tea-500g/04-lifestyle.webp",
+          "existing_url": null
+        }
+      ],
+      "image_search": {
+        "primary": "Tata Tea Gold 500g pack official product images",
+        "secondary": "Tata Tea Gold back nutrition label loose tea leaves detail"
+      },
+      "publication_status": "missing_photo",
+      "db_state": "hard_deleted_no_refs"
+    },
+    {
+      "product_id": "a34cc01f-9807-4e6e-8488-cbe7f975f049",
+      "sku": "GRC-SNK-001",
+      "product_name": "Lay's Classic Salted Potato Chips",
+      "brand": "Lay's",
+      "model_number": null,
+      "department": "Grocery",
+      "department_slug": "grocery",
+      "category": "Snacks",
+      "category_slug": "snacks",
+      "product_slug": "lay-s-classic-salted-potato-chips",
+      "product_folder": "frontend/public/images/products/grocery/snacks/lay-s-classic-salted-potato-chips",
+      "uploaded_required": 0,
+      "uploaded_optional": 0,
+      "image_slots": [
+        {
+          "filename": "01-main.webp",
+          "role": "main",
+          "description": "Primary front or three-quarter product photograph",
+          "required": true,
+          "upload_status": "pending",
+          "expected_url": "/images/products/grocery/snacks/lay-s-classic-salted-potato-chips/01-main.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "02-alternate.webp",
+          "role": "alternate",
+          "description": "Different angle, rear, or side view of the same model",
+          "required": true,
+          "upload_status": "pending",
+          "expected_url": "/images/products/grocery/snacks/lay-s-classic-salted-potato-chips/02-alternate.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "03-detail.webp",
+          "role": "detail",
+          "description": "Close-up of material, ports, buttons, label, or design detail",
+          "required": true,
+          "upload_status": "pending",
+          "expected_url": "/images/products/grocery/snacks/lay-s-classic-salted-potato-chips/03-detail.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "04-lifestyle.webp",
+          "role": "lifestyle",
+          "description": "Optional real-world, worn, or in-use photograph",
+          "required": false,
+          "upload_status": "pending",
+          "expected_url": "/images/products/grocery/snacks/lay-s-classic-salted-potato-chips/04-lifestyle.webp",
+          "existing_url": null
+        }
+      ],
+      "image_search": {
+        "primary": "Lays Classic Salted potato chips yellow bag official product images",
+        "secondary": "Lays Classic Salted back nutrition panel chips detail"
+      },
+      "publication_status": "missing_photo",
+      "db_state": "hard_deleted_no_refs"
+    },
+    {
+      "product_id": "00df110b-22e9-4920-9f40-1fde53b6631c",
+      "sku": "GRC-STP-001",
+      "product_name": "Aashirvaad Shudh Chakki Whole Wheat Atta (5kg)",
+      "brand": "Aashirvaad",
+      "model_number": null,
+      "department": "Grocery",
+      "department_slug": "grocery",
+      "category": "Staples",
+      "category_slug": "staples",
+      "product_slug": "aashirvaad-shudh-chakki-whole-wheat-atta-5kg",
+      "product_folder": "frontend/public/images/products/grocery/staples/aashirvaad-shudh-chakki-whole-wheat-atta-5kg",
+      "uploaded_required": 0,
+      "uploaded_optional": 0,
+      "image_slots": [
+        {
+          "filename": "01-main.webp",
+          "role": "main",
+          "description": "Primary front or three-quarter product photograph",
+          "required": true,
+          "upload_status": "pending",
+          "expected_url": "/images/products/grocery/staples/aashirvaad-shudh-chakki-whole-wheat-atta-5kg/01-main.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "02-alternate.webp",
+          "role": "alternate",
+          "description": "Different angle, rear, or side view of the same model",
+          "required": true,
+          "upload_status": "pending",
+          "expected_url": "/images/products/grocery/staples/aashirvaad-shudh-chakki-whole-wheat-atta-5kg/02-alternate.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "03-detail.webp",
+          "role": "detail",
+          "description": "Close-up of material, ports, buttons, label, or design detail",
+          "required": true,
+          "upload_status": "pending",
+          "expected_url": "/images/products/grocery/staples/aashirvaad-shudh-chakki-whole-wheat-atta-5kg/03-detail.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "04-lifestyle.webp",
+          "role": "lifestyle",
+          "description": "Optional real-world, worn, or in-use photograph",
+          "required": false,
+          "upload_status": "pending",
+          "expected_url": "/images/products/grocery/staples/aashirvaad-shudh-chakki-whole-wheat-atta-5kg/04-lifestyle.webp",
+          "existing_url": null
+        }
+      ],
+      "image_search": {
+        "primary": "Aashirvaad Shudh Chakki Atta 5kg pack official product images",
+        "secondary": "Aashirvaad Atta 5kg back nutrition panel flour texture photo"
+      },
+      "publication_status": "missing_photo",
+      "db_state": "hard_deleted_no_refs"
+    },
+    {
+      "product_id": "a0423f20-8138-4afd-9f1a-34e893a449e6",
+      "sku": "HMK-CKW-001",
+      "product_name": "Lodge 10.25-Inch Pre-Seasoned Cast Iron Skillet (L8SK3)",
+      "brand": "Lodge",
+      "model_number": "L8SK3",
+      "department": "Home & Kitchen",
+      "department_slug": "home-and-kitchen",
+      "category": "Cookware",
+      "category_slug": "cookware",
+      "product_slug": "lodge-10-25-inch-pre-seasoned-cast-iron-skillet-l8sk3",
+      "product_folder": "frontend/public/images/products/home-and-kitchen/cookware/lodge-10-25-inch-pre-seasoned-cast-iron-skillet-l8sk3",
+      "uploaded_required": 0,
+      "uploaded_optional": 0,
+      "image_slots": [
+        {
+          "filename": "01-main.webp",
+          "role": "main",
+          "description": "Primary front or three-quarter product photograph",
+          "required": true,
+          "upload_status": "pending",
+          "expected_url": "/images/products/home-and-kitchen/cookware/lodge-10-25-inch-pre-seasoned-cast-iron-skillet-l8sk3/01-main.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "02-alternate.webp",
+          "role": "alternate",
+          "description": "Different angle, rear, or side view of the same model",
+          "required": true,
+          "upload_status": "pending",
+          "expected_url": "/images/products/home-and-kitchen/cookware/lodge-10-25-inch-pre-seasoned-cast-iron-skillet-l8sk3/02-alternate.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "03-detail.webp",
+          "role": "detail",
+          "description": "Close-up of material, ports, buttons, label, or design detail",
+          "required": true,
+          "upload_status": "pending",
+          "expected_url": "/images/products/home-and-kitchen/cookware/lodge-10-25-inch-pre-seasoned-cast-iron-skillet-l8sk3/03-detail.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "04-lifestyle.webp",
+          "role": "lifestyle",
+          "description": "Optional real-world, worn, or in-use photograph",
+          "required": false,
+          "upload_status": "pending",
+          "expected_url": "/images/products/home-and-kitchen/cookware/lodge-10-25-inch-pre-seasoned-cast-iron-skillet-l8sk3/04-lifestyle.webp",
+          "existing_url": null
+        }
+      ],
+      "image_search": {
+        "primary": "Lodge L8SK3 10.25 inch cast iron skillet official product images",
+        "secondary": "Lodge L8SK3 bottom logo handle pour spout detail photo"
+      },
+      "publication_status": "missing_photo",
+      "db_state": "hard_deleted_no_refs"
+    },
+    {
+      "product_id": "0249e150-0fc0-4b2c-aed4-2a20a17d71e9",
+      "sku": "HMK-ACC-001",
+      "product_name": "Milton Thermosteel Flip Lid Flask (1000ml)",
+      "brand": "Milton",
+      "model_number": "Thermosteel Flip Lid 1000",
+      "department": "Home & Kitchen",
+      "department_slug": "home-and-kitchen",
+      "category": "Home Accessories",
+      "category_slug": "home-accessories",
+      "product_slug": "milton-thermosteel-flip-lid-flask-1000ml",
+      "product_folder": "frontend/public/images/products/home-and-kitchen/home-accessories/milton-thermosteel-flip-lid-flask-1000ml",
+      "uploaded_required": 0,
+      "uploaded_optional": 0,
+      "image_slots": [
+        {
+          "filename": "01-main.webp",
+          "role": "main",
+          "description": "Primary front or three-quarter product photograph",
+          "required": true,
+          "upload_status": "pending",
+          "expected_url": "/images/products/home-and-kitchen/home-accessories/milton-thermosteel-flip-lid-flask-1000ml/01-main.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "02-alternate.webp",
+          "role": "alternate",
+          "description": "Different angle, rear, or side view of the same model",
+          "required": true,
+          "upload_status": "pending",
+          "expected_url": "/images/products/home-and-kitchen/home-accessories/milton-thermosteel-flip-lid-flask-1000ml/02-alternate.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "03-detail.webp",
+          "role": "detail",
+          "description": "Close-up of material, ports, buttons, label, or design detail",
+          "required": true,
+          "upload_status": "pending",
+          "expected_url": "/images/products/home-and-kitchen/home-accessories/milton-thermosteel-flip-lid-flask-1000ml/03-detail.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "04-lifestyle.webp",
+          "role": "lifestyle",
+          "description": "Optional real-world, worn, or in-use photograph",
+          "required": false,
+          "upload_status": "pending",
+          "expected_url": "/images/products/home-and-kitchen/home-accessories/milton-thermosteel-flip-lid-flask-1000ml/04-lifestyle.webp",
+          "existing_url": null
+        }
+      ],
+      "image_search": {
+        "primary": "Milton Thermosteel Flip Lid 1000ml flask official product images",
+        "secondary": "Milton Thermosteel Flip Lid cap open spout detail photo"
+      },
+      "publication_status": "missing_photo",
+      "db_state": "hard_deleted_no_refs"
+    },
+    {
+      "product_id": "17d7511d-f56e-4262-8572-76ba1e16d22f",
+      "sku": "HMK-APL-001",
+      "product_name": "Philips HD7432 Daily Collection Coffee Maker",
+      "brand": "Philips",
+      "model_number": "HD7432",
+      "department": "Home & Kitchen",
+      "department_slug": "home-and-kitchen",
+      "category": "Kitchen Appliances",
+      "category_slug": "kitchen-appliances",
+      "product_slug": "philips-hd7432-daily-collection-coffee-maker",
+      "product_folder": "frontend/public/images/products/home-and-kitchen/kitchen-appliances/philips-hd7432-daily-collection-coffee-maker",
+      "uploaded_required": 0,
+      "uploaded_optional": 0,
+      "image_slots": [
+        {
+          "filename": "01-main.webp",
+          "role": "main",
+          "description": "Front view",
+          "required": true,
+          "upload_status": "pending",
+          "expected_url": "/images/products/home-and-kitchen/kitchen-appliances/philips-hd7432-daily-collection-coffee-maker/01-main.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "02-alternate.webp",
+          "role": "alternate",
+          "description": "Alternate / side view",
+          "required": true,
+          "upload_status": "pending",
+          "expected_url": "/images/products/home-and-kitchen/kitchen-appliances/philips-hd7432-daily-collection-coffee-maker/02-alternate.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "03-detail.webp",
+          "role": "detail",
+          "description": "Control panel / carafe detail",
+          "required": true,
+          "upload_status": "pending",
+          "expected_url": "/images/products/home-and-kitchen/kitchen-appliances/philips-hd7432-daily-collection-coffee-maker/03-detail.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "04-lifestyle.webp",
+          "role": "lifestyle",
+          "description": "Kitchen counter in-use view",
+          "required": false,
+          "upload_status": "pending",
+          "expected_url": "/images/products/home-and-kitchen/kitchen-appliances/philips-hd7432-daily-collection-coffee-maker/04-lifestyle.webp",
+          "existing_url": null
+        }
+      ],
+      "image_search": {
+        "primary": "Philips HD7432 Daily Collection coffee maker official product images",
+        "secondary": "Philips HD7432 glass jug filter basket detail photo"
+      },
+      "publication_status": "missing_photo",
+      "db_state": "hard_deleted_no_refs"
+    },
+    {
+      "product_id": "59b4e5ca-4986-4216-95b1-5e5c1fdfd3cf",
+      "sku": "SPT-CRK-001",
+      "product_name": "SG Sierra Plus Kashmir Willow Cricket Bat",
+      "brand": "SG",
+      "model_number": "Sierra Plus",
+      "department": "Sports & Fitness",
+      "department_slug": "sports-and-fitness",
+      "category": "Cricket",
+      "category_slug": "cricket",
+      "product_slug": "sg-sierra-plus-kashmir-willow-cricket-bat",
+      "product_folder": "frontend/public/images/products/sports-and-fitness/cricket/sg-sierra-plus-kashmir-willow-cricket-bat",
+      "uploaded_required": 0,
+      "uploaded_optional": 0,
+      "image_slots": [
+        {
+          "filename": "01-main.webp",
+          "role": "main",
+          "description": "Primary front or three-quarter product photograph",
+          "required": true,
+          "upload_status": "pending",
+          "expected_url": "/images/products/sports-and-fitness/cricket/sg-sierra-plus-kashmir-willow-cricket-bat/01-main.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "02-alternate.webp",
+          "role": "alternate",
+          "description": "Different angle, rear, or side view of the same model",
+          "required": true,
+          "upload_status": "pending",
+          "expected_url": "/images/products/sports-and-fitness/cricket/sg-sierra-plus-kashmir-willow-cricket-bat/02-alternate.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "03-detail.webp",
+          "role": "detail",
+          "description": "Close-up of material, ports, buttons, label, or design detail",
+          "required": true,
+          "upload_status": "pending",
+          "expected_url": "/images/products/sports-and-fitness/cricket/sg-sierra-plus-kashmir-willow-cricket-bat/03-detail.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "04-lifestyle.webp",
+          "role": "lifestyle",
+          "description": "Optional real-world, worn, or in-use photograph",
+          "required": false,
+          "upload_status": "pending",
+          "expected_url": "/images/products/sports-and-fitness/cricket/sg-sierra-plus-kashmir-willow-cricket-bat/04-lifestyle.webp",
+          "existing_url": null
+        }
+      ],
+      "image_search": {
+        "primary": "SG Sierra Plus Kashmir Willow cricket bat official product images",
+        "secondary": "SG Sierra Plus bat back spine handle grip detail photo"
+      },
+      "publication_status": "missing_photo",
+      "db_state": "hard_deleted_no_refs"
+    },
+    {
+      "product_id": "53e1260a-126b-40f6-8a0c-05a065181aa1",
+      "sku": "SPT-FIT-001",
+      "product_name": "Domyos Comfort Yoga Mat (8mm)",
+      "brand": "Domyos",
+      "model_number": null,
+      "department": "Sports & Fitness",
+      "department_slug": "sports-and-fitness",
+      "category": "Fitness Equipment",
+      "category_slug": "fitness-equipment",
+      "product_slug": "domyos-comfort-yoga-mat-8mm",
+      "product_folder": "frontend/public/images/products/sports-and-fitness/fitness-equipment/domyos-comfort-yoga-mat-8mm",
+      "uploaded_required": 0,
+      "uploaded_optional": 0,
+      "image_slots": [
+        {
+          "filename": "01-main.webp",
+          "role": "main",
+          "description": "Primary front or three-quarter product photograph",
+          "required": true,
+          "upload_status": "pending",
+          "expected_url": "/images/products/sports-and-fitness/fitness-equipment/domyos-comfort-yoga-mat-8mm/01-main.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "02-alternate.webp",
+          "role": "alternate",
+          "description": "Different angle, rear, or side view of the same model",
+          "required": true,
+          "upload_status": "pending",
+          "expected_url": "/images/products/sports-and-fitness/fitness-equipment/domyos-comfort-yoga-mat-8mm/02-alternate.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "03-detail.webp",
+          "role": "detail",
+          "description": "Close-up of material, ports, buttons, label, or design detail",
+          "required": true,
+          "upload_status": "pending",
+          "expected_url": "/images/products/sports-and-fitness/fitness-equipment/domyos-comfort-yoga-mat-8mm/03-detail.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "04-lifestyle.webp",
+          "role": "lifestyle",
+          "description": "Optional real-world, worn, or in-use photograph",
+          "required": false,
+          "upload_status": "pending",
+          "expected_url": "/images/products/sports-and-fitness/fitness-equipment/domyos-comfort-yoga-mat-8mm/04-lifestyle.webp",
+          "existing_url": null
+        }
+      ],
+      "image_search": {
+        "primary": "Decathlon Domyos comfort yoga mat 8mm official product images",
+        "secondary": "Domyos 8mm yoga mat rolled strap surface texture detail"
+      },
+      "publication_status": "missing_photo",
+      "db_state": "hard_deleted_no_refs"
+    },
+    {
+      "product_id": "5e5358a3-d82a-4bee-b202-0b0f30b53f9e",
+      "sku": "SPT-FTB-001",
+      "product_name": "Adidas Al Rihla League Football (Size 5)",
+      "brand": "Adidas",
+      "model_number": "Al Rihla League",
+      "department": "Sports & Fitness",
+      "department_slug": "sports-and-fitness",
+      "category": "Football",
+      "category_slug": "football",
+      "product_slug": "adidas-al-rihla-league-football-size-5",
+      "product_folder": "frontend/public/images/products/sports-and-fitness/football/adidas-al-rihla-league-football-size-5",
+      "uploaded_required": 0,
+      "uploaded_optional": 0,
+      "image_slots": [
+        {
+          "filename": "01-main.webp",
+          "role": "main",
+          "description": "Primary front or three-quarter product photograph",
+          "required": true,
+          "upload_status": "pending",
+          "expected_url": "/images/products/sports-and-fitness/football/adidas-al-rihla-league-football-size-5/01-main.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "02-alternate.webp",
+          "role": "alternate",
+          "description": "Different angle, rear, or side view of the same model",
+          "required": true,
+          "upload_status": "pending",
+          "expected_url": "/images/products/sports-and-fitness/football/adidas-al-rihla-league-football-size-5/02-alternate.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "03-detail.webp",
+          "role": "detail",
+          "description": "Close-up of material, ports, buttons, label, or design detail",
+          "required": true,
+          "upload_status": "pending",
+          "expected_url": "/images/products/sports-and-fitness/football/adidas-al-rihla-league-football-size-5/03-detail.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "04-lifestyle.webp",
+          "role": "lifestyle",
+          "description": "Optional real-world, worn, or in-use photograph",
+          "required": false,
+          "upload_status": "pending",
+          "expected_url": "/images/products/sports-and-fitness/football/adidas-al-rihla-league-football-size-5/04-lifestyle.webp",
+          "existing_url": null
+        }
+      ],
+      "image_search": {
+        "primary": "Adidas Al Rihla League football size 5 official product images",
+        "secondary": "Adidas Al Rihla League panel valve surface texture detail"
+      },
+      "publication_status": "missing_photo",
+      "db_state": "hard_deleted_no_refs"
+    },
+    {
+      "product_id": "10711bf2-e031-42c2-9b67-96e21b6046d3",
+      "sku": "SPT-OUT-001",
+      "product_name": "Quechua NH Arpenaz 100 Hiking Backpack (20L)",
+      "brand": "Quechua",
+      "model_number": "NH Arpenaz 100",
+      "department": "Sports & Fitness",
+      "department_slug": "sports-and-fitness",
+      "category": "Outdoor",
+      "category_slug": "outdoor",
+      "product_slug": "quechua-nh-arpenaz-100-hiking-backpack-20l",
+      "product_folder": "frontend/public/images/products/sports-and-fitness/outdoor/quechua-nh-arpenaz-100-hiking-backpack-20l",
+      "uploaded_required": 0,
+      "uploaded_optional": 0,
+      "image_slots": [
+        {
+          "filename": "01-main.webp",
+          "role": "main",
+          "description": "Primary front or three-quarter product photograph",
+          "required": true,
+          "upload_status": "pending",
+          "expected_url": "/images/products/sports-and-fitness/outdoor/quechua-nh-arpenaz-100-hiking-backpack-20l/01-main.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "02-alternate.webp",
+          "role": "alternate",
+          "description": "Different angle, rear, or side view of the same model",
+          "required": true,
+          "upload_status": "pending",
+          "expected_url": "/images/products/sports-and-fitness/outdoor/quechua-nh-arpenaz-100-hiking-backpack-20l/02-alternate.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "03-detail.webp",
+          "role": "detail",
+          "description": "Close-up of material, ports, buttons, label, or design detail",
+          "required": true,
+          "upload_status": "pending",
+          "expected_url": "/images/products/sports-and-fitness/outdoor/quechua-nh-arpenaz-100-hiking-backpack-20l/03-detail.webp",
+          "existing_url": null
+        },
+        {
+          "filename": "04-lifestyle.webp",
+          "role": "lifestyle",
+          "description": "Optional real-world, worn, or in-use photograph",
+          "required": false,
+          "upload_status": "pending",
+          "expected_url": "/images/products/sports-and-fitness/outdoor/quechua-nh-arpenaz-100-hiking-backpack-20l/04-lifestyle.webp",
+          "existing_url": null
+        }
+      ],
+      "image_search": {
+        "primary": "Quechua NH Arpenaz 100 20L hiking backpack official product images",
+        "secondary": "Quechua NH Arpenaz 100 back straps interior pocket detail"
+      },
+      "publication_status": "missing_photo",
+      "db_state": "hard_deleted_no_refs"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+env/
+venv/
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# VCS & local secrets
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Runtime uploads & private KYC documents (never bake into images)
+uploads/
+private_uploads/
+logs/
+*.log
+*.dump
+*.bak
+*.sqlite*
+*.db
+
+# Tests & docs not needed in production image
+tests/

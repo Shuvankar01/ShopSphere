@@ -150,11 +150,14 @@ class TestInventoryApi:
         items = r.json()
         assert any(i["product_id"] == product["id"] for i in items)
         # The other seller's catalog appears elsewhere — verify via create.
+        from tests.conftest import promote_user_for_client
+
         other = client.post(
             "/api/auth/register",
             json={"full_name": "Inv Other", "email": "inv.other.p2@test.com",
-                  "password": "Password123!", "role": "seller"},
+                  "password": "Password123!"},
         ).json()["access_token"]
+        promote_user_for_client("inv.other.p2@test.com", "seller")
         oh = {"Authorization": f"Bearer {other}"}
         r = client.get("/api/inventory/mine", headers=oh)
         assert r.status_code == 200

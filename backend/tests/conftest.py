@@ -1,11 +1,15 @@
 """
 Test configuration.
 
-Tests run against PostgreSQL only (the `shopsphere_test` database) — the same
-engine as production, so schema/constraint differences surface in tests.
+Backend tests run against PostgreSQL only (the `shopsphere_backend_test` database)
+— the same engine as production, so schema/constraint differences surface in tests.
 
-    TEST_DATABASE_URL=postgresql+psycopg://shopsphere:shopsphere@localhost:5432/shopsphere_test
+    TEST_DATABASE_URL=postgresql+psycopg://shopsphere:shopsphere@localhost:5432/shopsphere_backend_test
     (default used when the variable is unset)
+
+E2E Playwright tests use a separate database `shopsphere_e2e_test` via the
+backend server's DATABASE_URL. Backend pytest and Playwright E2E never share
+a database, so test order is safe.
 
 SQLite is NOT allowed for tests.
 """
@@ -20,19 +24,25 @@ from sqlalchemy.orm import sessionmaker
 # NOTE: this must come BEFORE importing the FastAPI instance, otherwise the
 # `app` package shadows the `app` object from app.main.
 import app.models  # noqa: F401
+from app.core.config import settings
 from app.database.session import get_db
 from app.main import app
 from app.models.base import Base
 
+# Legacy unit tests create imageless draft fixtures directly; keep the production
+# default REQUIRE_MAIN_IMAGE_FOR_PUBLIC=True while testing photo-gating explicitly
+# in tests/test_uploaded_photo_visibility.py.
+settings.REQUIRE_MAIN_IMAGE_FOR_PUBLIC = False
+
 TEST_DATABASE_URL = os.getenv(
     "TEST_DATABASE_URL",
-    "postgresql+psycopg://shopsphere:shopsphere@localhost:5432/shopsphere_test",
+    "postgresql+psycopg://shopsphere:shopsphere@localhost:5432/shopsphere_backend_test",
 )
 
 if TEST_DATABASE_URL.startswith("sqlite"):
     raise RuntimeError(
         "SQLite is not allowed for tests — set TEST_DATABASE_URL to a PostgreSQL "
-        "test database (e.g. postgresql+psycopg://shopsphere:shopsphere@localhost:5432/shopsphere_test)"
+        "test database (e.g. postgresql+psycopg://shopsphere:shopsphere@localhost:5432/shopsphere_backend_test)"
     )
 
 engine = create_engine(TEST_DATABASE_URL, pool_pre_ping=True)
@@ -49,6 +59,7 @@ def db_engine():
         conn.commit()
     Base.metadata.create_all(bind=engine)
     yield engine
+    engine.dispose()
     Base.metadata.drop_all(bind=engine)
 
 
@@ -81,16 +92,55 @@ def client(db):
 # Shared test data helpers
 # ---------------------------------------------------------------------------
 
+def promote_user_role(db, email: str, role_name: str = "seller") -> None:
+    """Promote an existing test user directly in PostgreSQL (public signup always creates customers)."""
+    from app.models.role import Role, UserRole
+    from app.models.user import User
+
+    u = db.query(User).filter(User.email == email.strip().lower()).first()
+    if u is None:
+        return
+    u.role = role_name
+    r = db.query(Role).filter(Role.name == role_name).first()
+    if not r:
+        r = Role(name=role_name)
+        db.add(r)
+        db.flush()
+    ur = db.query(UserRole).filter(UserRole.user_id == u.id).first()
+    if ur:
+        ur.role_id = r.id
+    else:
+        db.add(UserRole(user_id=u.id, role_id=r.id))
+    db.commit()
+
+
+def promote_user_for_client(email: str, role_name: str = "seller") -> None:
+    """Promote a user using the active FastAPI get_db test override session."""
+    override = app.dependency_overrides.get(get_db)
+    if override is None:
+        raise RuntimeError("promote_user_for_client requires the client fixture")
+    gen = override()
+    db_sess = next(gen)
+    try:
+        promote_user_role(db_sess, email, role_name)
+    finally:
+        try:
+            next(gen)
+        except StopIteration:
+            pass
+
+
 @pytest.fixture()
-def seller_token(client):
-    """Register a seller and return auth token."""
+def seller_token(client, db):
+    """Register a user and promote to seller directly in the test DB
+    (public self-registration always creates customer accounts only)."""
     r = client.post("/api/auth/register", json={
         "full_name": "Test Seller",
         "email": "seller@test.com",
         "password": "Password123!",
-        "role": "seller",
     })
     assert r.status_code == 200, r.text
+    promote_user_role(db, "seller@test.com", "seller")
     return r.json()["access_token"]
 
 

@@ -1,4 +1,17 @@
 User-agent: *
 Allow: /
+Allow: /products
+Allow: /login
+Allow: /register
+Disallow: /control-center
+Disallow: /control-center/*
+Disallow: /seller
+Disallow: /seller/*
+Disallow: /orders
+Disallow: /orders/*
+Disallow: /checkout
+Disallow: /profile
+Disallow: /cart
+Disallow: /wishlist
 
 Sitemap: /sitemap.xml

@@ -83,12 +83,14 @@ class InventoryService:
         return InventoryResponse.model_validate(updated)
 
     def adjust_stock(self, product_id: str, data: InventoryAdjust, current_user: User) -> InventoryResponse:
-        """Admin-only delta adjustment."""
-        if current_user.role != "admin":
-            raise ForbiddenException("Only admins can perform delta adjustments")
+        """Delta adjustment: sellers may adjust their own products; admins any."""
+        if current_user.role not in ("seller", "admin"):
+            raise ForbiddenException("Seller or admin access required")
         product = self.product_repo.get_product(product_id)
         if not product:
             raise NotFoundException("Product not found")
+        if current_user.role == "seller" and product.seller_id != current_user.id:
+            raise ForbiddenException("Not authorized to manage this product's inventory")
         inv = self._get_inventory_or_create(product)
         if not inv:
             raise NotFoundException("Inventory record not found")
@@ -97,7 +99,6 @@ class InventoryService:
                 inv, quantity=data.quantity, actor_id=current_user.id, note=data.note
             )
         except ValueError as e:
-            self.inventory_repo.db.rollback()
             raise BadRequestException(str(e)) from None
         return InventoryResponse.model_validate(updated)
 

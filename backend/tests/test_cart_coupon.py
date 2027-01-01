@@ -13,12 +13,15 @@ def _auth(token):
 
 
 def _seller(client, category):
+    from tests.conftest import promote_user_for_client
+
     r = client.post(
         "/api/auth/register",
         json={"full_name": "Coupon Seller", "email": "coupon.seller.p2@test.com",
-              "password": "Password123!", "role": "seller"},
+              "password": "Password123!"},
     )
     assert r.status_code == 200, r.text
+    promote_user_for_client("coupon.seller.p2@test.com", "seller")
     return {"token": r.json()["access_token"]}
 
 
@@ -149,9 +152,15 @@ class TestCheckoutDiscount:
         client.post("/api/cart/add", json={"product_id": product["id"], "quantity": 2}, headers=ch)
         client.post("/api/cart/coupon", json={"code": "SAVE20"}, headers=ch)
 
+        q_r = client.post(
+            "/api/orders/quote",
+            json={"shipping_method": "standard", "shipping_address": "1 Test Rd"},
+            headers=ch,
+        )
+        assert q_r.status_code == 200, q_r.text
         r = client.post(
             "/api/orders/create",
-            json={"shipping_address": "1 Test Rd", "payment_method": "card"},
+            json={"shipping_address": "1 Test Rd", "payment_method": "card", "quote_id": q_r.json()["quote_id"]},
             headers=ch,
         )
         assert r.status_code == 201, r.text
@@ -177,9 +186,15 @@ class TestCheckoutDiscount:
         # First checkout consumes the coupon.
         client.post("/api/cart/add", json={"product_id": product["id"], "quantity": 1}, headers=ch)
         client.post("/api/cart/coupon", json={"code": "SAVE20"}, headers=ch)
+        q_r = client.post(
+            "/api/orders/quote",
+            json={"shipping_method": "standard", "shipping_address": "1 Test Rd"},
+            headers=ch,
+        )
+        assert q_r.status_code == 200, q_r.text
         r = client.post(
             "/api/orders/create",
-            json={"shipping_address": "1 Test Rd", "payment_method": "card"},
+            json={"shipping_address": "1 Test Rd", "payment_method": "card", "quote_id": q_r.json()["quote_id"]},
             headers=ch,
         )
         assert r.status_code == 201, r.text
@@ -203,10 +218,24 @@ class TestCheckoutDiscount:
         client.post("/api/cart/add", json={"product_id": pid, "quantity": 1}, headers=ch1)
         client.post("/api/cart/add", json={"product_id": pid, "quantity": 1}, headers=ch2)
 
+        # Both customers obtain quotes while 1 unit is available; ch1 wins checkout.
+        q1 = client.post(
+            "/api/orders/quote",
+            json={"shipping_method": "standard", "shipping_address": "1 Test Rd"},
+            headers=ch1,
+        )
+        assert q1.status_code == 200, q1.text
+        q2 = client.post(
+            "/api/orders/quote",
+            json={"shipping_method": "standard", "shipping_address": "1 Test Rd"},
+            headers=ch2,
+        )
+        assert q2.status_code == 200, q2.text
+
         # The first checkout succeeds and reserves the only unit.
         r = client.post(
             "/api/orders/create",
-            json={"shipping_address": "1 Test Rd", "payment_method": "card"},
+            json={"shipping_address": "1 Test Rd", "payment_method": "card", "quote_id": q1.json()["quote_id"]},
             headers=ch1,
         )
         assert r.status_code == 201, r.text
@@ -214,7 +243,7 @@ class TestCheckoutDiscount:
         # The second checkout must fail at the atomic reserve step.
         r = client.post(
             "/api/orders/create",
-            json={"shipping_address": "1 Test Rd", "payment_method": "card"},
+            json={"shipping_address": "1 Test Rd", "payment_method": "card", "quote_id": q2.json()["quote_id"]},
             headers=ch2,
         )
         assert r.status_code == 400

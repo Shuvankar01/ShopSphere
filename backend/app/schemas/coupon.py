@@ -69,6 +69,12 @@ class CouponCreate(BaseModel):
             and self.max_discount_amount <= 0
         ):
             raise ValueError("max_discount_amount must be positive")
+        if (
+            self.starts_at is not None
+            and self.ends_at is not None
+            and self.ends_at <= self.starts_at
+        ):
+            raise ValueError("ends_at must be strictly after starts_at")
         return self
 
 
@@ -83,6 +89,17 @@ class CouponUpdate(BaseModel):
     ends_at: Optional[datetime] = None
     is_active: Optional[bool] = None
     applies_to_product_ids: Optional[List[str]] = None
+    applies_to_category_ids: Optional[List[str]] = None
+
+    @model_validator(mode="after")
+    def validate_schedule(self):
+        if (
+            self.starts_at is not None
+            and self.ends_at is not None
+            and self.ends_at <= self.starts_at
+        ):
+            raise ValueError("ends_at must be strictly after starts_at")
+        return self
     applies_to_category_ids: Optional[List[str]] = None
 
 

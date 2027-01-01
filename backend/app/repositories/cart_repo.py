@@ -1,7 +1,8 @@
 """Cart repository — Decimal-safe calculations, stock-validated operations."""
 from __future__ import annotations
+
 from decimal import Decimal
-from typing import Optional
+
 from sqlalchemy.orm import Session
 
 from app.models.cart import Cart, CartItem
@@ -13,8 +14,11 @@ class CartRepository:
     def __init__(self, db: Session):
         self.db = db
 
-    def get_cart_by_user(self, user_id: str) -> Cart:
-        cart = self.db.query(Cart).filter(Cart.user_id == user_id).first()
+    def get_cart_by_user(self, user_id: str, for_update: bool = False) -> Cart:
+        q = self.db.query(Cart).filter(Cart.user_id == user_id)
+        if for_update:
+            q = q.with_for_update()
+        cart = q.first()
         if not cart:
             cart = Cart(user_id=user_id, subtotal=Decimal("0.00"))
             self.db.add(cart)
@@ -22,18 +26,40 @@ class CartRepository:
             self.db.refresh(cart)
         return cart
 
-    def get_cart_item(self, cart_id: str, product_id: str) -> Optional[CartItem]:
+    def get_cart_item(self, cart_id: str, product_id: str, variant_id: str | None = None) -> CartItem | None:
+        q = self.db.query(CartItem).filter(
+            CartItem.cart_id == cart_id,
+            CartItem.product_id == product_id,
+        )
+        if variant_id is not None:
+            q = q.filter(CartItem.variant_id == variant_id)
+        else:
+            q = q.filter(CartItem.variant_id.is_(None))
+        return q.first()
+
+    def get_cart_item_by_id(self, cart_id: str, item_id: str) -> CartItem | None:
         return (
             self.db.query(CartItem)
-            .filter(CartItem.cart_id == cart_id, CartItem.product_id == product_id)
+            .filter(CartItem.cart_id == cart_id, CartItem.id == item_id)
             .first()
         )
 
-    def add_item(self, cart_id: str, product: Product, quantity: int) -> CartItem:
-        unit_price = product.discount_price if product.discount_price is not None else product.price
+    def add_item(
+        self,
+        cart_id: str,
+        product: Product,
+        quantity: int,
+        variant_id: str | None = None,
+        variant_name: str | None = None,
+        unit_price: Decimal | None = None,
+    ) -> CartItem:
+        if unit_price is None:
+            unit_price = product.price
         item = CartItem(
             cart_id=cart_id,
             product_id=product.id,
+            variant_id=variant_id,
+            variant_name=variant_name,
             quantity=quantity,
             unit_price=unit_price,
         )
@@ -56,8 +82,11 @@ class CartRepository:
         total = Decimal("0.00")
         for item in cart.items:
             product = item.product
-            price = product.discount_price if product.discount_price is not None else product.price
-            total += Decimal(str(price)) * item.quantity
+            price = Decimal(str(product.price))
+            if item.variant and item.variant.price_override is not None:
+                price = Decimal(str(item.variant.price_override))
+            item.unit_price = price
+            total += price * item.quantity
         cart.subtotal = total
         self.db.commit()
         return total

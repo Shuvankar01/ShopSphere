@@ -1,5 +1,8 @@
 FROM python:3.12-slim
 
+# Create dedicated non-root application user
+RUN groupadd -r appuser && useradd -r -g appuser -d /app -s /sbin/nologin appuser
+
 WORKDIR /app
 
 ENV PYTHONUNBUFFERED=1 \
@@ -15,7 +18,13 @@ COPY requirements.txt .
 
 RUN pip install --upgrade pip && pip install -r requirements.txt
 
+# Copy source and ensure appuser owns /app and static uploads dir
 COPY . .
+RUN mkdir -p /app/uploads && chown -R appuser:appuser /app
 
-# Run migrations and start server
-CMD ["sh", "-c", "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000"]
+USER appuser
+
+EXPOSE 8000
+
+# Start production FastAPI application
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]

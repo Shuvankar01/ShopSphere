@@ -10,10 +10,14 @@ from sqlalchemy.orm import Session
 from app.database.session import get_db
 from app.dependencies.auth import get_current_active_user
 from app.models.user import User
+from app.repositories.audit_repo import AuditLogRepository
+from app.repositories.inventory_repo import InventoryRepository
+from app.repositories.notification_repo import NotificationRepository
 from app.repositories.order_repo import OrderRepository
 from app.repositories.payment_repo import PaymentRepository
 from app.repositories.return_repo import ReturnRepository
 from app.schemas.return_request import ReturnCreate, ReturnResponse
+from app.services.audit_service import AuditService
 from app.services.refund_service import RefundService
 from app.services.return_service import ReturnService
 
@@ -26,6 +30,9 @@ def get_return_service(db: Session = Depends(get_db)) -> ReturnService:
         order_repo=OrderRepository(db),
         payment_repo=PaymentRepository(db),
         refund_service=RefundService(OrderRepository(db), PaymentRepository(db)),
+        notification_repo=NotificationRepository(db),
+        audit_service=AuditService(AuditLogRepository(db)),
+        inventory_repo=InventoryRepository(db),
     )
 
 

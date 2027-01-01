@@ -35,9 +35,11 @@ class PaymentService:
         self,
         order_repo: OrderRepository,
         payment_repo: PaymentRepository,
+        notification_repo=None,
     ):
         self.order_repo = order_repo
         self.payment_repo = payment_repo
+        self.notification_repo = notification_repo
         self.provider = MockPaymentProvider()
 
     # ------------------------------------------------------------------
@@ -122,14 +124,27 @@ class PaymentService:
         if outcome == "succeeded":
             order.payment_status = "paid"
             if order.order_status == "pending":
+                from app.services import shipping
+
+                location, description = shipping.tracking_event_for("confirmed")
                 self.order_repo.add_status_history(
                     order_id=order.id,
                     from_status="pending",
                     to_status="confirmed",
                     changed_by=changed_by,
                     note=f"Payment {payment.status} (demo)",
+                    location=location,
+                    description=description,
                 )
                 self.order_repo.update_order_status(order, "confirmed")
+                if self.notification_repo is not None:
+                    self.notification_repo.create(
+                        order.user_id,
+                        "Payment confirmed",
+                        f"Order {order.id[:8].upper()} is confirmed. "
+                        "The seller has been notified.",
+                        type_="order",
+                    )
 
     def complete_payment(
         self,

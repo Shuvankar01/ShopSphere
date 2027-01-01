@@ -16,7 +16,7 @@ def get_invoice_service(db: Session = Depends(get_db)) -> InvoiceService:
 @router.get("/{order_id}/invoice.html")
 def invoice_html(order_id: str, current_user: User = Depends(get_current_active_user),
                  svc: InvoiceService = Depends(get_invoice_service)):
-    data = svc.generate_invoice_data(order_id)
+    data = svc.generate_invoice_data(order_id, current_user=current_user)
     html = svc._generate_html(data)
     return Response(content=html, media_type="text/html")
 
@@ -24,8 +24,15 @@ def invoice_html(order_id: str, current_user: User = Depends(get_current_active_
 @router.get("/{order_id}/invoice.pdf")
 def invoice_pdf(order_id: str, current_user: User = Depends(get_current_active_user),
                 svc: InvoiceService = Depends(get_invoice_service)):
-    # Generate PDF bytes (HTML bytes as fallback) - local generation
-    pdf_bytes = svc.generate_pdf(order_id)
-    return Response(content=pdf_bytes, media_type="application/pdf", headers={
-        "Content-Disposition": f"attachment; filename=invoice_{order_id}.pdf"
-    })
+    """Return a genuine downloadable PDF receipt generated from historical order snapshots."""
+    pdf_bytes = svc.generate_pdf(order_id, current_user=current_user)
+    short_id = order_id[:8].upper()
+    return Response(
+        content=pdf_bytes,
+        media_type="application/pdf",
+        headers={
+            "Content-Disposition": f'attachment; filename="shopsphere_receipt_{short_id}.pdf"',
+            "Cache-Control": "private, no-store",
+            "X-Content-Type-Options": "nosniff",
+        },
+    )
